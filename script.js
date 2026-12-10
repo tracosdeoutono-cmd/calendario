@@ -1045,6 +1045,10 @@
         .hk-table th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.3px; opacity: 0.8; background: rgba(0, 0, 0, 0.03); }
         .hk-table td.num, .hk-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
         .hk-table tfoot td { font-weight: 800; border-top: 2px solid rgba(0, 0, 0, 0.12); background: rgba(0, 0, 0, 0.02); }
+        .hk-load-bar {
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+            margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(0, 0, 0, 0.08); font-size: 12.5px;
+        }
         .hk-badge {
             display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
             font-variant-numeric: tabular-nums;
@@ -1065,6 +1069,7 @@
         body[data-theme="outono"] .hk-input, body[data-theme="outono"] .hk-select { background: rgba(18, 16, 14, 0.9); border-color: rgba(245, 158, 11, 0.3); color: #fff8f0; }
         body[data-theme="outono"] .hk-table th { background: rgba(255, 255, 255, 0.05); }
         body[data-theme="outono"] .hk-table th, body[data-theme="outono"] .hk-table td { border-bottom-color: rgba(255, 255, 255, 0.08); }
+        body[data-theme="outono"] .hk-load-bar { border-top-color: rgba(255, 255, 255, 0.1); }
         body[data-theme="outono"] .hk-badge-ok { color: #34d399; }
         body[data-theme="outono"] .hk-badge-warn { color: #fbbf24; }
         body[data-theme="outono"] .hk-badge-info { color: #38bdf8; }
@@ -1228,6 +1233,9 @@ let hostkitSearchQuery = "";
 let hostkitPropFilter = "";
 let hostkitInvFilter = "all";
 let hostkitArchFilter = "all";
+let hostkitEmailsLimit = 10;
+let hostkitResLimit = 10;
+let hostkitPropSort = "monthly_avg";
 let currentView = "cleaning";
 try {
     const urlParams = new URLSearchParams(window.location.search);
@@ -7338,6 +7346,142 @@ function hkTd(text, cls) {
     return hkEl("td", cls || "", text);
 }
 
+function hkParseYmdUtcMs(ymd) {
+    if (!ymd || typeof ymd !== "string") return null;
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(ymd.trim());
+    if (!m) return null;
+    return Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+}
+
+function hkDaysBetweenUtcMs(startMs, endMs) {
+    if (startMs == null || endMs == null) return 0;
+    return Math.round((endMs - startMs) / 86400000);
+}
+
+function hkRenderPagination(containerId, totalCount, visibleLimit, itemLabel, onLoadMore) {
+    const host = document.getElementById(containerId);
+    if (!host) return;
+    host.textContent = "";
+    if (totalCount <= 0) {
+        host.style.display = "none";
+        return;
+    }
+    host.style.display = "flex";
+    const shown = Math.min(visibleLimit, totalCount);
+    const remaining = Math.max(0, totalCount - shown);
+    host.appendChild(hkEl("span", "", `A mostrar ${shown} de ${totalCount} ${itemLabel}`));
+    if (remaining > 0) {
+        const nextStep = Math.min(100, remaining);
+        const btn = hkEl(
+            "button",
+            "hk-tab-btn",
+            `📥 Carregar mais ${nextStep} (${remaining} restantes)`
+        );
+        btn.type = "button";
+        btn.style.padding = "7px 14px";
+        btn.style.fontSize = "13px";
+        btn.addEventListener("click", () => onLoadMore(100));
+        host.appendChild(btn);
+    }
+}
+
+function computeHostkitActiveMetrics(data) {
+    const reservations = Array.isArray(data.reservations) ? data.reservations : [];
+    const months = Array.isArray(data.monthly_stats) ? data.monthly_stats : [];
+    const propStats = Array.isArray(data.property_stats) ? data.property_stats : [];
+
+    const firstCiByProp = {};
+    reservations.forEach(r => {
+        const p = r.property_name;
+        const ci = r.check_in;
+        if (!p || !ci) return;
+        if (!firstCiByProp[p] || ci < firstCiByProp[p]) firstCiByProp[p] = ci;
+    });
+
+    const todayLocal = new Date();
+    const fallbackToday = `${todayLocal.getFullYear()}-${String(todayLocal.getMonth() + 1).padStart(2, "0")}-${String(todayLocal.getDate()).padStart(2, "0")}`;
+    const refDateStr = ((data.generated_at_lisbon || "").slice(0, 10) || fallbackToday);
+    const refMs = hkParseYmdUtcMs(refDateStr);
+
+    const enrichedMonths = months.map(ms => {
+        const parts = String(ms.month || "").split("-").map(Number);
+        let activeDays = 0;
+        let openedCount = 0;
+        let equivALs = 0;
+        if (parts.length === 2 && parts[0] && parts[1]) {
+            const mStartMs = Date.UTC(parts[0], parts[1] - 1, 1);
+            const mEndMs = Date.UTC(parts[0], parts[1], 0);
+            const daysInMonth = hkDaysBetweenUtcMs(mStartMs, mEndMs) + 1;
+            Object.keys(firstCiByProp).forEach(prop => {
+                const fMs = hkParseYmdUtcMs(firstCiByProp[prop]);
+                if (fMs != null && fMs <= mEndMs) {
+                    openedCount += 1;
+                    const effStartMs = Math.max(mStartMs, fMs);
+                    activeDays += hkDaysBetweenUtcMs(effStartMs, mEndMs) + 1;
+                }
+            });
+            equivALs = daysInMonth > 0 ? activeDays / daysInMonth : 0;
+        }
+        const net = Number(ms.net_amount || 0);
+        const nights = Number(ms.nights || 0);
+        const occPct = activeDays > 0 ? (nights / activeDays) * 100 : null;
+        const avgPerActiveAl = equivALs > 0 ? net / equivALs : null;
+        return {
+            ...ms,
+            openedCount,
+            activeDays,
+            equivALs,
+            occPct,
+            avgPerActiveAl,
+        };
+    });
+
+    const accruedByProp = {};
+    reservations.forEach(r => {
+        const p = r.property_name;
+        const ciMs = hkParseYmdUtcMs(r.check_in);
+        const n = Number(r.nights || 0);
+        if (!p || ciMs == null || refMs == null || n <= 0) return;
+        const accNights = Math.max(0, Math.min(n, hkDaysBetweenUtcMs(ciMs, refMs)));
+        const accNet = (Number(r.net_amount || 0) / n) * accNights;
+        if (!accruedByProp[p]) accruedByProp[p] = { accNights: 0, accNet: 0 };
+        accruedByProp[p].accNights += accNights;
+        accruedByProp[p].accNet += accNet;
+    });
+
+    let sumAccruedNet = 0;
+    let sumActiveMonths = 0;
+    const enrichedProps = propStats.map(p => {
+        const name = p.property_name || `AL ${p.apid}`;
+        const fStr = firstCiByProp[name] || null;
+        const fMs = hkParseYmdUtcMs(fStr);
+        const activeDaysToRef = (fMs != null && refMs != null) ? Math.max(0, hkDaysBetweenUtcMs(fMs, refMs)) : 0;
+        const acc = accruedByProp[name] || { accNights: 0, accNet: 0 };
+        let occToRef = null;
+        let avgMonthActive = null;
+        if (activeDaysToRef > 0) {
+            const activeMonths = activeDaysToRef / (365.25 / 12);
+            occToRef = (acc.accNights / activeDaysToRef) * 100;
+            avgMonthActive = acc.accNet / activeMonths;
+            sumAccruedNet += acc.accNet;
+            sumActiveMonths += activeMonths;
+        }
+        return {
+            ...p,
+            displayName: name,
+            firstReservationDate: fStr,
+            activeDaysToRef,
+            accruedNightsToRef: acc.accNights,
+            accruedNetToRef: acc.accNet,
+            occToRef,
+            avgMonthActive,
+        };
+    });
+
+    const weightedMonthlyPerAl = sumActiveMonths > 0 ? sumAccruedNet / sumActiveMonths : null;
+    return { refDateStr, enrichedMonths, enrichedProps, weightedMonthlyPerAl };
+}
+
 async function fetchHostkitData(rerender = false) {
     try {
         const res = await fetchWithTimeout("./hostkit-data.json", {}, 8000);
@@ -7403,28 +7547,6 @@ function renderHostkitInvoicingTab(data) {
 
     panel.innerHTML = `
         <div class="hk-wrap">
-            <div class="hk-kpi-grid">
-                <div class="hk-card">
-                    <div class="hk-card-label">Reservas na Hostkit</div>
-                    <div class="hk-card-val">${hkEscapeHtml(s.total_reservations ?? 0)}</div>
-                    <div class="hk-card-sub">${hkEscapeHtml(s.emails_detected ?? 0)} emails detetados (últimos ${hkEscapeHtml(data.email_window_days ?? 30)}d)</div>
-                </div>
-                <div class="hk-card">
-                    <div class="hk-card-label">Já Faturadas</div>
-                    <div class="hk-card-val">${hkEscapeHtml(hkFormatEur(s.total_invoiced_value))}</div>
-                    <div class="hk-card-sub">${hkEscapeHtml(s.invoiced_count ?? 0)} reservas com fatura emitida</div>
-                </div>
-                <div class="hk-card">
-                    <div class="hk-card-label">Por Faturar (est.)</div>
-                    <div class="hk-card-val">${hkEscapeHtml(hkFormatEur(s.total_pending_invoice_gross))}</div>
-                    <div class="hk-card-sub">${hkEscapeHtml(s.pending_invoice_count ?? 0)} reservas pendentes</div>
-                </div>
-                <div class="hk-card">
-                    <div class="hk-card-label">Ganho Líquido Total</div>
-                    <div class="hk-card-val">${hkEscapeHtml(hkFormatEur(s.total_net_amount))}</div>
-                    <div class="hk-card-sub">Comissões Airbnb: ${hkEscapeHtml(hkFormatEur(s.total_host_commission))}</div>
-                </div>
-            </div>
             ${warnHtml}
             <div class="hk-panel">
                 <h2>
@@ -7451,6 +7573,29 @@ function renderHostkitInvoicingTab(data) {
                         </thead>
                         <tbody id="hk-emails-tbody"></tbody>
                     </table>
+                </div>
+                <div id="hk-emails-load-bar" class="hk-load-bar"></div>
+            </div>
+            <div class="hk-kpi-grid">
+                <div class="hk-card">
+                    <div class="hk-card-label">Reservas na Hostkit</div>
+                    <div class="hk-card-val">${hkEscapeHtml(s.total_reservations ?? 0)}</div>
+                    <div class="hk-card-sub">${hkEscapeHtml(s.emails_detected ?? 0)} emails detetados (últimos ${hkEscapeHtml(data.email_window_days ?? 30)}d)</div>
+                </div>
+                <div class="hk-card">
+                    <div class="hk-card-label">Já Faturadas</div>
+                    <div class="hk-card-val">${hkEscapeHtml(hkFormatEur(s.total_invoiced_value))}</div>
+                    <div class="hk-card-sub">${hkEscapeHtml(s.invoiced_count ?? 0)} reservas com fatura emitida</div>
+                </div>
+                <div class="hk-card">
+                    <div class="hk-card-label">Por Faturar (est.)</div>
+                    <div class="hk-card-val">${hkEscapeHtml(hkFormatEur(s.total_pending_invoice_gross))}</div>
+                    <div class="hk-card-sub">${hkEscapeHtml(s.pending_invoice_count ?? 0)} reservas pendentes</div>
+                </div>
+                <div class="hk-card">
+                    <div class="hk-card-label">Ganho Líquido Total</div>
+                    <div class="hk-card-val">${hkEscapeHtml(hkFormatEur(s.total_net_amount))}</div>
+                    <div class="hk-card-sub">Comissões Airbnb: ${hkEscapeHtml(hkFormatEur(s.total_host_commission))}</div>
                 </div>
             </div>
             <div class="hk-panel">
@@ -7494,20 +7639,26 @@ function renderHostkitInvoicingTab(data) {
                         <tbody id="hk-res-tbody"></tbody>
                     </table>
                 </div>
+                <div id="hk-res-load-bar" class="hk-load-bar"></div>
             </div>
         </div>
     `;
 
-    const emTbody = document.getElementById("hk-emails-tbody");
-    if (emails.length === 0) {
-        const tr = document.createElement("tr");
-        const td = document.createElement("td");
-        td.colSpan = 12;
-        td.textContent = "Nenhum email de reserva/alteração/cancelamento encontrado na janela.";
-        tr.appendChild(td);
-        emTbody.appendChild(tr);
-    } else {
-        emails.forEach(em => {
+    const renderEmailRows = () => {
+        const emTbody = document.getElementById("hk-emails-tbody");
+        emTbody.textContent = "";
+        if (emails.length === 0) {
+            const tr = document.createElement("tr");
+            const td = document.createElement("td");
+            td.colSpan = 12;
+            td.textContent = "Nenhum email de reserva/alteração/cancelamento encontrado na janela.";
+            tr.appendChild(td);
+            emTbody.appendChild(tr);
+            hkRenderPagination("hk-emails-load-bar", 0, hostkitEmailsLimit, "emails", () => {});
+            return;
+        }
+        const visibleEmails = emails.slice(0, hostkitEmailsLimit);
+        visibleEmails.forEach(em => {
             const tr = document.createElement("tr");
             tr.appendChild(hkTd(em.received_at_lisbon || "-"));
             const evtMap = { confirmed: "Confirmada", altered: "Alterada", cancelled: "Cancelada" };
@@ -7542,7 +7693,12 @@ function renderHostkitInvoicingTab(data) {
             tr.appendChild(tdInv);
             emTbody.appendChild(tr);
         });
-    }
+        hkRenderPagination("hk-emails-load-bar", emails.length, hostkitEmailsLimit, "emails", step => {
+            hostkitEmailsLimit += step;
+            renderEmailRows();
+        });
+    };
+    renderEmailRows();
 
     const renderResRows = () => {
         const q = hostkitSearchQuery.trim().toLowerCase();
@@ -7583,10 +7739,12 @@ function renderHostkitInvoicingTab(data) {
             td.textContent = "Sem reservas para os filtros selecionados.";
             tr.appendChild(td);
             tbody.appendChild(tr);
+            hkRenderPagination("hk-res-load-bar", 0, hostkitResLimit, "reservas", () => {});
             return;
         }
 
-        filtered.forEach(r => {
+        const visibleRes = filtered.slice(0, hostkitResLimit);
+        visibleRes.forEach(r => {
             const tr = document.createElement("tr");
             tr.appendChild(hkTd(r.rcode || "-"));
             tr.appendChild(hkTd(r.property_name || "-"));
@@ -7616,22 +7774,31 @@ function renderHostkitInvoicingTab(data) {
             tr.appendChild(tdArch);
             tbody.appendChild(tr);
         });
+
+        hkRenderPagination("hk-res-load-bar", filtered.length, hostkitResLimit, "reservas", step => {
+            hostkitResLimit += step;
+            renderResRows();
+        });
     };
 
     document.getElementById("hk-res-search").addEventListener("input", e => {
         hostkitSearchQuery = e.target.value;
+        hostkitResLimit = 10;
         renderResRows();
     });
     document.getElementById("hk-res-prop").addEventListener("change", e => {
         hostkitPropFilter = e.target.value;
+        hostkitResLimit = 10;
         renderResRows();
     });
     document.getElementById("hk-res-inv").addEventListener("change", e => {
         hostkitInvFilter = e.target.value;
+        hostkitResLimit = 10;
         renderResRows();
     });
     document.getElementById("hk-res-arch").addEventListener("change", e => {
         hostkitArchFilter = e.target.value;
+        hostkitResLimit = 10;
         renderResRows();
     });
     renderResRows();
@@ -7641,35 +7808,25 @@ function renderHostkitStatsTab(data) {
     const panel = document.getElementById("hk-tab-content");
     if (!panel) return;
 
-    const months = Array.isArray(data.monthly_stats) ? data.monthly_stats : [];
-    const propStats = Array.isArray(data.property_stats) ? data.property_stats : [];
+    const { refDateStr, enrichedMonths: months, enrichedProps: propStats, weightedMonthlyPerAl } = computeHostkitActiveMetrics(data);
     const crossExamples = Array.isArray(data.cross_month_examples) ? data.cross_month_examples : [];
 
     const totalNights = months.reduce((acc, m) => acc + Number(m.nights || 0), 0);
     const totalNet = months.reduce((acc, m) => acc + Number(m.net_amount || 0), 0);
-    const bestMonth = months.reduce((best, m) => (!best || Number(m.net_amount) > Number(best.net_amount) ? m : best), null);
     const avgPerNight = totalNights > 0 ? (totalNet / totalNights) : 0;
 
     panel.innerHTML = `
         <div class="hk-wrap">
-            <div class="hk-meta-bar">
-                <span>💡 <strong>Como é calculado:</strong> entra apenas o valor <strong>líquido ganho sem comissão</strong> (<code>received_amount</code>), dividido proporcionalmente pelo número de noites em cada mês do calendário (exacto ao cêntimo).</span>
-            </div>
             <div class="hk-kpi-grid">
-                <div class="hk-card">
-                    <div class="hk-card-label">Ganho Líquido na Janela</div>
-                    <div class="hk-card-val">${hkEscapeHtml(hkFormatEur(totalNet))}</div>
-                    <div class="hk-card-sub">${totalNights} noites ocupadas no total</div>
-                </div>
                 <div class="hk-card">
                     <div class="hk-card-label">Média Líquida / Noite</div>
                     <div class="hk-card-val">${hkEscapeHtml(hkFormatEur(avgPerNight))}</div>
-                    <div class="hk-card-sub">Média ponderada nos ${propStats.length} ALs</div>
+                    <div class="hk-card-sub">${totalNights} noites ocupadas em ${propStats.length} ALs</div>
                 </div>
                 <div class="hk-card">
-                    <div class="hk-card-label">Melhor Mês (Líquido)</div>
-                    <div class="hk-card-val">${bestMonth ? hkEscapeHtml(bestMonth.month) : "-"}</div>
-                    <div class="hk-card-sub">${bestMonth ? hkEscapeHtml(hkFormatEur(bestMonth.net_amount)) + " (" + hkEscapeHtml(bestMonth.nights) + " noites)" : "-"}</div>
+                    <div class="hk-card-label">Média Líquida / Mês (por AL)</div>
+                    <div class="hk-card-val">${weightedMonthlyPerAl != null ? hkEscapeHtml(hkFormatEur(weightedMonthlyPerAl)) : "-"}</div>
+                    <div class="hk-card-sub">Desde a 1ª reserva de cada AL até ${hkEscapeHtml(refDateStr)}</div>
                 </div>
             </div>
             <div class="hk-panel">
@@ -7677,15 +7834,18 @@ function renderHostkitStatsTab(data) {
                 <div id="hk-monthly-chart" class="hk-chart-wrap"></div>
             </div>
             <div class="hk-panel">
-                <h2><span>📅 Detalhe por Mês (Prorrateado por Noite)</span></h2>
+                <h2><span>📅 Detalhe por Mês (com ALs Ativos desde a 1ª Reserva)</span></h2>
                 <div class="hk-table-wrap">
                     <table class="hk-table">
                         <thead>
                             <tr>
                                 <th>Mês</th>
+                                <th class="num">ALs Ativos</th>
+                                <th class="num">Ocupação</th>
                                 <th class="num">Noites</th>
                                 <th class="num">Reservas</th>
                                 <th class="num">Ganho Líquido</th>
+                                <th class="num">Média / AL</th>
                                 <th class="num">Média / Noite</th>
                             </tr>
                         </thead>
@@ -7695,16 +7855,26 @@ function renderHostkitStatsTab(data) {
                 </div>
             </div>
             <div class="hk-panel">
-                <h2><span>🏡 Rentabilidade por Alojamento (Líquido)</span></h2>
+                <h2>
+                    <span>🏡 Rentabilidade por Alojamento (desde a 1ª Reserva)</span>
+                    <select id="hk-prop-sort" class="hk-select" aria-label="Ordenar alojamentos">
+                        <option value="monthly_avg" ${hostkitPropSort === "monthly_avg" ? "selected" : ""}>Ordenar: Média / Mês (desde 1ª res.)</option>
+                        <option value="total_net" ${hostkitPropSort === "total_net" ? "selected" : ""}>Ordenar: Ganho Líquido Total</option>
+                        <option value="avg_night" ${hostkitPropSort === "avg_night" ? "selected" : ""}>Ordenar: Média / Noite</option>
+                        <option value="occupancy" ${hostkitPropSort === "occupancy" ? "selected" : ""}>Ordenar: Ocupação (até hoje)</option>
+                    </select>
+                </h2>
                 <div class="hk-table-wrap">
                     <table class="hk-table">
                         <thead>
                             <tr>
                                 <th>Alojamento</th>
+                                <th>1ª Reserva</th>
                                 <th class="num">Noites</th>
-                                <th class="num">Reservas</th>
-                                <th class="num">Ganho Líquido</th>
+                                <th class="num">Ocupação (até hoje)</th>
+                                <th class="num">Média / Mês (desde 1ª res.)</th>
                                 <th class="num">Média / Noite</th>
+                                <th class="num">Ganho Líquido (Total)</th>
                                 <th>Quota</th>
                             </tr>
                         </thead>
@@ -7789,7 +7959,8 @@ function renderHostkitStatsTab(data) {
             rect.setAttribute("rx", "6");
             rect.setAttribute("fill", currentTheme === "outono" ? "#f59e0b" : (currentTheme === "cyber" ? "#00ff41" : "#0d9488"));
             const tt = document.createElementNS(svgNS, "title");
-            tt.textContent = `${m.month}: ${hkFormatEur(m.net_amount)} (${m.nights} noites)`;
+            const avgTxt = m.avgPerActiveAl != null ? ` · ${hkFormatEur(m.avgPerActiveAl)}/AL` : "";
+            tt.textContent = `${m.month}: ${hkFormatEur(m.net_amount)} (${m.nights} noites${avgTxt})`;
             rect.appendChild(tt);
             svg.appendChild(rect);
 
@@ -7820,44 +7991,67 @@ function renderHostkitStatsTab(data) {
     months.forEach(m => {
         const tr = document.createElement("tr");
         tr.appendChild(hkTd(hkFormatMonthLabel(m.month)));
+        const alsText = m.openedCount > 0 ? `${m.equivALs.toFixed(1).replace(".", ",")} (${m.openedCount})` : "-";
+        tr.appendChild(hkTd(alsText, "num"));
+        tr.appendChild(hkTd(m.occPct != null ? `${m.occPct.toFixed(1).replace(".", ",")}%` : "-", "num"));
         tr.appendChild(hkTd(m.nights ?? 0, "num"));
         tr.appendChild(hkTd(m.reservation_touches ?? 0, "num"));
         tr.appendChild(hkTd(hkFormatEur(m.net_amount), "num"));
+        tr.appendChild(hkTd(m.avgPerActiveAl != null ? hkFormatEur(m.avgPerActiveAl) : "-", "num"));
         tr.appendChild(hkTd(hkFormatEur(m.avg_net_per_night), "num"));
         mTbody.appendChild(tr);
     });
     const mTfoot = document.getElementById("hk-monthly-tfoot");
     if (months.length > 0) {
         const trF = document.createElement("tr");
-        trF.appendChild(hkTd("Total"));
+        trF.appendChild(hkTd("Total / Média Global"));
+        trF.appendChild(hkTd("-", "num"));
+        trF.appendChild(hkTd("-", "num"));
         trF.appendChild(hkTd(totalNights, "num"));
         trF.appendChild(hkTd("-", "num"));
         trF.appendChild(hkTd(hkFormatEur(totalNet), "num"));
+        trF.appendChild(hkTd(weightedMonthlyPerAl != null ? hkFormatEur(weightedMonthlyPerAl) : "-", "num"));
         trF.appendChild(hkTd(hkFormatEur(avgPerNight), "num"));
         mTfoot.appendChild(trF);
     }
 
-    const pTbody = document.getElementById("hk-prop-tbody");
-    const propTotalNet = propStats.reduce((acc, p) => acc + Math.max(0, Number(p.net_amount || 0)), 0);
-    propStats.forEach(p => {
-        const tr = document.createElement("tr");
-        tr.appendChild(hkTd(p.property_name || `AL ${p.apid}`));
-        tr.appendChild(hkTd(p.nights ?? 0, "num"));
-        tr.appendChild(hkTd(p.reservation_count ?? 0, "num"));
-        tr.appendChild(hkTd(hkFormatEur(p.net_amount), "num"));
-        tr.appendChild(hkTd(hkFormatEur(p.avg_net_per_night), "num"));
+    const renderPropRows = () => {
+        const pTbody = document.getElementById("hk-prop-tbody");
+        pTbody.textContent = "";
+        const propTotalNet = propStats.reduce((acc, p) => acc + Math.max(0, Number(p.net_amount || 0)), 0);
+        const sortedProps = propStats.slice().sort((a, b) => {
+            if (hostkitPropSort === "total_net") return Number(b.net_amount || 0) - Number(a.net_amount || 0);
+            if (hostkitPropSort === "avg_night") return Number(b.avg_net_per_night || 0) - Number(a.avg_net_per_night || 0);
+            if (hostkitPropSort === "occupancy") return (b.occToRef ?? -1) - (a.occToRef ?? -1);
+            return (b.avgMonthActive ?? -1) - (a.avgMonthActive ?? -1);
+        });
+        sortedProps.forEach(p => {
+            const tr = document.createElement("tr");
+            tr.appendChild(hkTd(p.displayName));
+            tr.appendChild(hkTd(p.firstReservationDate || "-"));
+            tr.appendChild(hkTd(p.nights ?? 0, "num"));
+            tr.appendChild(hkTd(p.occToRef != null ? `${p.occToRef.toFixed(1).replace(".", ",")}%` : "-", "num"));
+            tr.appendChild(hkTd(p.avgMonthActive != null ? hkFormatEur(p.avgMonthActive) : "-", "num"));
+            tr.appendChild(hkTd(hkFormatEur(p.avg_net_per_night), "num"));
+            tr.appendChild(hkTd(hkFormatEur(p.net_amount), "num"));
 
-        const pct = propTotalNet > 0 ? Math.round((Math.max(0, Number(p.net_amount || 0)) / propTotalNet) * 1000) / 10 : 0;
-        const tdShare = document.createElement("td");
-        const bar = hkEl("span", "hk-share-bar");
-        const fill = hkEl("span", "hk-share-fill");
-        fill.style.width = `${Math.min(100, pct)}%`;
-        bar.appendChild(fill);
-        tdShare.appendChild(bar);
-        tdShare.appendChild(document.createTextNode(`${pct.toFixed(1)}%`));
-        tr.appendChild(tdShare);
-        pTbody.appendChild(tr);
+            const pct = propTotalNet > 0 ? Math.round((Math.max(0, Number(p.net_amount || 0)) / propTotalNet) * 1000) / 10 : 0;
+            const tdShare = document.createElement("td");
+            const bar = hkEl("span", "hk-share-bar");
+            const fill = hkEl("span", "hk-share-fill");
+            fill.style.width = `${Math.min(100, pct)}%`;
+            bar.appendChild(fill);
+            tdShare.appendChild(bar);
+            tdShare.appendChild(document.createTextNode(`${pct.toFixed(1)}%`));
+            tr.appendChild(tdShare);
+            pTbody.appendChild(tr);
+        });
+    };
+    document.getElementById("hk-prop-sort").addEventListener("change", e => {
+        hostkitPropSort = e.target.value;
+        renderPropRows();
     });
+    renderPropRows();
 
     const cTbody = document.getElementById("hk-cross-tbody");
     if (crossExamples.length === 0) {
