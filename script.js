@@ -7460,7 +7460,7 @@ function hkRenderPagination(containerId, totalCount, visibleLimit, itemLabel, on
 }
 
 function hkPropertyRevenueShare(propName) {
-    return /^vizinho\s*[123]\b/i.test(String(propName || "").trim()) ? 0.55 : 1.0;
+    return /^vizinho\s*[123]\b/i.test(String(propName || "").trim()) ? 0.45 : 1.0;
 }
 
 function hkRound2(val) {
@@ -7751,7 +7751,7 @@ function renderHostkitInvoicingTab(data) {
                 <div class="hk-card">
                     <div class="hk-card-label">Ganho Bruto (s/ Taxas Airbnb)</div>
                     <div class="hk-card-val">${hkEscapeHtml(hkFormatEur(s.total_net_amount))}</div>
-                    <div class="hk-card-sub">Tua parte (c/ 55% Vizinho 1–3): ${hkEscapeHtml(hkFormatEur(ownerGrossShare))} · Comissões: ${hkEscapeHtml(hkFormatEur(s.total_host_commission))}</div>
+                    <div class="hk-card-sub">Tua parte (c/ 45% Vizinho 1–3): ${hkEscapeHtml(hkFormatEur(ownerGrossShare))} · Comissões: ${hkEscapeHtml(hkFormatEur(s.total_host_commission))}</div>
                 </div>
             </div>
             <div class="hk-panel">
@@ -8275,7 +8275,7 @@ function renderHostkitNetSalaryTab(data) {
                 <div class="hk-card">
                     <div class="hk-card-label">Ganho Bruto (s/ Taxas Airbnb)</div>
                     <div class="hk-card-val">${hkEscapeHtml(hkFormatEur(realGross))}</div>
-                    <div class="hk-card-sub">Até ${hkEscapeHtml(currentYm)} · c/ 55% Vizinho 1–3</div>
+                    <div class="hk-card-sub">Até ${hkEscapeHtml(currentYm)} · c/ 45% Vizinho 1–3</div>
                 </div>
                 <div class="hk-card">
                     <div class="hk-card-label">Salários das Limpezas</div>
@@ -8283,24 +8283,24 @@ function renderHostkitNetSalaryTab(data) {
                     <div class="hk-card-sub">Pagos + pendentes na aba Pagamentos (até ${hkEscapeHtml(currentYm)})</div>
                 </div>
                 <div class="hk-card">
-                    <div class="hk-card-label">Ganho Líquido (após Salário)</div>
+                    <div class="hk-card-label">Ganho Líquido</div>
                     <div class="hk-card-val">${hkEscapeHtml(hkFormatEur(realNet))}</div>
                     <div class="hk-card-sub">Margem ${realMargin.toFixed(1).replace(".", ",")}% · Média ${hkEscapeHtml(hkFormatEur(avgMonthlyNet))}/mês (${realMonthCount} meses)</div>
                 </div>
                 <div class="hk-card">
                     <div class="hk-card-label">Média Bruta / Noite (s/ taxas)</div>
                     <div class="hk-card-val">${hkEscapeHtml(hkFormatEur(avgPerNight))}</div>
-                    <div class="hk-card-sub">${totalNights} noites · ${propStats.length} ALs (c/ 55% Vizinho 1–3)</div>
+                    <div class="hk-card-sub">${totalNights} noites · ${propStats.length} ALs (c/ 45% Vizinho 1–3)</div>
                 </div>
                 <div class="hk-card">
                     <div class="hk-card-label">Média Bruta / Mês (por AL)</div>
                     <div class="hk-card-val">${weightedMonthlyPerAl != null ? hkEscapeHtml(hkFormatEur(weightedMonthlyPerAl)) : "-"}</div>
-                    <div class="hk-card-sub">Desde a 1ª reserva de cada AL até ${hkEscapeHtml(refDateStr)} (c/ 55% Vizinhos)</div>
+                    <div class="hk-card-sub">Desde a 1ª reserva de cada AL até ${hkEscapeHtml(refDateStr)} (c/ 45% Vizinhos)</div>
                 </div>
             </div>
             <div class="hk-panel">
                 <h2>
-                    <span>📈 Evolução Mensal — Ganho Líquido (após Salário)</span>
+                    <span>📈 Evolução Mensal — Sem Descontar Salários</span>
                     ${hasCurrentInChart ? `<span class="hk-legend-badge"><span class="hk-legend-dot"></span>Mês atual (${hkEscapeHtml(hkShortMonthAxisLabel(currentYm))})</span>` : ""}
                 </h2>
                 <div id="hk-net-chart" class="hk-chart-wrap"></div>
@@ -8322,7 +8322,7 @@ function renderHostkitNetSalaryTab(data) {
                                 <th class="num" data-sort-key="touches"><button type="button" class="hk-sort-btn">Reservas <span class="hk-sort-arrow">⇅</span></button></th>
                                 <th class="num" data-sort-key="gross"><button type="button" class="hk-sort-btn">Ganho Bruto (s/ taxas) <span class="hk-sort-arrow">⇅</span></button></th>
                                 <th class="num" data-sort-key="salary"><button type="button" class="hk-sort-btn">Salários Limpezas <span class="hk-sort-arrow">⇅</span></button></th>
-                                <th class="num" data-sort-key="net"><button type="button" class="hk-sort-btn">Ganho Líquido (após salário) <span class="hk-sort-arrow">⇅</span></button></th>
+                                <th class="num" data-sort-key="net"><button type="button" class="hk-sort-btn">Ganho Líquido <span class="hk-sort-arrow">⇅</span></button></th>
                                 <th class="num" data-sort-key="net_al"><button type="button" class="hk-sort-btn">Líquido / AL <span class="hk-sort-arrow">⇅</span></button></th>
                                 <th class="num" data-sort-key="avg_night"><button type="button" class="hk-sort-btn">Média / Noite <span class="hk-sort-arrow">⇅</span></button></th>
                                 <th class="num" data-sort-key="margin"><button type="button" class="hk-sort-btn">Margem <span class="hk-sort-arrow">⇅</span></button></th>
@@ -8410,17 +8410,12 @@ function renderHostkitNetSalaryTab(data) {
             </div>
             <div class="hk-chart-detail-grid">
                 <div class="hk-chart-detail-item">
-                    <div class="hk-chart-detail-lbl">Ganho Bruto (s/ taxas)</div>
-                    <div class="hk-chart-detail-val">${hkEscapeHtml(hkFormatEur(sel.gross))}</div>
-                    <div class="hk-chart-detail-sub">Com 55% Vizinho 1–3</div>
-                </div>
-                <div class="hk-chart-detail-item">
                     <div class="hk-chart-detail-lbl">Salários Limpezas</div>
                     <div class="hk-chart-detail-val">- ${hkEscapeHtml(hkFormatEur(sel.salary))}</div>
                     <div class="hk-chart-detail-sub">Pagos + pendentes no mês</div>
                 </div>
                 <div class="hk-chart-detail-item">
-                    <div class="hk-chart-detail-lbl">Ganho Líquido (após Salário)</div>
+                    <div class="hk-chart-detail-lbl">Ganho Líquido</div>
                     <div class="hk-chart-detail-val">${hkEscapeHtml(hkFormatEur(sel.net))}</div>
                     <div class="hk-chart-detail-sub">${hkEscapeHtml(marginText)} · ${hkEscapeHtml(netAlText)}</div>
                 </div>
@@ -8439,9 +8434,9 @@ function renderHostkitNetSalaryTab(data) {
                 hostkitSelectedChartMonth = monthKey;
                 drawChartAndDetail(false);
             },
-            r => r.net,
-            (r, isCur) => `${r.month}${isCur ? " (Mês atual)" : ""}: Líquido ${hkFormatEur(r.net)} (Bruto ${hkFormatEur(r.gross)} − Salários ${hkFormatEur(r.salary)})`,
-            "Gráfico de barras do ganho líquido mensal após salários das limpezas"
+            r => r.gross,
+            (r, isCur) => `${r.month}${isCur ? " (Mês atual)" : ""}: ${hkFormatEur(r.gross)} (Salários ${hkFormatEur(r.salary)} · Ganho Líquido ${hkFormatEur(r.net)})`,
+            "Gráfico de barras do valor líquido mensal antes dos salários das limpezas"
         );
         renderSelectedMonthCard();
     };
@@ -8583,7 +8578,7 @@ function renderHostkitNetSalaryTab(data) {
     if (totBar) {
         totBar.innerHTML = `
             <span><strong>Total de reservas na janela:</strong> ${totalUniqueReservations} reservas · ${totalNights} noites</span>
-            <span><strong>Valor total (ganho bruto s/ taxas, c/ 55% Vizinho 1–3):</strong> ${hkEscapeHtml(hkFormatEur(totalAdjNet))} <span style="opacity:0.75;">(100% Hostkit: ${hkEscapeHtml(hkFormatEur(totalRawNet))})</span></span>
+            <span><strong>Valor total (ganho bruto s/ taxas, c/ 45% Vizinho 1–3):</strong> ${hkEscapeHtml(hkFormatEur(totalAdjNet))} <span style="opacity:0.75;">(100% Hostkit: ${hkEscapeHtml(hkFormatEur(totalRawNet))})</span></span>
         `;
     }
 
@@ -8672,7 +8667,7 @@ function renderHostkitNetSalaryTab(data) {
             tdProp.appendChild(document.createTextNode(ex.property_name || "-"));
             if (share < 1) {
                 tdProp.appendChild(document.createTextNode(" "));
-                tdProp.appendChild(hkEl("span", "hk-badge hk-badge-info", "55%"));
+                tdProp.appendChild(hkEl("span", "hk-badge hk-badge-info", "45%"));
             }
             tr.appendChild(tdProp);
             tr.appendChild(hkTd(ex.check_in || "-"));
@@ -8728,7 +8723,7 @@ function showHostkitView() {
             </div>
             <div class="hk-tablist" role="tablist" aria-label="Secções Hostkit">
                 <button id="hk-btn-invoicing" role="tab" aria-selected="${isInv ? "true" : "false"}" onclick="window.switchHostkitSubTab('invoicing')" class="hk-tab-btn">🧾 Auto-Faturação & Reservas</button>
-                <button id="hk-btn-net" role="tab" aria-selected="${isNet ? "true" : "false"}" onclick="window.switchHostkitSubTab('net_profit')" class="hk-tab-btn">💶 Ganho Líquido (após Salários)</button>
+                <button id="hk-btn-net" role="tab" aria-selected="${isNet ? "true" : "false"}" onclick="window.switchHostkitSubTab('net_profit')" class="hk-tab-btn">💶 Ganho Líquido</button>
             </div>
             <div id="hk-tab-content" role="tabpanel" aria-labelledby="${isNet ? "hk-btn-net" : "hk-btn-invoicing"}"></div>
         </div>
