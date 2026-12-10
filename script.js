@@ -1055,9 +1055,30 @@
         }
         .hk-badge-ok { background: rgba(16, 185, 129, 0.16); color: #047857; }
         .hk-badge-warn { background: rgba(245, 158, 11, 0.18); color: #b45309; }
+        .hk-badge-danger { background: rgba(239, 68, 68, 0.16); color: #dc2626; }
         .hk-badge-info { background: rgba(2, 132, 199, 0.14); color: #0369a1; }
         .hk-badge-muted { background: rgba(107, 114, 128, 0.16); color: #374151; }
-        .hk-chart-wrap { overflow-x: visible; padding: 6px 0; width: 100%; }
+        .hk-chart-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 6px 0; width: 100%; }
+        .hk-table tr.hk-row-current td { background: rgba(249, 115, 22, 0.12); font-weight: 700; }
+        .hk-table tr.hk-row-current td:first-child { box-shadow: inset 3px 0 0 #f97316; }
+        .hk-chart-detail {
+            margin-top: 12px; padding: 14px 16px; border-radius: 12px;
+            background: rgba(13, 148, 136, 0.08); border: 1.5px solid rgba(13, 148, 136, 0.3);
+            display: flex; flex-direction: column; gap: 10px;
+        }
+        .hk-chart-detail-head {
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 14px;
+        }
+        .hk-chart-detail-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px;
+        }
+        .hk-chart-detail-item {
+            padding: 10px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.72);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        .hk-chart-detail-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.35px; opacity: 0.78; font-weight: 700; }
+        .hk-chart-detail-val { font-size: 18px; font-weight: 800; margin-top: 3px; font-variant-numeric: tabular-nums; }
+        .hk-chart-detail-sub { font-size: 11.5px; opacity: 0.8; margin-top: 2px; font-variant-numeric: tabular-nums; }
         .hk-legend-badge {
             display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px;
             border-radius: 999px; font-size: 12px; font-weight: 700;
@@ -1093,26 +1114,35 @@
         body[data-theme="outono"] .hk-table th { background: rgba(255, 255, 255, 0.05); }
         body[data-theme="outono"] .hk-table th, body[data-theme="outono"] .hk-table td { border-bottom-color: rgba(255, 255, 255, 0.08); }
         body[data-theme="outono"] .hk-load-bar { border-top-color: rgba(255, 255, 255, 0.1); }
+        body[data-theme="outono"] .hk-chart-detail { background: rgba(245, 158, 11, 0.1); border-color: rgba(245, 158, 11, 0.32); }
+        body[data-theme="outono"] .hk-chart-detail-item { background: rgba(18, 16, 14, 0.72); border-color: rgba(245, 158, 11, 0.22); }
         body[data-theme="outono"] .hk-badge-ok { color: #34d399; }
         body[data-theme="outono"] .hk-badge-warn { color: #fbbf24; }
+        body[data-theme="outono"] .hk-badge-danger { color: #f87171; background: rgba(239, 68, 68, 0.18); }
         body[data-theme="outono"] .hk-badge-info { color: #38bdf8; }
         body[data-theme="outono"] .hk-badge-muted { color: #d1d5db; }
+        body[data-theme="outono"] .hk-table tr.hk-row-current td { background: rgba(56, 189, 248, 0.13); }
+        body[data-theme="outono"] .hk-table tr.hk-row-current td:first-child { box-shadow: inset 3px 0 0 #38bdf8; }
         body[data-theme="outono"] .hk-share-bar { background: rgba(255, 255, 255, 0.12); }
 
-        body[data-theme="cyber"] .hk-card, body[data-theme="cyber"] .hk-panel, body[data-theme="cyber"] .hk-meta-bar { background: rgba(0, 20, 0, 0.85); border: 1px solid #00ff41; border-radius: 0; color: #00ff41; }
+        body[data-theme="cyber"] .hk-card, body[data-theme="cyber"] .hk-panel, body[data-theme="cyber"] .hk-meta-bar, body[data-theme="cyber"] .hk-chart-detail, body[data-theme="cyber"] .hk-chart-detail-item { background: rgba(0, 20, 0, 0.85); border: 1px solid #00ff41; border-radius: 0; color: #00ff41; }
         body[data-theme="cyber"] .hk-tab-btn { background: #000; border: 1px solid #00ff41; color: #00ff41; border-radius: 0; }
         body[data-theme="cyber"] .hk-tab-btn[aria-selected="true"] { background: #00ff41; color: #000; }
         body[data-theme="cyber"] .hk-input, body[data-theme="cyber"] .hk-select { background: #001400; border: 1px solid #00ff41; color: #00ff41; border-radius: 0; }
         body[data-theme="cyber"] .hk-table th, body[data-theme="cyber"] .hk-table td { border-bottom-color: rgba(0, 255, 65, 0.25); }
         body[data-theme="cyber"] .hk-badge-ok, body[data-theme="cyber"] .hk-badge-warn, body[data-theme="cyber"] .hk-badge-info { color: #00ff41; border: 1px solid #00ff41; background: transparent; }
+        body[data-theme="cyber"] .hk-badge-danger { color: #ff4d4d; border: 1px solid #ff4d4d; background: transparent; }
+        body[data-theme="cyber"] .hk-table tr.hk-row-current td { background: rgba(250, 204, 21, 0.12); color: #facc15; }
 
-        body[data-theme="quadro"] .hk-card, body[data-theme="quadro"] .hk-panel, body[data-theme="quadro"] .hk-meta-bar { background: rgba(255, 255, 255, 0.04); border: 1.5px dashed rgba(255, 255, 255, 0.35); color: #e2ddd0; }
+        body[data-theme="quadro"] .hk-card, body[data-theme="quadro"] .hk-panel, body[data-theme="quadro"] .hk-meta-bar, body[data-theme="quadro"] .hk-chart-detail, body[data-theme="quadro"] .hk-chart-detail-item { background: rgba(255, 255, 255, 0.04); border: 1.5px dashed rgba(255, 255, 255, 0.35); color: #e2ddd0; }
         body[data-theme="quadro"] .hk-tab-btn { background: transparent; border: 1.5px dashed rgba(255, 255, 255, 0.4); color: #e2ddd0; }
         body[data-theme="quadro"] .hk-tab-btn[aria-selected="true"] { background: rgba(255, 224, 102, 0.2); border-color: #ffe066; color: #ffe066; }
         body[data-theme="quadro"] .hk-input, body[data-theme="quadro"] .hk-select { background: rgba(26, 46, 26, 0.92); border: 1px dashed rgba(255, 255, 255, 0.45); color: #e2ddd0; }
         body[data-theme="quadro"] .hk-badge-ok { color: #86efac; }
         body[data-theme="quadro"] .hk-badge-warn { color: #fde047; }
+        body[data-theme="quadro"] .hk-badge-danger { color: #fca5a5; }
         body[data-theme="quadro"] .hk-badge-info { color: #7dd3fc; }
+        body[data-theme="quadro"] .hk-table tr.hk-row-current td { background: rgba(255, 224, 102, 0.12); }
     `;
     document.head.appendChild(style);
 
@@ -1260,6 +1290,10 @@ let hostkitEmailsLimit = 10;
 let hostkitResLimit = 10;
 let hostkitPropSortKey = "monthly_avg";
 let hostkitPropSortDir = "desc";
+let hostkitMonthSortKey = "month";
+let hostkitMonthSortDir = "asc";
+let hostkitShowAllMonths = false;
+let hostkitSelectedChartMonth = null;
 let currentView = "cleaning";
 try {
     const urlParams = new URLSearchParams(window.location.search);
@@ -1269,10 +1303,8 @@ try {
     } else if (urlParams.has("hostkit") || urlParams.has("faturacao") || hash.includes("hostkit") || hash.includes("faturacao")) {
         currentView = "hostkit";
         const tabParam = (urlParams.get("tab") || "").toLowerCase();
-        if (hash.includes("liquido") || hash.includes("salario") || tabParam === "net_profit" || tabParam === "liquido") {
+        if (hash.includes("liquido") || hash.includes("salario") || hash.includes("stats") || tabParam === "net_profit" || tabParam === "liquido" || tabParam === "stats") {
             hostkitSubTab = "net_profit";
-        } else if (hash.includes("stats") || tabParam === "stats") {
-            hostkitSubTab = "stats";
         }
     }
 } catch(e) {}
@@ -7367,8 +7399,14 @@ function hkFormatMonthLabel(ym) {
     if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return ym || "-";
     const [y, m] = ym.split("-").map(Number);
     const d = new Date(y, m - 1, 1);
-    const lbl = d.toLocaleDateString("pt-PT", { month: "short", year: "numeric" });
-    return lbl.charAt(0).toUpperCase() + lbl.slice(1) + ` (${ym})`;
+    return d.toLocaleDateString("pt-PT", { month: "long", year: "numeric" }).replace(/\s+de\s+/i, " ");
+}
+
+function hkAddMonths(ym, deltaMonths) {
+    if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return ym;
+    const [y, m] = ym.split("-").map(Number);
+    const d = new Date(Date.UTC(y, m - 1 + deltaMonths, 1));
+    return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
 }
 
 function hkEl(tag, cls, text) {
@@ -7485,9 +7523,11 @@ function computeHostkitActiveMetrics(data) {
         if (p && ciMs != null && refMs != null && n > 0) {
             const accNights = Math.max(0, Math.min(n, hkDaysBetweenUtcMs(ciMs, refMs)));
             const accAdjNet = (resAdjNet / n) * accNights;
-            if (!accruedByProp[p]) accruedByProp[p] = { accNights: 0, accNet: 0 };
+            const accRawNet = (resRawNet / n) * accNights;
+            if (!accruedByProp[p]) accruedByProp[p] = { accNights: 0, accNet: 0, accRawNet: 0 };
             accruedByProp[p].accNights += accNights;
             accruedByProp[p].accNet += accAdjNet;
+            accruedByProp[p].accRawNet += accRawNet;
         }
     });
 
@@ -7549,18 +7589,21 @@ function computeHostkitActiveMetrics(data) {
         const fStr = firstCiByProp[name] || null;
         const fMs = hkParseYmdUtcMs(fStr);
         const activeDaysToRef = (fMs != null && refMs != null) ? Math.max(0, hkDaysBetweenUtcMs(fMs, refMs)) : 0;
-        const acc = accruedByProp[name] || { accNights: 0, accNet: 0 };
+        const acc = accruedByProp[name] || { accNights: 0, accNet: 0, accRawNet: 0 };
         const nights = Number(p.nights || 0);
         const adjTotal = adjTotalByProp[name] !== undefined ? hkRound2(adjTotalByProp[name]) : hkRound2(Number(p.net_amount || 0) * share);
         const rawTotal = rawTotalByProp[name] !== undefined ? hkRound2(rawTotalByProp[name]) : Number(p.net_amount || 0);
         const avgNightAdj = nights > 0 ? adjTotal / nights : 0;
+        const avgNightRaw = nights > 0 ? rawTotal / nights : 0;
 
         let occToRef = null;
         let avgMonthActive = null;
+        let rawAvgMonthActive = null;
         if (activeDaysToRef > 0) {
             const activeMonths = activeDaysToRef / (365.25 / 12);
             occToRef = (acc.accNights / activeDaysToRef) * 100;
             avgMonthActive = acc.accNet / activeMonths;
+            rawAvgMonthActive = acc.accRawNet / activeMonths;
             sumAccruedNet += acc.accNet;
             sumActiveMonths += activeMonths;
         }
@@ -7569,6 +7612,8 @@ function computeHostkitActiveMetrics(data) {
             displayName: name,
             sharePct: Math.round(share * 100),
             rawNetAmount: rawTotal,
+            rawAvgPerNight: avgNightRaw,
+            rawAvgMonthActive,
             net_amount: adjTotal,
             avg_net_per_night: avgNightAdj,
             firstReservationDate: fStr,
@@ -7625,11 +7670,7 @@ window.refreshHostkitSnapshot = function() {
 };
 
 window.switchHostkitSubTab = function(tabName) {
-    if (tabName === "stats" || tabName === "net_profit") {
-        hostkitSubTab = tabName;
-    } else {
-        hostkitSubTab = "invoicing";
-    }
+    hostkitSubTab = (tabName === "net_profit" || tabName === "stats") ? "net_profit" : "invoicing";
     showHostkitView();
 };
 
@@ -7772,13 +7813,16 @@ function renderHostkitInvoicingTab(data) {
             hkRenderPagination("hk-emails-load-bar", 0, hostkitEmailsLimit, "emails", () => {});
             return;
         }
+        const cancelledRcodes = new Set(
+            emails.filter(e => e && e.event_type === "cancelled" && e.rcode).map(e => e.rcode)
+        );
         const visibleEmails = emails.slice(0, hostkitEmailsLimit);
         visibleEmails.forEach(em => {
             const tr = document.createElement("tr");
             tr.appendChild(hkTd(em.received_at_lisbon || "-"));
-            const evtMap = { confirmed: "Confirmada", altered: "Alterada", cancelled: "Cancelada" };
+            const evtMap = { confirmed: "Confirmada", altered: "Alterada", cancelled: "Cancelamento" };
             const tdEvt = document.createElement("td");
-            const evtCls = em.event_type === "cancelled" ? "hk-badge-warn" : "hk-badge-info";
+            const evtCls = em.event_type === "cancelled" ? "hk-badge-ok" : "hk-badge-info";
             tdEvt.appendChild(hkEl("span", `hk-badge ${evtCls}`, evtMap[em.event_type] || em.event_type || "-"));
             tr.appendChild(tdEvt);
             tr.appendChild(hkTd(em.rcode || "-"));
@@ -7791,10 +7835,21 @@ function renderHostkitInvoicingTab(data) {
             tr.appendChild(hkTd(hkFormatEur(em.email_commission), "num"));
 
             const tdSync = document.createElement("td");
-            const syncTxt = String(em.sync_status || "-");
-            const syncLow = syncTxt.toLowerCase();
-            const syncOk = em.in_hostkit || syncLow.includes("cancelada") || syncLow.includes("atualizada");
-            tdSync.appendChild(hkEl("span", `hk-badge ${syncOk ? "hk-badge-ok" : "hk-badge-warn"}`, syncTxt));
+            let syncTxt = String(em.sync_status || "-");
+            let syncLow = syncTxt.toLowerCase();
+            let badgeCls = "hk-badge-warn";
+            if (em.event_type === "cancelled") {
+                if (!em.in_hostkit || syncLow.includes("cancelamento") || syncLow.includes("cancelada")) {
+                    syncTxt = "Cancelamento";
+                    badgeCls = "hk-badge-ok";
+                }
+            } else if (!em.in_hostkit && (syncLow === "cancelada" || cancelledRcodes.has(em.rcode))) {
+                syncTxt = "Cancelada";
+                badgeCls = "hk-badge-danger";
+            } else if (em.in_hostkit || syncLow.includes("atualizada")) {
+                badgeCls = "hk-badge-ok";
+            }
+            tdSync.appendChild(hkEl("span", `hk-badge ${badgeCls}`, syncTxt));
             tr.appendChild(tdSync);
 
             const tdInv = document.createElement("td");
@@ -7946,21 +8001,22 @@ function hkShortMonthAxisLabel(ym) {
     return `${ym.slice(5, 7)}/${ym.slice(2, 4)}`;
 }
 
-function hkRenderMonthlyBarChart(hostId, items, currentYm, getValue, getTooltip, ariaLabel) {
+function hkRenderMonthlyBarChart(hostId, items, currentYm, selectedMonth, autoCenter, onSelectMonth, getValue, getTooltip, ariaLabel) {
     const chartHost = document.getElementById(hostId);
     if (!chartHost) return;
+    const prevScroll = chartHost.scrollLeft;
     chartHost.textContent = "";
-    const chartMonths = hkSelectChartMonthsWithCurrent(items, currentYm, 14);
+    const chartMonths = Array.isArray(items) ? items : [];
     if (chartMonths.length === 0) {
         chartHost.textContent = "Sem dados mensais disponíveis.";
         return;
     }
 
-    const vbW = 820, padL = 54, padR = 12, padT = 26, padB = 38, innerH = 196;
+    const padL = 58, padR = 20, padT = 32, padB = 42, innerH = 196;
+    const slotW = 86;
+    const barW = 50;
+    const vbW = Math.max(320, padL + padR + chartMonths.length * slotW);
     const vbH = padT + innerH + padB;
-    const plotW = vbW - padL - padR;
-    const slotW = plotW / chartMonths.length;
-    const barW = Math.min(46, Math.max(16, slotW * 0.68));
     const vals = chartMonths.map(m => Number(getValue(m) || 0));
     const maxPos = Math.max(100, ...vals);
     const minNeg = Math.min(0, ...vals);
@@ -7970,10 +8026,11 @@ function hkRenderMonthlyBarChart(hostId, items, currentYm, getValue, getTooltip,
     const svgNS = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(svgNS, "svg");
     svg.setAttribute("viewBox", `0 0 ${vbW} ${vbH}`);
-    svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
-    svg.style.width = "100%";
-    svg.style.height = "auto";
-    svg.style.maxHeight = "270px";
+    svg.setAttribute("width", String(vbW));
+    svg.setAttribute("height", String(vbH));
+    svg.style.width = `${vbW}px`;
+    svg.style.minWidth = `${vbW}px`;
+    svg.style.height = `${vbH}px`;
     svg.style.display = "block";
     svg.setAttribute("role", "img");
     svg.setAttribute("aria-label", ariaLabel);
@@ -7991,12 +8048,12 @@ function hkRenderMonthlyBarChart(hostId, items, currentYm, getValue, getTooltip,
         svg.appendChild(grid);
 
         const yLbl = document.createElementNS(svgNS, "text");
-        yLbl.setAttribute("x", String(padL - 7));
+        yLbl.setAttribute("x", String(padL - 8));
         yLbl.setAttribute("y", String(y + 4));
         yLbl.setAttribute("text-anchor", "end");
-        yLbl.setAttribute("font-size", "11");
+        yLbl.setAttribute("font-size", "12");
         yLbl.setAttribute("fill", "currentColor");
-        yLbl.setAttribute("opacity", "0.75");
+        yLbl.setAttribute("opacity", "0.78");
         yLbl.textContent = Math.round(valTick) + "€";
         svg.appendChild(yLbl);
     }
@@ -8005,23 +8062,33 @@ function hkRenderMonthlyBarChart(hostId, items, currentYm, getValue, getTooltip,
     const currentColor = currentTheme === "outono" ? "#38bdf8" : (currentTheme === "cyber" ? "#facc15" : "#f97316");
     const negativeColor = "#ef4444";
 
+    let focusXCenter = null;
+
     chartMonths.forEach((m, idx) => {
         const val = Number(getValue(m) || 0);
         const isCur = m.month === currentYm;
-        const barH = Math.max(3, (Math.abs(val) / range) * innerH);
+        const isSel = m.month === selectedMonth;
+        const barH = Math.max(4, (Math.abs(val) / range) * innerH);
         const xCenter = padL + idx * slotW + slotW / 2;
         const x = xCenter - barW / 2;
         const y = val >= 0 ? (zeroY - barH) : zeroY;
 
-        if (isCur) {
+        if (isCur) focusXCenter = xCenter;
+
+        if (isCur || isSel) {
             const halo = document.createElementNS(svgNS, "rect");
-            halo.setAttribute("x", String(x - 3));
-            halo.setAttribute("y", String(padT - 4));
-            halo.setAttribute("width", String(barW + 6));
-            halo.setAttribute("height", String(innerH + 6));
-            halo.setAttribute("rx", "8");
-            halo.setAttribute("fill", currentColor);
-            halo.setAttribute("fill-opacity", "0.12");
+            halo.setAttribute("x", String(x - 6));
+            halo.setAttribute("y", String(padT - 8));
+            halo.setAttribute("width", String(barW + 12));
+            halo.setAttribute("height", String(innerH + 38));
+            halo.setAttribute("rx", "10");
+            halo.setAttribute("fill", isSel ? "currentColor" : currentColor);
+            halo.setAttribute("fill-opacity", isSel ? "0.1" : "0.14");
+            if (isSel) {
+                halo.setAttribute("stroke", isCur ? currentColor : "currentColor");
+                halo.setAttribute("stroke-opacity", isCur ? "0.9" : "0.5");
+                halo.setAttribute("stroke-width", "1.5");
+            }
             svg.appendChild(halo);
         }
 
@@ -8030,8 +8097,12 @@ function hkRenderMonthlyBarChart(hostId, items, currentYm, getValue, getTooltip,
         rect.setAttribute("y", String(y));
         rect.setAttribute("width", String(barW));
         rect.setAttribute("height", String(barH));
-        rect.setAttribute("rx", "5");
+        rect.setAttribute("rx", "6");
         rect.setAttribute("fill", val < 0 ? negativeColor : (isCur ? currentColor : regularColor));
+        if (isSel) {
+            rect.setAttribute("stroke", "currentColor");
+            rect.setAttribute("stroke-width", "2");
+        }
         const tt = document.createElementNS(svgNS, "title");
         tt.textContent = getTooltip(m, isCur);
         rect.appendChild(tt);
@@ -8039,10 +8110,10 @@ function hkRenderMonthlyBarChart(hostId, items, currentYm, getValue, getTooltip,
 
         const vTxt = document.createElementNS(svgNS, "text");
         vTxt.setAttribute("x", String(xCenter));
-        vTxt.setAttribute("y", String(val >= 0 ? Math.max(13, y - 5) : Math.min(padT + innerH - 3, y + barH + 12)));
+        vTxt.setAttribute("y", String(val >= 0 ? Math.max(16, y - 6) : Math.min(padT + innerH - 3, y + barH + 14)));
         vTxt.setAttribute("text-anchor", "middle");
-        vTxt.setAttribute("font-size", chartMonths.length > 11 ? "10.5" : "11");
-        vTxt.setAttribute("font-weight", isCur ? "900" : "700");
+        vTxt.setAttribute("font-size", "14");
+        vTxt.setAttribute("font-weight", (isCur || isSel) ? "900" : "800");
         vTxt.setAttribute("fill", isCur ? currentColor : "currentColor");
         const absVal = Math.abs(val);
         const signStr = val < 0 ? "-" : "";
@@ -8051,19 +8122,72 @@ function hkRenderMonthlyBarChart(hostId, items, currentYm, getValue, getTooltip,
 
         const mTxt = document.createElementNS(svgNS, "text");
         mTxt.setAttribute("x", String(xCenter));
-        mTxt.setAttribute("y", String(padT + innerH + 18));
+        mTxt.setAttribute("y", String(padT + innerH + 20));
         mTxt.setAttribute("text-anchor", "middle");
-        mTxt.setAttribute("font-size", "11");
-        mTxt.setAttribute("font-weight", isCur ? "900" : "500");
+        mTxt.setAttribute("font-size", "12.5");
+        mTxt.setAttribute("font-weight", (isCur || isSel) ? "900" : "600");
         mTxt.setAttribute("fill", isCur ? currentColor : "currentColor");
-        mTxt.setAttribute("opacity", isCur ? "1" : "0.85");
+        mTxt.setAttribute("opacity", (isCur || isSel) ? "1" : "0.85");
         mTxt.textContent = hkShortMonthAxisLabel(m.month);
         svg.appendChild(mTxt);
+
+        if (typeof onSelectMonth === "function") {
+            const hit = document.createElementNS(svgNS, "rect");
+            hit.setAttribute("x", String(padL + idx * slotW));
+            hit.setAttribute("y", String(padT - 8));
+            hit.setAttribute("width", String(slotW));
+            hit.setAttribute("height", String(innerH + 38));
+            hit.setAttribute("fill", "transparent");
+            hit.style.cursor = "pointer";
+            hit.setAttribute("role", "button");
+            hit.setAttribute("tabindex", "0");
+            hit.setAttribute("aria-pressed", isSel ? "true" : "false");
+            hit.setAttribute("aria-label", getTooltip(m, isCur));
+            const ttHit = document.createElementNS(svgNS, "title");
+            ttHit.textContent = getTooltip(m, isCur);
+            hit.appendChild(ttHit);
+            hit.addEventListener("click", () => onSelectMonth(m.month));
+            hit.addEventListener("keydown", e => {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    onSelectMonth(m.month);
+                }
+            });
+            svg.appendChild(hit);
+        }
     });
     chartHost.appendChild(svg);
+
+    if (autoCenter) {
+        if (focusXCenter == null && selectedMonth) {
+            const selIdx = chartMonths.findIndex(m => m.month === selectedMonth);
+            if (selIdx >= 0) focusXCenter = padL + selIdx * slotW + slotW / 2;
+        }
+        requestAnimationFrame(() => {
+            if (focusXCenter != null && chartHost.clientWidth > 0) {
+                const target = Math.max(0, Math.min(vbW - chartHost.clientWidth, focusXCenter - chartHost.clientWidth / 2));
+                chartHost.scrollLeft = target;
+            }
+        });
+    } else {
+        chartHost.scrollLeft = prevScroll;
+    }
 }
 
-function renderHostkitStatsTab(data) {
+function hkSyncSortHeaderUI(rowSelector, activeKey, sortDir) {
+    const ths = Array.from(document.querySelectorAll(`${rowSelector} th[data-sort-key]`));
+    ths.forEach(th => {
+        const key = th.getAttribute("data-sort-key");
+        const btn = th.querySelector(".hk-sort-btn");
+        const arrow = th.querySelector(".hk-sort-arrow");
+        const active = key === activeKey;
+        th.setAttribute("aria-sort", active ? (sortDir === "asc" ? "ascending" : "descending") : "none");
+        if (btn) btn.classList.toggle("active", active);
+        if (arrow) arrow.textContent = active ? (sortDir === "asc" ? "▲" : "▼") : "⇅";
+    });
+}
+
+function renderHostkitNetSalaryTab(data) {
     const panel = document.getElementById("hk-tab-content");
     if (!panel) return;
 
@@ -8072,22 +8196,97 @@ function renderHostkitStatsTab(data) {
         totalUniqueReservations,
         totalRawNet,
         totalAdjNet,
-        enrichedMonths: months,
+        enrichedMonths,
         enrichedProps: propStats,
         weightedMonthlyPerAl,
     } = computeHostkitActiveMetrics(data);
+    const { monthlyTotals: salaryByMonth } = computeMonthlyCleaningSalaries();
     const crossExamples = Array.isArray(data.cross_month_examples) ? data.cross_month_examples : [];
     const currentYm = hkCurrentLisbonMonth();
-    const chartMonths = hkSelectChartMonthsWithCurrent(months, currentYm, 14);
-    const hasCurrentInChart = chartMonths.some(m => m.month === currentYm);
+    const minWindowYm = hkAddMonths(currentYm, -12);
+    const maxWindowYm = hkAddMonths(currentYm, 12);
 
-    const totalNights = months.reduce((acc, m) => acc + Number(m.nights || 0), 0);
-    const totalNet = months.reduce((acc, m) => acc + Number(m.net_amount || 0), 0);
-    const avgPerNight = totalNights > 0 ? (totalNet / totalNights) : 0;
+    const monthMap = {};
+    enrichedMonths.forEach(m => { monthMap[m.month] = m; });
+    const allMonthKeys = Array.from(new Set([
+        ...enrichedMonths.map(m => m.month),
+        ...Object.keys(salaryByMonth),
+    ])).filter(Boolean).sort();
+
+    const rows = allMonthKeys.map(ym => {
+        const ms = monthMap[ym] || null;
+        const gross = ms ? Number(ms.net_amount || 0) : 0;
+        const salary = hkRound2(salaryByMonth[ym] || 0);
+        const net = hkRound2(gross - salary);
+        const equivALs = ms ? Number(ms.equivALs || 0) : 0;
+        const nights = ms ? Number(ms.nights || 0) : 0;
+        const touches = ms ? Number(ms.reservation_touches || 0) : 0;
+        const occPct = ms ? ms.occPct : null;
+        const avgGrossAl = equivALs > 0 ? gross / equivALs : null;
+        const avgNetAl = equivALs > 0 ? net / equivALs : null;
+        const avgNight = nights > 0 ? gross / nights : 0;
+        const marginPct = gross > 0 ? (net / gross) * 100 : null;
+        return {
+            month: ym,
+            ms,
+            gross,
+            salary,
+            net,
+            nights,
+            touches,
+            occPct,
+            equivALs,
+            openedCount: ms ? ms.openedCount : 0,
+            avgGrossAl,
+            avgNetAl,
+            avgNight,
+            marginPct,
+            isFuture: ym > currentYm,
+        };
+    });
+
+    const realizedRows = rows.filter(r => !r.isFuture);
+    const realGross = hkRound2(realizedRows.reduce((s, r) => s + r.gross, 0));
+    const realSalary = hkRound2(realizedRows.reduce((s, r) => s + r.salary, 0));
+    const realNet = hkRound2(realGross - realSalary);
+    const realMargin = realGross > 0 ? (realNet / realGross) * 100 : 0;
+    const realMonthCount = realizedRows.filter(r => r.gross > 0 || r.salary > 0).length;
+    const avgMonthlyNet = realMonthCount > 0 ? realNet / realMonthCount : 0;
+
+    const allGross = hkRound2(rows.reduce((s, r) => s + r.gross, 0));
+    const allSalary = hkRound2(rows.reduce((s, r) => s + r.salary, 0));
+    const allNet = hkRound2(allGross - allSalary);
+    const totalNights = rows.reduce((acc, r) => acc + r.nights, 0);
+    const avgPerNight = totalNights > 0 ? (allGross / totalNights) : 0;
+
+    const hasCurrentInChart = rows.some(m => m.month === currentYm);
+    if (!hostkitSelectedChartMonth || !rows.some(m => m.month === hostkitSelectedChartMonth)) {
+        hostkitSelectedChartMonth = hasCurrentInChart
+            ? currentYm
+            : (rows.length > 0 ? rows[rows.length - 1].month : null);
+    }
+
+    const windowRows = rows.filter(r => r.month >= minWindowYm && r.month <= maxWindowYm);
 
     panel.innerHTML = `
         <div class="hk-wrap">
+            ${!historyLoadedOk ? `<div class="hk-warn-box">⏳ A carregar dados dos salários da cloud... assim que terminar esta vista atualiza automaticamente.</div>` : ""}
             <div class="hk-kpi-grid">
+                <div class="hk-card">
+                    <div class="hk-card-label">Ganho Bruto (s/ Taxas Airbnb)</div>
+                    <div class="hk-card-val">${hkEscapeHtml(hkFormatEur(realGross))}</div>
+                    <div class="hk-card-sub">Até ${hkEscapeHtml(currentYm)} · c/ 55% Vizinho 1–3</div>
+                </div>
+                <div class="hk-card">
+                    <div class="hk-card-label">Salários das Limpezas</div>
+                    <div class="hk-card-val">${hkEscapeHtml(hkFormatEur(realSalary))}</div>
+                    <div class="hk-card-sub">Pagos + pendentes na aba Pagamentos (até ${hkEscapeHtml(currentYm)})</div>
+                </div>
+                <div class="hk-card">
+                    <div class="hk-card-label">Ganho Líquido (após Salário)</div>
+                    <div class="hk-card-val">${hkEscapeHtml(hkFormatEur(realNet))}</div>
+                    <div class="hk-card-sub">Margem ${realMargin.toFixed(1).replace(".", ",")}% · Média ${hkEscapeHtml(hkFormatEur(avgMonthlyNet))}/mês (${realMonthCount} meses)</div>
+                </div>
                 <div class="hk-card">
                     <div class="hk-card-label">Média Bruta / Noite (s/ taxas)</div>
                     <div class="hk-card-val">${hkEscapeHtml(hkFormatEur(avgPerNight))}</div>
@@ -8101,35 +8300,45 @@ function renderHostkitStatsTab(data) {
             </div>
             <div class="hk-panel">
                 <h2>
-                    <span>📈 Evolução Mensal (Ganho Bruto s/ Taxas Airbnb)</span>
-                    ${hasCurrentInChart ? `<span class="hk-legend-badge"><span class="hk-legend-dot"></span>Mês atual (${hkEscapeHtml(currentYm)})</span>` : ""}
+                    <span>📈 Evolução Mensal — Ganho Líquido (após Salário)</span>
+                    ${hasCurrentInChart ? `<span class="hk-legend-badge"><span class="hk-legend-dot"></span>Mês atual (${hkEscapeHtml(hkShortMonthAxisLabel(currentYm))})</span>` : ""}
                 </h2>
-                <div id="hk-monthly-chart" class="hk-chart-wrap"></div>
+                <div id="hk-net-chart" class="hk-chart-wrap"></div>
+                <div id="hk-net-chart-detail" class="hk-chart-detail"></div>
             </div>
             <div class="hk-panel">
-                <h2><span>📅 Detalhe por Mês (com ALs Ativos desde a 1ª Reserva)</span></h2>
+                <h2>
+                    <span>📅 Detalhe por Mês</span>
+                    <button id="hk-toggle-all-months" type="button" class="hk-tab-btn" style="padding: 6px 12px; font-size: 12.5px;"></button>
+                </h2>
                 <div class="hk-table-wrap">
                     <table class="hk-table">
                         <thead>
-                            <tr>
-                                <th>Mês</th>
-                                <th class="num">ALs Ativos</th>
-                                <th class="num">Ocupação</th>
-                                <th class="num">Noites</th>
-                                <th class="num">Reservas</th>
-                                <th class="num">Ganho Bruto (s/ taxas)</th>
-                                <th class="num">Média / AL</th>
-                                <th class="num">Média / Noite</th>
+                            <tr id="hk-net-thead-row">
+                                <th data-sort-key="month"><button type="button" class="hk-sort-btn">Mês <span class="hk-sort-arrow">⇅</span></button></th>
+                                <th class="num" data-sort-key="als"><button type="button" class="hk-sort-btn">ALs Ativos <span class="hk-sort-arrow">⇅</span></button></th>
+                                <th class="num" data-sort-key="occupancy"><button type="button" class="hk-sort-btn">Ocupação <span class="hk-sort-arrow">⇅</span></button></th>
+                                <th class="num" data-sort-key="nights"><button type="button" class="hk-sort-btn">Noites <span class="hk-sort-arrow">⇅</span></button></th>
+                                <th class="num" data-sort-key="touches"><button type="button" class="hk-sort-btn">Reservas <span class="hk-sort-arrow">⇅</span></button></th>
+                                <th class="num" data-sort-key="gross"><button type="button" class="hk-sort-btn">Ganho Bruto (s/ taxas) <span class="hk-sort-arrow">⇅</span></button></th>
+                                <th class="num" data-sort-key="salary"><button type="button" class="hk-sort-btn">Salários Limpezas <span class="hk-sort-arrow">⇅</span></button></th>
+                                <th class="num" data-sort-key="net"><button type="button" class="hk-sort-btn">Ganho Líquido (após salário) <span class="hk-sort-arrow">⇅</span></button></th>
+                                <th class="num" data-sort-key="net_al"><button type="button" class="hk-sort-btn">Líquido / AL <span class="hk-sort-arrow">⇅</span></button></th>
+                                <th class="num" data-sort-key="avg_night"><button type="button" class="hk-sort-btn">Média / Noite <span class="hk-sort-arrow">⇅</span></button></th>
+                                <th class="num" data-sort-key="margin"><button type="button" class="hk-sort-btn">Margem <span class="hk-sort-arrow">⇅</span></button></th>
                             </tr>
                         </thead>
-                        <tbody id="hk-monthly-tbody"></tbody>
-                        <tfoot id="hk-monthly-tfoot"></tfoot>
+                        <tbody id="hk-net-tbody"></tbody>
+                        <tfoot id="hk-net-tfoot"></tfoot>
                     </table>
                 </div>
                 <div id="hk-monthly-totals-bar" class="hk-load-bar"></div>
             </div>
             <div class="hk-panel">
-                <h2><span>🏡 Rentabilidade por Alojamento</span></h2>
+                <h2>
+                    <span>🏡 Rentabilidade por Alojamento</span>
+                    <span style="font-size: 12px; opacity: 0.78;">100% por quarto (sem taxas Airbnb)</span>
+                </h2>
                 <div class="hk-table-wrap">
                     <table class="hk-table">
                         <thead>
@@ -8140,7 +8349,7 @@ function renderHostkitStatsTab(data) {
                                 <th class="num" data-sort-key="occupancy"><button type="button" class="hk-sort-btn">Ocupação (até hoje) <span class="hk-sort-arrow">⇅</span></button></th>
                                 <th class="num" data-sort-key="monthly_avg"><button type="button" class="hk-sort-btn">Média / Mês (desde 1ª res.) <span class="hk-sort-arrow">⇅</span></button></th>
                                 <th class="num" data-sort-key="avg_night"><button type="button" class="hk-sort-btn">Média / Noite <span class="hk-sort-arrow">⇅</span></button></th>
-                                <th class="num" data-sort-key="total_net"><button type="button" class="hk-sort-btn">Ganho Bruto (s/ taxas) <span class="hk-sort-arrow">⇅</span></button></th>
+                                <th class="num" data-sort-key="total_net"><button type="button" class="hk-sort-btn">Ganho Total (s/ taxas) <span class="hk-sort-arrow">⇅</span></button></th>
                                 <th data-sort-key="share"><button type="button" class="hk-sort-btn">Quota <span class="hk-sort-arrow">⇅</span></button></th>
                             </tr>
                         </thead>
@@ -8173,45 +8382,201 @@ function renderHostkitStatsTab(data) {
         </div>
     `;
 
-    hkRenderMonthlyBarChart(
-        "hk-monthly-chart",
-        months,
-        currentYm,
-        m => m.net_amount,
-        (m, isCur) => {
-            const avgTxt = m.avgPerActiveAl != null ? ` · ${hkFormatEur(m.avgPerActiveAl)}/AL` : "";
-            return `${m.month}${isCur ? " (Mês atual)" : ""}: ${hkFormatEur(m.net_amount)} (${m.nights} noites${avgTxt})`;
-        },
-        "Gráfico de barras do ganho bruto mensal sem taxas Airbnb"
-    );
+    const renderSelectedMonthCard = () => {
+        const box = document.getElementById("hk-net-chart-detail");
+        if (!box) return;
+        const sel = rows.find(r => r.month === hostkitSelectedChartMonth) || rows[rows.length - 1];
+        if (!sel) {
+            box.style.display = "none";
+            return;
+        }
+        box.style.display = "flex";
+        const isCur = sel.month === currentYm;
+        const metaParts = [];
+        if (sel.nights > 0) metaParts.push(`${sel.nights} noites`);
+        if (sel.occPct != null) metaParts.push(`${sel.occPct.toFixed(1).replace(".", ",")}% ocupação`);
+        if (sel.openedCount > 0) metaParts.push(`${sel.equivALs.toFixed(1).replace(".", ",")} ALs ativos`);
+        const marginText = sel.marginPct != null ? `Margem ${sel.marginPct.toFixed(1).replace(".", ",")}%` : "Sem receita bruta";
+        const netAlText = sel.avgNetAl != null ? `${hkFormatEur(sel.avgNetAl)}/AL` : "-";
 
-    const mTbody = document.getElementById("hk-monthly-tbody");
-    months.forEach(m => {
-        const tr = document.createElement("tr");
-        const isCur = m.month === currentYm;
-        tr.appendChild(hkTd(hkFormatMonthLabel(m.month) + (isCur ? " (Atual)" : "")));
-        const alsText = m.openedCount > 0 ? `${m.equivALs.toFixed(1).replace(".", ",")} (${m.openedCount})` : "-";
-        tr.appendChild(hkTd(alsText, "num"));
-        tr.appendChild(hkTd(m.occPct != null ? `${m.occPct.toFixed(1).replace(".", ",")}%` : "-", "num"));
-        tr.appendChild(hkTd(m.nights ?? 0, "num"));
-        tr.appendChild(hkTd(m.reservation_touches ?? 0, "num"));
-        tr.appendChild(hkTd(hkFormatEur(m.net_amount), "num"));
-        tr.appendChild(hkTd(m.avgPerActiveAl != null ? hkFormatEur(m.avgPerActiveAl) : "-", "num"));
-        tr.appendChild(hkTd(hkFormatEur(m.avg_net_per_night), "num"));
-        mTbody.appendChild(tr);
+        box.innerHTML = `
+            <div class="hk-chart-detail-head">
+                <div>
+                    <strong>📅 ${hkEscapeHtml(hkFormatMonthLabel(sel.month))}</strong>
+                    ${isCur ? `<span class="hk-badge hk-badge-info" style="margin-left:6px;">Mês atual</span>` : ""}
+                    ${sel.isFuture ? `<span class="hk-badge hk-badge-muted" style="margin-left:6px;">Futuro</span>` : ""}
+                </div>
+                <span style="font-size:12px; opacity:0.8;">${hkEscapeHtml(metaParts.join(" · ") || "Sem estadias registadas")} · 👆 Clica noutro mês ou desliza para os lados</span>
+            </div>
+            <div class="hk-chart-detail-grid">
+                <div class="hk-chart-detail-item">
+                    <div class="hk-chart-detail-lbl">Ganho Bruto (s/ taxas)</div>
+                    <div class="hk-chart-detail-val">${hkEscapeHtml(hkFormatEur(sel.gross))}</div>
+                    <div class="hk-chart-detail-sub">Com 55% Vizinho 1–3</div>
+                </div>
+                <div class="hk-chart-detail-item">
+                    <div class="hk-chart-detail-lbl">Salários Limpezas</div>
+                    <div class="hk-chart-detail-val">- ${hkEscapeHtml(hkFormatEur(sel.salary))}</div>
+                    <div class="hk-chart-detail-sub">Pagos + pendentes no mês</div>
+                </div>
+                <div class="hk-chart-detail-item">
+                    <div class="hk-chart-detail-lbl">Ganho Líquido (após Salário)</div>
+                    <div class="hk-chart-detail-val">${hkEscapeHtml(hkFormatEur(sel.net))}</div>
+                    <div class="hk-chart-detail-sub">${hkEscapeHtml(marginText)} · ${hkEscapeHtml(netAlText)}</div>
+                </div>
+            </div>
+        `;
+    };
+
+    const drawChartAndDetail = (autoCenter) => {
+        hkRenderMonthlyBarChart(
+            "hk-net-chart",
+            rows,
+            currentYm,
+            hostkitSelectedChartMonth,
+            autoCenter,
+            monthKey => {
+                hostkitSelectedChartMonth = monthKey;
+                drawChartAndDetail(false);
+            },
+            r => r.net,
+            (r, isCur) => `${r.month}${isCur ? " (Mês atual)" : ""}: Líquido ${hkFormatEur(r.net)} (Bruto ${hkFormatEur(r.gross)} − Salários ${hkFormatEur(r.salary)})`,
+            "Gráfico de barras do ganho líquido mensal após salários das limpezas"
+        );
+        renderSelectedMonthCard();
+    };
+    drawChartAndDetail(true);
+
+    const getMonthSortVal = (r, key) => {
+        if (key === "month") return r.month;
+        if (key === "als") return r.equivALs || 0;
+        if (key === "occupancy") return r.occPct ?? -1;
+        if (key === "nights") return r.nights || 0;
+        if (key === "touches") return r.touches || 0;
+        if (key === "gross") return r.gross || 0;
+        if (key === "salary") return r.salary || 0;
+        if (key === "net") return r.net || 0;
+        if (key === "net_al") return r.avgNetAl ?? -999999;
+        if (key === "avg_night") return r.avgNight || 0;
+        if (key === "margin") return r.marginPct ?? -999999;
+        return r.month;
+    };
+
+    const renderMonthTable = () => {
+        const toggleBtn = document.getElementById("hk-toggle-all-months");
+        if (toggleBtn) {
+            toggleBtn.textContent = hostkitShowAllMonths
+                ? `📅 Mostrar ±12 meses (${windowRows.length})`
+                : `📜 Mostrar todos (${rows.length} meses)`;
+        }
+
+        hkSyncSortHeaderUI("#hk-net-thead-row", hostkitMonthSortKey, hostkitMonthSortDir);
+        const visibleRows = (hostkitShowAllMonths ? rows : windowRows).slice();
+        const factor = hostkitMonthSortDir === "asc" ? 1 : -1;
+        visibleRows.sort((a, b) => {
+            const va = getMonthSortVal(a, hostkitMonthSortKey);
+            const vb = getMonthSortVal(b, hostkitMonthSortKey);
+            if (typeof va === "string" || typeof vb === "string") {
+                return String(va).localeCompare(String(vb)) * factor;
+            }
+            return (va - vb) * factor;
+        });
+
+        const tbody = document.getElementById("hk-net-tbody");
+        tbody.textContent = "";
+        visibleRows.forEach(r => {
+            const tr = document.createElement("tr");
+            const isCur = r.month === currentYm;
+            if (isCur) tr.className = "hk-row-current";
+            const tdM = document.createElement("td");
+            tdM.appendChild(document.createTextNode(hkFormatMonthLabel(r.month)));
+            if (isCur) {
+                tdM.appendChild(document.createTextNode(" "));
+                tdM.appendChild(hkEl("span", "hk-badge hk-badge-info", "Atual"));
+            } else if (r.isFuture) {
+                tdM.appendChild(document.createTextNode(" "));
+                tdM.appendChild(hkEl("span", "hk-badge hk-badge-muted", "Futuro"));
+            }
+            tr.appendChild(tdM);
+            const alsText = r.openedCount > 0 ? `${r.equivALs.toFixed(1).replace(".", ",")} (${r.openedCount})` : "-";
+            tr.appendChild(hkTd(alsText, "num"));
+            tr.appendChild(hkTd(r.occPct != null ? `${r.occPct.toFixed(1).replace(".", ",")}%` : "-", "num"));
+            tr.appendChild(hkTd(r.nights ?? 0, "num"));
+            tr.appendChild(hkTd(r.touches ?? 0, "num"));
+            tr.appendChild(hkTd(hkFormatEur(r.gross), "num"));
+            tr.appendChild(hkTd(hkFormatEur(r.salary), "num"));
+
+            const tdNet = document.createElement("td");
+            tdNet.className = "num";
+            tdNet.appendChild(hkEl("span", `hk-badge ${r.net >= 0 ? "hk-badge-ok" : "hk-badge-warn"}`, hkFormatEur(r.net)));
+            tr.appendChild(tdNet);
+
+            tr.appendChild(hkTd(r.avgNetAl != null ? hkFormatEur(r.avgNetAl) : "-", "num"));
+            tr.appendChild(hkTd(r.nights > 0 ? hkFormatEur(r.avgNight) : "-", "num"));
+            tr.appendChild(hkTd(r.marginPct != null ? `${r.marginPct.toFixed(1).replace(".", ",")}%` : "-", "num"));
+            tr.style.cursor = "pointer";
+            tr.title = "Clica para destacar este mês no gráfico";
+            tr.addEventListener("click", () => {
+                hostkitSelectedChartMonth = r.month;
+                drawChartAndDetail(true);
+            });
+            tbody.appendChild(tr);
+        });
+    };
+
+    document.querySelectorAll("#hk-net-thead-row th[data-sort-key] .hk-sort-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const key = btn.closest("th").getAttribute("data-sort-key");
+            if (hostkitMonthSortKey === key) {
+                hostkitMonthSortDir = hostkitMonthSortDir === "desc" ? "asc" : "desc";
+            } else {
+                hostkitMonthSortKey = key;
+                hostkitMonthSortDir = key === "month" ? "asc" : "desc";
+            }
+            renderMonthTable();
+        });
     });
-    const mTfoot = document.getElementById("hk-monthly-tfoot");
-    if (months.length > 0) {
-        const trF = document.createElement("tr");
-        trF.appendChild(hkTd("Total / Média Global"));
-        trF.appendChild(hkTd("-", "num"));
-        trF.appendChild(hkTd("-", "num"));
-        trF.appendChild(hkTd(totalNights, "num"));
-        trF.appendChild(hkTd(totalUniqueReservations, "num"));
-        trF.appendChild(hkTd(hkFormatEur(totalNet), "num"));
-        trF.appendChild(hkTd(weightedMonthlyPerAl != null ? hkFormatEur(weightedMonthlyPerAl) : "-", "num"));
-        trF.appendChild(hkTd(hkFormatEur(avgPerNight), "num"));
-        mTfoot.appendChild(trF);
+
+    const toggleMonthsBtn = document.getElementById("hk-toggle-all-months");
+    if (toggleMonthsBtn) {
+        toggleMonthsBtn.addEventListener("click", () => {
+            hostkitShowAllMonths = !hostkitShowAllMonths;
+            renderMonthTable();
+        });
+    }
+    renderMonthTable();
+
+    const tfoot = document.getElementById("hk-net-tfoot");
+    if (rows.length > 0) {
+        const realNights = realizedRows.reduce((s, r) => s + r.nights, 0);
+        const trReal = document.createElement("tr");
+        trReal.appendChild(hkTd(`Total Realizado (até ${currentYm})`));
+        trReal.appendChild(hkTd("-", "num"));
+        trReal.appendChild(hkTd("-", "num"));
+        trReal.appendChild(hkTd(realNights, "num"));
+        trReal.appendChild(hkTd("-", "num"));
+        trReal.appendChild(hkTd(hkFormatEur(realGross), "num"));
+        trReal.appendChild(hkTd(hkFormatEur(realSalary), "num"));
+        trReal.appendChild(hkTd(hkFormatEur(realNet), "num"));
+        trReal.appendChild(hkTd("-", "num"));
+        trReal.appendChild(hkTd(realNights > 0 ? hkFormatEur(realGross / realNights) : "-", "num"));
+        trReal.appendChild(hkTd(`${realMargin.toFixed(1).replace(".", ",")}%`, "num"));
+        tfoot.appendChild(trReal);
+
+        const allMargin = allGross > 0 ? (allNet / allGross) * 100 : 0;
+        const trAll = document.createElement("tr");
+        trAll.appendChild(hkTd("Total Geral (incl. futuro)"));
+        trAll.appendChild(hkTd("-", "num"));
+        trAll.appendChild(hkTd("-", "num"));
+        trAll.appendChild(hkTd(totalNights, "num"));
+        trAll.appendChild(hkTd(totalUniqueReservations, "num"));
+        trAll.appendChild(hkTd(hkFormatEur(allGross), "num"));
+        trAll.appendChild(hkTd(hkFormatEur(allSalary), "num"));
+        trAll.appendChild(hkTd(hkFormatEur(allNet), "num"));
+        trAll.appendChild(hkTd("-", "num"));
+        trAll.appendChild(hkTd(hkFormatEur(avgPerNight), "num"));
+        trAll.appendChild(hkTd(`${allMargin.toFixed(1).replace(".", ",")}%`, "num"));
+        tfoot.appendChild(trAll);
     }
 
     const totBar = document.getElementById("hk-monthly-totals-bar");
@@ -8227,30 +8592,17 @@ function renderHostkitStatsTab(data) {
         if (key === "first_res") return String(p.firstReservationDate || "9999-99-99");
         if (key === "nights") return Number(p.nights || 0);
         if (key === "occupancy") return p.occToRef ?? -1;
-        if (key === "monthly_avg") return p.avgMonthActive ?? -1;
-        if (key === "avg_night") return Number(p.avg_net_per_night || 0);
-        if (key === "total_net" || key === "share") return Number(p.net_amount || 0);
+        if (key === "monthly_avg") return p.rawAvgMonthActive ?? -1;
+        if (key === "avg_night") return Number(p.rawAvgPerNight || 0);
+        if (key === "total_net" || key === "share") return Number(p.rawNetAmount || 0);
         return 0;
     };
 
-    const updatePropHeaderSortUI = () => {
-        const ths = Array.from(document.querySelectorAll("#hk-prop-thead-row th[data-sort-key]"));
-        ths.forEach(th => {
-            const key = th.getAttribute("data-sort-key");
-            const btn = th.querySelector(".hk-sort-btn");
-            const arrow = th.querySelector(".hk-sort-arrow");
-            const active = key === hostkitPropSortKey;
-            th.setAttribute("aria-sort", active ? (hostkitPropSortDir === "asc" ? "ascending" : "descending") : "none");
-            if (btn) btn.classList.toggle("active", active);
-            if (arrow) arrow.textContent = active ? (hostkitPropSortDir === "asc" ? "▲" : "▼") : "⇅";
-        });
-    };
-
     const renderPropRows = () => {
-        updatePropHeaderSortUI();
+        hkSyncSortHeaderUI("#hk-prop-thead-row", hostkitPropSortKey, hostkitPropSortDir);
         const pTbody = document.getElementById("hk-prop-tbody");
         pTbody.textContent = "";
-        const propTotalNet = propStats.reduce((acc, p) => acc + Math.max(0, Number(p.net_amount || 0)), 0);
+        const propTotalNet = propStats.reduce((acc, p) => acc + Math.max(0, Number(p.rawNetAmount || 0)), 0);
         const factor = hostkitPropSortDir === "asc" ? 1 : -1;
         const sortedProps = propStats.slice().sort((a, b) => {
             const va = getSortValue(a, hostkitPropSortKey);
@@ -8266,17 +8618,17 @@ function renderHostkitStatsTab(data) {
             tdName.appendChild(document.createTextNode(p.displayName));
             if (p.sharePct && p.sharePct < 100) {
                 tdName.appendChild(document.createTextNode(" "));
-                tdName.appendChild(hkEl("span", "hk-badge hk-badge-info", `${p.sharePct}%`));
+                tdName.appendChild(hkEl("span", "hk-badge hk-badge-danger", "100%"));
             }
             tr.appendChild(tdName);
             tr.appendChild(hkTd(p.firstReservationDate || "-"));
             tr.appendChild(hkTd(p.nights ?? 0, "num"));
             tr.appendChild(hkTd(p.occToRef != null ? `${p.occToRef.toFixed(1).replace(".", ",")}%` : "-", "num"));
-            tr.appendChild(hkTd(p.avgMonthActive != null ? hkFormatEur(p.avgMonthActive) : "-", "num"));
-            tr.appendChild(hkTd(hkFormatEur(p.avg_net_per_night), "num"));
-            tr.appendChild(hkTd(hkFormatEur(p.net_amount), "num"));
+            tr.appendChild(hkTd(p.rawAvgMonthActive != null ? hkFormatEur(p.rawAvgMonthActive) : "-", "num"));
+            tr.appendChild(hkTd(hkFormatEur(p.rawAvgPerNight), "num"));
+            tr.appendChild(hkTd(hkFormatEur(p.rawNetAmount), "num"));
 
-            const pct = propTotalNet > 0 ? Math.round((Math.max(0, Number(p.net_amount || 0)) / propTotalNet) * 1000) / 10 : 0;
+            const pct = propTotalNet > 0 ? Math.round((Math.max(0, Number(p.rawNetAmount || 0)) / propTotalNet) * 1000) / 10 : 0;
             const tdShare = document.createElement("td");
             const bar = hkEl("span", "hk-share-bar");
             const fill = hkEl("span", "hk-share-fill");
@@ -8337,171 +8689,9 @@ function renderHostkitStatsTab(data) {
     }
 }
 
-function renderHostkitNetSalaryTab(data) {
-    const panel = document.getElementById("hk-tab-content");
-    if (!panel) return;
-
-    const { enrichedMonths } = computeHostkitActiveMetrics(data);
-    const { monthlyTotals: salaryByMonth } = computeMonthlyCleaningSalaries();
-    const currentYm = hkCurrentLisbonMonth();
-
-    const monthMap = {};
-    enrichedMonths.forEach(m => { monthMap[m.month] = m; });
-    const allMonthKeys = Array.from(new Set([
-        ...enrichedMonths.map(m => m.month),
-        ...Object.keys(salaryByMonth),
-    ])).filter(Boolean).sort();
-
-    const rows = allMonthKeys.map(ym => {
-        const ms = monthMap[ym] || null;
-        const gross = ms ? Number(ms.net_amount || 0) : 0;
-        const salary = hkRound2(salaryByMonth[ym] || 0);
-        const net = hkRound2(gross - salary);
-        const equivALs = ms ? Number(ms.equivALs || 0) : 0;
-        const avgNetAl = equivALs > 0 ? net / equivALs : null;
-        const marginPct = gross > 0 ? (net / gross) * 100 : null;
-        return {
-            month: ym,
-            ms,
-            gross,
-            salary,
-            net,
-            equivALs,
-            openedCount: ms ? ms.openedCount : 0,
-            avgNetAl,
-            marginPct,
-            isFuture: ym > currentYm,
-        };
-    });
-
-    const realizedRows = rows.filter(r => !r.isFuture);
-    const realGross = hkRound2(realizedRows.reduce((s, r) => s + r.gross, 0));
-    const realSalary = hkRound2(realizedRows.reduce((s, r) => s + r.salary, 0));
-    const realNet = hkRound2(realGross - realSalary);
-    const realMargin = realGross > 0 ? (realNet / realGross) * 100 : 0;
-    const realMonthCount = realizedRows.filter(r => r.gross > 0 || r.salary > 0).length;
-    const avgMonthlyNet = realMonthCount > 0 ? realNet / realMonthCount : 0;
-
-    const allGross = hkRound2(rows.reduce((s, r) => s + r.gross, 0));
-    const allSalary = hkRound2(rows.reduce((s, r) => s + r.salary, 0));
-    const allNet = hkRound2(allGross - allSalary);
-    const hasCurrentInChart = hkSelectChartMonthsWithCurrent(rows, currentYm, 14).some(m => m.month === currentYm);
-
-    panel.innerHTML = `
-        <div class="hk-wrap">
-            ${!historyLoadedOk ? `<div class="hk-warn-box">⏳ A carregar dados dos salários da cloud... assim que terminar esta vista atualiza automaticamente.</div>` : ""}
-            <div class="hk-kpi-grid">
-                <div class="hk-card">
-                    <div class="hk-card-label">Ganho Bruto (s/ Taxas Airbnb)</div>
-                    <div class="hk-card-val">${hkEscapeHtml(hkFormatEur(realGross))}</div>
-                    <div class="hk-card-sub">Até ${hkEscapeHtml(currentYm)} · c/ 55% Vizinho 1–3</div>
-                </div>
-                <div class="hk-card">
-                    <div class="hk-card-label">Salários das Limpezas</div>
-                    <div class="hk-card-val">${hkEscapeHtml(hkFormatEur(realSalary))}</div>
-                    <div class="hk-card-sub">Pagos + pendentes na aba Pagamentos (até ${hkEscapeHtml(currentYm)})</div>
-                </div>
-                <div class="hk-card">
-                    <div class="hk-card-label">Ganho Líquido (após Salário)</div>
-                    <div class="hk-card-val">${hkEscapeHtml(hkFormatEur(realNet))}</div>
-                    <div class="hk-card-sub">Margem ${realMargin.toFixed(1).replace(".", ",")}% · Média ${hkEscapeHtml(hkFormatEur(avgMonthlyNet))}/mês (${realMonthCount} meses)</div>
-                </div>
-            </div>
-            <div class="hk-panel">
-                <h2>
-                    <span>📈 Evolução Mensal — Ganho Líquido (após Salário)</span>
-                    ${hasCurrentInChart ? `<span class="hk-legend-badge"><span class="hk-legend-dot"></span>Mês atual (${hkEscapeHtml(currentYm)})</span>` : ""}
-                </h2>
-                <div id="hk-net-chart" class="hk-chart-wrap"></div>
-            </div>
-            <div class="hk-panel">
-                <h2><span>💶 Detalhe Mensal: Ganho Bruto vs Salários das Limpezas</span></h2>
-                <div class="hk-table-wrap">
-                    <table class="hk-table">
-                        <thead>
-                            <tr>
-                                <th>Mês</th>
-                                <th class="num">ALs Ativos</th>
-                                <th class="num">Ganho Bruto (s/ taxas)</th>
-                                <th class="num">Salários Limpezas</th>
-                                <th class="num">Ganho Líquido (após salário)</th>
-                                <th class="num">Líquido / AL</th>
-                                <th class="num">Margem</th>
-                            </tr>
-                        </thead>
-                        <tbody id="hk-net-tbody"></tbody>
-                        <tfoot id="hk-net-tfoot"></tfoot>
-                    </table>
-                </div>
-            </div>
-        </div>
-    `;
-
-    hkRenderMonthlyBarChart(
-        "hk-net-chart",
-        rows,
-        currentYm,
-        r => r.net,
-        (r, isCur) => `${r.month}${isCur ? " (Mês atual)" : ""}: Líquido ${hkFormatEur(r.net)} (Bruto ${hkFormatEur(r.gross)} − Salários ${hkFormatEur(r.salary)})`,
-        "Gráfico de barras do ganho líquido mensal após salários das limpezas"
-    );
-
-    const tbody = document.getElementById("hk-net-tbody");
-    rows.forEach(r => {
-        const tr = document.createElement("tr");
-        const isCur = r.month === currentYm;
-        const tdM = document.createElement("td");
-        tdM.appendChild(document.createTextNode(hkFormatMonthLabel(r.month) + (isCur ? " (Atual)" : "")));
-        if (r.isFuture) {
-            tdM.appendChild(document.createTextNode(" "));
-            tdM.appendChild(hkEl("span", "hk-badge hk-badge-muted", "Futuro"));
-        }
-        tr.appendChild(tdM);
-        const alsText = r.openedCount > 0 ? `${r.equivALs.toFixed(1).replace(".", ",")} (${r.openedCount})` : "-";
-        tr.appendChild(hkTd(alsText, "num"));
-        tr.appendChild(hkTd(hkFormatEur(r.gross), "num"));
-        tr.appendChild(hkTd(hkFormatEur(r.salary), "num"));
-
-        const tdNet = document.createElement("td");
-        tdNet.className = "num";
-        tdNet.appendChild(hkEl("span", `hk-badge ${r.net >= 0 ? "hk-badge-ok" : "hk-badge-warn"}`, hkFormatEur(r.net)));
-        tr.appendChild(tdNet);
-
-        tr.appendChild(hkTd(r.avgNetAl != null ? hkFormatEur(r.avgNetAl) : "-", "num"));
-        tr.appendChild(hkTd(r.marginPct != null ? `${r.marginPct.toFixed(1).replace(".", ",")}%` : "-", "num"));
-        tbody.appendChild(tr);
-    });
-
-    const tfoot = document.getElementById("hk-net-tfoot");
-    if (rows.length > 0) {
-        const trReal = document.createElement("tr");
-        trReal.appendChild(hkTd(`Total Realizado (até ${currentYm})`));
-        trReal.appendChild(hkTd("-", "num"));
-        trReal.appendChild(hkTd(hkFormatEur(realGross), "num"));
-        trReal.appendChild(hkTd(hkFormatEur(realSalary), "num"));
-        trReal.appendChild(hkTd(hkFormatEur(realNet), "num"));
-        trReal.appendChild(hkTd("-", "num"));
-        trReal.appendChild(hkTd(`${realMargin.toFixed(1).replace(".", ",")}%`, "num"));
-        tfoot.appendChild(trReal);
-
-        if (allGross !== realGross) {
-            const allMargin = allGross > 0 ? (allNet / allGross) * 100 : 0;
-            const trAll = document.createElement("tr");
-            trAll.appendChild(hkTd("Total Geral (incl. futuro)"));
-            trAll.appendChild(hkTd("-", "num"));
-            trAll.appendChild(hkTd(hkFormatEur(allGross), "num"));
-            trAll.appendChild(hkTd(hkFormatEur(allSalary), "num"));
-            trAll.appendChild(hkTd(hkFormatEur(allNet), "num"));
-            trAll.appendChild(hkTd("-", "num"));
-            trAll.appendChild(hkTd(`${allMargin.toFixed(1).replace(".", ",")}%`, "num"));
-            tfoot.appendChild(trAll);
-        }
-    }
-}
-
 function showHostkitView() {
     let html = renderNavigation();
-    html += `<h1>🧾 Auto-Faturação & Contas</h1>`;
+    html += `<h1>🧾 Auto-Faturação & Ganho Líquido</h1>`;
 
     if (!hostkitSnapshot && !hostkitLoadError) {
         html += `
@@ -8528,26 +8718,19 @@ function showHostkitView() {
     }
 
     const d = hostkitSnapshot;
-    const isInv = hostkitSubTab === "invoicing";
-    const isStats = hostkitSubTab === "stats";
-    const isNet = hostkitSubTab === "net_profit";
-    const activeBtnId = isNet ? "hk-btn-net" : (isStats ? "hk-btn-stats" : "hk-btn-invoicing");
+    const isNet = hostkitSubTab === "net_profit" || hostkitSubTab === "stats";
+    const isInv = !isNet;
     html += `
         <div class="hk-wrap">
             <div class="hk-meta-bar">
-                <span>
-                    🕒 Atualizado em: <strong>${hkEscapeHtml(d.generated_at_lisbon || "-")}</strong> (Lisboa) ·
-                    Janela: <code>${hkEscapeHtml(d.lookback_start || "-")}</code> → <code>${hkEscapeHtml(d.lookback_end || "-")}</code> ·
-                    Espera Hostkit: <strong>${hkEscapeHtml(d.min_email_age_minutes ?? 60)} min</strong>
-                </span>
+                <span>🕒 Atualizado em: <strong>${hkEscapeHtml(d.generated_at_lisbon || "-")}</strong></span>
                 <button id="hk-refresh-btn" onclick="window.refreshHostkitSnapshot()" class="hk-tab-btn" style="padding: 6px 12px; font-size: 13px;">🔄 Atualizar</button>
             </div>
             <div class="hk-tablist" role="tablist" aria-label="Secções Hostkit">
                 <button id="hk-btn-invoicing" role="tab" aria-selected="${isInv ? "true" : "false"}" onclick="window.switchHostkitSubTab('invoicing')" class="hk-tab-btn">🧾 Auto-Faturação & Reservas</button>
-                <button id="hk-btn-stats" role="tab" aria-selected="${isStats ? "true" : "false"}" onclick="window.switchHostkitSubTab('stats')" class="hk-tab-btn">📊 Ganho Bruto (s/ Taxas Airbnb)</button>
                 <button id="hk-btn-net" role="tab" aria-selected="${isNet ? "true" : "false"}" onclick="window.switchHostkitSubTab('net_profit')" class="hk-tab-btn">💶 Ganho Líquido (após Salários)</button>
             </div>
-            <div id="hk-tab-content" role="tabpanel" aria-labelledby="${activeBtnId}"></div>
+            <div id="hk-tab-content" role="tabpanel" aria-labelledby="${isNet ? "hk-btn-net" : "hk-btn-invoicing"}"></div>
         </div>
     `;
     result.innerHTML = html;
@@ -8568,7 +8751,6 @@ function showHostkitView() {
     });
 
     if (isNet) renderHostkitNetSalaryTab(d);
-    else if (isStats) renderHostkitStatsTab(d);
     else renderHostkitInvoicingTab(d);
 }
 
