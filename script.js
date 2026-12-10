@@ -360,6 +360,7 @@
         body[data-theme="aquarela"] button[onclick*="switchMainView('occupancy')"] { background: linear-gradient(135deg, #059669, #10b981) !important; border: none !important; color: white !important; box-shadow: 0 4px 15px rgba(5, 150, 105, 0.3) !important; }
         body[data-theme="aquarela"] button[onclick*="switchMainView('laundry')"] { background: linear-gradient(135deg, #0284c7, #06b6d4) !important; border: none !important; color: white !important; box-shadow: 0 4px 15px rgba(2, 132, 199, 0.3) !important; }
         body[data-theme="aquarela"] button[onclick*="switchMainView('payments')"] { background: linear-gradient(135deg, #8b5cf6, #ec4899) !important; border: none !important; color: white !important; box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3) !important; }
+        body[data-theme="aquarela"] button[onclick*="switchMainView('hostkit')"] { background: linear-gradient(135deg, #0d9488, #0284c7) !important; border: none !important; color: white !important; box-shadow: 0 4px 15px rgba(13, 148, 136, 0.3) !important; }
 
         body[data-theme="aquarela"] hr {
             border: none !important;
@@ -483,6 +484,7 @@
         .segment-btn.active-occupancy { background: linear-gradient(135deg, #10b981, #059669); color: #fff; font-weight: 700; box-shadow: 0 4px 15px rgba(16,185,129,0.35); border-color: #10b981; }
         .segment-btn.active-laundry { background: linear-gradient(135deg, #0284c7, #0369a1); color: #fff; font-weight: 700; box-shadow: 0 4px 15px rgba(2,132,199,0.35); border-color: #0284c7; }
         .segment-btn.active-payments { background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: #fff; font-weight: 700; box-shadow: 0 4px 15px rgba(139,92,246,0.35); border-color: #8b5cf6; }
+        .segment-btn.active-hostkit { background: linear-gradient(135deg, #0d9488, #0f766e); color: #fff; font-weight: 700; box-shadow: 0 4px 15px rgba(13,148,136,0.35); border-color: #0d9488; }
         body[data-theme="outono"] .clock-btn.active { background: linear-gradient(135deg, #ea580c, #c2410c) !important; box-shadow: 0 0 15px rgba(234,88,12,0.5) !important; border-color: transparent !important; }
 
         /* ══════════════════════════════════════════ */
@@ -984,12 +986,105 @@
             transform: translateY(-8px) !important;
         }
         .collapsible-header-section.header-expanded {
-            max-height: 250px !important;
+            max-height: 360px !important;
             opacity: 1 !important;
             margin-bottom: 18px !important;
             pointer-events: auto !important;
             transform: translateY(0) !important;
         }
+
+        /* ══════════════════════════════════════════ */
+        /* PAINEL HOSTKIT (AUTO-FATURAÇÃO & STATS)    */
+        /* ══════════════════════════════════════════ */
+        .hk-wrap { display: flex; flex-direction: column; gap: 16px; }
+        .hk-meta-bar {
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+            padding: 12px 16px; border-radius: 12px;
+            background: rgba(13, 148, 136, 0.08); border: 1px solid rgba(13, 148, 136, 0.25);
+            font-size: 13px;
+        }
+        .hk-tablist { display: flex; gap: 8px; flex-wrap: wrap; }
+        .hk-tab-btn {
+            padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer;
+            border: 1.5px solid rgba(13, 148, 136, 0.35); background: rgba(255, 255, 255, 0.7); color: #0f766e;
+            transition: transform 0.15s ease, background-color 0.2s ease;
+        }
+        .hk-tab-btn[aria-selected="true"] {
+            background: linear-gradient(135deg, #0d9488, #0f766e); color: #ffffff; border-color: #0d9488;
+            box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+        }
+        .hk-tab-btn:focus-visible, .hk-input:focus-visible, .hk-select:focus-visible {
+            outline: 2px solid #0d9488; outline-offset: 2px;
+        }
+        .hk-kpi-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px;
+        }
+        .hk-card {
+            background: rgba(255, 255, 255, 0.78); border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 14px; padding: 14px 16px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+        .hk-card-label { font-size: 12px; opacity: 0.75; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
+        .hk-card-val { font-size: 24px; font-weight: 800; margin-top: 6px; font-variant-numeric: tabular-nums; }
+        .hk-card-sub { font-size: 12px; opacity: 0.78; margin-top: 4px; font-variant-numeric: tabular-nums; }
+        .hk-panel {
+            background: rgba(255, 255, 255, 0.78); border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 14px; padding: 16px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+        .hk-panel h2 { margin-top: 0; font-size: 17px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+        .hk-filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+        .hk-input, .hk-select {
+            padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(0, 0, 0, 0.18);
+            background: rgba(255, 255, 255, 0.92); color: #111827; font-size: 13px; font-family: inherit;
+        }
+        .hk-input { flex: 1 1 200px; min-width: 170px; }
+        .hk-table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid rgba(0, 0, 0, 0.08); }
+        .hk-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .hk-table th, .hk-table td {
+            padding: 9px 10px; border-bottom: 1px solid rgba(0, 0, 0, 0.07); text-align: left; white-space: nowrap;
+        }
+        .hk-table th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.3px; opacity: 0.8; background: rgba(0, 0, 0, 0.03); }
+        .hk-table td.num, .hk-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+        .hk-table tfoot td { font-weight: 800; border-top: 2px solid rgba(0, 0, 0, 0.12); background: rgba(0, 0, 0, 0.02); }
+        .hk-badge {
+            display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+        .hk-badge-ok { background: rgba(16, 185, 129, 0.16); color: #047857; }
+        .hk-badge-warn { background: rgba(245, 158, 11, 0.18); color: #b45309; }
+        .hk-badge-info { background: rgba(2, 132, 199, 0.14); color: #0369a1; }
+        .hk-badge-muted { background: rgba(107, 114, 128, 0.16); color: #374151; }
+        .hk-chart-wrap { overflow-x: auto; padding: 6px 0; }
+        .hk-share-bar { width: 84px; height: 7px; border-radius: 999px; background: rgba(0, 0, 0, 0.08); overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 6px; }
+        .hk-share-fill { height: 100%; background: linear-gradient(90deg, #0d9488, #0284c7); border-radius: 999px; }
+        .hk-warn-box { padding: 10px 14px; border-radius: 10px; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); font-size: 12.5px; }
+
+        body[data-theme="outono"] .hk-meta-bar { background: rgba(245, 158, 11, 0.1); border-color: rgba(245, 158, 11, 0.28); }
+        body[data-theme="outono"] .hk-card, body[data-theme="outono"] .hk-panel { background: rgba(26, 22, 19, 0.85); border-color: rgba(245, 158, 11, 0.22); color: #fff8f0; }
+        body[data-theme="outono"] .hk-tab-btn { background: rgba(255, 255, 255, 0.05); border-color: rgba(245, 158, 11, 0.28); color: #fff8f0; }
+        body[data-theme="outono"] .hk-tab-btn[aria-selected="true"] { background: linear-gradient(135deg, #0d9488, #0f766e); border-color: #14b8a6; color: #fff; }
+        body[data-theme="outono"] .hk-input, body[data-theme="outono"] .hk-select { background: rgba(18, 16, 14, 0.9); border-color: rgba(245, 158, 11, 0.3); color: #fff8f0; }
+        body[data-theme="outono"] .hk-table th { background: rgba(255, 255, 255, 0.05); }
+        body[data-theme="outono"] .hk-table th, body[data-theme="outono"] .hk-table td { border-bottom-color: rgba(255, 255, 255, 0.08); }
+        body[data-theme="outono"] .hk-badge-ok { color: #34d399; }
+        body[data-theme="outono"] .hk-badge-warn { color: #fbbf24; }
+        body[data-theme="outono"] .hk-badge-info { color: #38bdf8; }
+        body[data-theme="outono"] .hk-badge-muted { color: #d1d5db; }
+        body[data-theme="outono"] .hk-share-bar { background: rgba(255, 255, 255, 0.12); }
+
+        body[data-theme="cyber"] .hk-card, body[data-theme="cyber"] .hk-panel, body[data-theme="cyber"] .hk-meta-bar { background: rgba(0, 20, 0, 0.85); border: 1px solid #00ff41; border-radius: 0; color: #00ff41; }
+        body[data-theme="cyber"] .hk-tab-btn { background: #000; border: 1px solid #00ff41; color: #00ff41; border-radius: 0; }
+        body[data-theme="cyber"] .hk-tab-btn[aria-selected="true"] { background: #00ff41; color: #000; }
+        body[data-theme="cyber"] .hk-input, body[data-theme="cyber"] .hk-select { background: #001400; border: 1px solid #00ff41; color: #00ff41; border-radius: 0; }
+        body[data-theme="cyber"] .hk-table th, body[data-theme="cyber"] .hk-table td { border-bottom-color: rgba(0, 255, 65, 0.25); }
+        body[data-theme="cyber"] .hk-badge-ok, body[data-theme="cyber"] .hk-badge-warn, body[data-theme="cyber"] .hk-badge-info { color: #00ff41; border: 1px solid #00ff41; background: transparent; }
+
+        body[data-theme="quadro"] .hk-card, body[data-theme="quadro"] .hk-panel, body[data-theme="quadro"] .hk-meta-bar { background: rgba(255, 255, 255, 0.04); border: 1.5px dashed rgba(255, 255, 255, 0.35); color: #e2ddd0; }
+        body[data-theme="quadro"] .hk-tab-btn { background: transparent; border: 1.5px dashed rgba(255, 255, 255, 0.4); color: #e2ddd0; }
+        body[data-theme="quadro"] .hk-tab-btn[aria-selected="true"] { background: rgba(255, 224, 102, 0.2); border-color: #ffe066; color: #ffe066; }
+        body[data-theme="quadro"] .hk-input, body[data-theme="quadro"] .hk-select { background: rgba(26, 46, 26, 0.92); border: 1px dashed rgba(255, 255, 255, 0.45); color: #e2ddd0; }
+        body[data-theme="quadro"] .hk-badge-ok { color: #86efac; }
+        body[data-theme="quadro"] .hk-badge-warn { color: #fde047; }
+        body[data-theme="quadro"] .hk-badge-info { color: #7dd3fc; }
     `;
     document.head.appendChild(style);
 
@@ -1126,12 +1221,24 @@ function getThemeEmoji(key) {
 const result = document.getElementById("result");
 let globalReservations = [];
 let cloudHistory = {};
+let hostkitSnapshot = null;
+let hostkitLoadError = null;
+let hostkitSubTab = "invoicing"; // "invoicing" | "stats"
+let hostkitSearchQuery = "";
+let hostkitPropFilter = "";
+let hostkitInvFilter = "all";
+let hostkitArchFilter = "all";
 let currentView = "cleaning";
 try {
     const urlParams = new URLSearchParams(window.location.search);
     const hash = (window.location.hash || "").toLowerCase();
     if (urlParams.has("worker") || urlParams.has("trabalhador") || urlParams.has("ajudante") || urlParams.has("es") || urlParams.has("espanhol") || hash.includes("worker") || hash.includes("trabalhador") || hash.includes("ajudante") || hash.includes("es")) {
         currentView = "worker";
+    } else if (urlParams.has("hostkit") || urlParams.has("faturacao") || hash.includes("hostkit") || hash.includes("faturacao")) {
+        currentView = "hostkit";
+        if (hash.includes("stats") || urlParams.get("tab") === "stats") {
+            hostkitSubTab = "stats";
+        }
     }
 } catch(e) {}
 let showHistoryMode = false;
@@ -1751,6 +1858,7 @@ function renderNavigation() {
     const isOccupancy = currentView === "occupancy";
     const isLaundry = currentView === "laundry";
     const isPayments = currentView === "payments";
+    const isHostkit = currentView === "hostkit";
     const isSnapshots = currentView === "snapshots";
     const isSettings = currentView === "settings";
     const themeEmoji = getThemeEmoji(currentTheme);
@@ -1769,6 +1877,7 @@ function renderNavigation() {
                     ${buildThemePopupHTML()}
                 </div>
                 ${currentTheme === 'aleatorio' ? `<button onclick="window.rerollRandomTheme(event)" class="clock-btn" title="Sortear Outro Estilo! (Atual: ${currentRandomPresetName})" style="background: linear-gradient(135deg, #ec4899, #8b5cf6); color: white; border: none;">🎲</button>` : ''}
+                <button onclick="window.toggleHostkitView()" class="clock-btn ${isHostkit?'active':''}" title="${isHostkit?'Voltar ao Início':'Hostkit: Auto-Faturação & Estatísticas'}" style="${isHostkit?'background-color:#e2e6ea;':''}">🧾</button>
                 <button onclick="window.toggleSnapshots()" class="clock-btn ${isSnapshots?'active':''}" title="${isSnapshots?'Voltar ao Início':'Ver Previsões'}" style="${isSnapshots?'background-color:#e2e6ea;':''}">🕒</button>
                 <button onclick="window.toggleSettings()" class="clock-btn ${isSettings?'active':''}" title="${isSettings?'Voltar ao Início':'Definições e Dispositivos'}" style="${isSettings?'background-color:#e2e6ea;':''}">⚙️</button>
             </div>
@@ -1794,6 +1903,7 @@ function renderNavigation() {
                 <button onclick="window.switchMainView('occupancy')" class="segment-btn ${isOccupancy?'active-occupancy':''}">📊 Disponibilidade</button>
                 <button onclick="window.switchMainView('laundry')" class="segment-btn ${isLaundry?'active-laundry':''}">🧺 Stock Lavandaria</button>
                 <button onclick="window.switchMainView('payments')" class="segment-btn ${isPayments?'active-payments':''}">💶 Pagamentos</button>
+                <button onclick="window.switchMainView('hostkit')" class="segment-btn ${isHostkit?'active-hostkit':''}">🧾 Hostkit & Estatísticas</button>
             </div>`;
     } else {
         navButtonsHtml = `
@@ -1802,6 +1912,7 @@ function renderNavigation() {
                 <button onclick="window.switchMainView('occupancy')" style="padding: 12px 18px; font-size: 15px; cursor: pointer; border-radius: 8px; border: 2px solid #28a745; background-color: ${isOccupancy?'#28a745':'#ffffff'}; color: ${isOccupancy?'#ffffff':'#28a745'}; font-weight: bold; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">📊 Disponibilidade da Casa</button>
                 <button onclick="window.switchMainView('laundry')" style="padding: 12px 18px; font-size: 15px; cursor: pointer; border-radius: 8px; border: 2px solid #0284c7; background-color: ${isLaundry?'#0284c7':'#ffffff'}; color: ${isLaundry?'#ffffff':'#0284c7'}; font-weight: bold; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">🧺 Stock Lavandaria</button>
                 <button onclick="window.switchMainView('payments')" style="padding: 12px 18px; font-size: 15px; cursor: pointer; border-radius: 8px; border: 2px solid #8b5cf6; background-color: ${isPayments?'#8b5cf6':'#ffffff'}; color: ${isPayments?'#ffffff':'#8b5cf6'}; font-weight: bold; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">💶 Pagamentos</button>
+                <button onclick="window.switchMainView('hostkit')" style="padding: 12px 18px; font-size: 15px; cursor: pointer; border-radius: 8px; border: 2px solid #0d9488; background-color: ${isHostkit?'#0d9488':'#ffffff'}; color: ${isHostkit?'#ffffff':'#0d9488'}; font-weight: bold; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">🧾 Hostkit & Estatísticas</button>
             </div>`;
     }
 
@@ -1822,7 +1933,19 @@ function renderCurrentView() {
     else if (currentView === "laundry") showLaundryStockView();
     else if (currentView === "settings") showSettingsView();
     else if (currentView === "payments") showPaymentsView();
+    else if (currentView === "hostkit") showHostkitView();
 }
+
+window.toggleHostkitView = function() {
+    if (currentView === "hostkit") {
+        currentView = "cleaning";
+    } else {
+        currentView = "hostkit";
+        if (!hostkitSnapshot) fetchHostkitData(false);
+    }
+    showFloatingSubMenu = false;
+    renderCurrentView();
+};
 
 window.toggleTimelineCalendar = function(event) {
     if (event) event.stopPropagation();
@@ -2063,6 +2186,7 @@ async function loadCalendars() {
 
     try {
         const historyPromise = fetchCloudHistory();
+        const hostkitPromise = fetchHostkitData(false);
         
         const calendarPromises = calendars.map(async (calendar) => {
             try {
@@ -2075,7 +2199,7 @@ async function loadCalendars() {
                 return [];
             }
         });
-        const [_, results] = await Promise.all([historyPromise, Promise.all(calendarPromises)]);
+        const [_, __, results] = await Promise.all([historyPromise, hostkitPromise, Promise.all(calendarPromises)]);
         globalReservations = results.flat();
         syncPersistentStayHistory(globalReservations);
         syncCleaningPlan();
@@ -7174,6 +7298,660 @@ function showWorkerView() {
 
     html += `</div>`;
     result.innerHTML = html;
+}
+
+// ══════════════════════════════════════════════════════════════════════════
+// MÓDULO HOSTKIT: AUTO-FATURAÇÃO, RESERVAS AIRBNB & ESTATÍSTICAS LÍQUIDAS
+// ══════════════════════════════════════════════════════════════════════════
+
+function hkEscapeHtml(val) {
+    return String(val == null ? "" : val)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
+function hkFormatEur(val) {
+    const n = Number(val);
+    if (val == null || val === "" || Number.isNaN(n)) return "-";
+    return n.toLocaleString("pt-PT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+}
+
+function hkFormatMonthLabel(ym) {
+    if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return ym || "-";
+    const [y, m] = ym.split("-").map(Number);
+    const d = new Date(y, m - 1, 1);
+    const lbl = d.toLocaleDateString("pt-PT", { month: "short", year: "numeric" });
+    return lbl.charAt(0).toUpperCase() + lbl.slice(1) + ` (${ym})`;
+}
+
+function hkEl(tag, cls, text) {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = String(text);
+    return node;
+}
+
+function hkTd(text, cls) {
+    return hkEl("td", cls || "", text);
+}
+
+async function fetchHostkitData(rerender = false) {
+    try {
+        const res = await fetchWithTimeout("./hostkit-data.json", {}, 8000);
+        if (!res.ok) {
+            throw new Error(`HTTP ${res.status}`);
+        }
+        const payload = await res.json();
+        if (!payload || typeof payload !== "object") {
+            throw new Error("Formato JSON inválido");
+        }
+        hostkitSnapshot = payload;
+        hostkitLoadError = null;
+    } catch (err) {
+        hostkitLoadError = err && err.message ? err.message : "Erro ao carregar snapshot";
+    }
+    if (rerender && currentView === "hostkit") {
+        showHostkitView();
+    }
+}
+
+window.refreshHostkitSnapshot = function() {
+    hostkitLoadError = null;
+    if (currentView === "hostkit") {
+        const btn = document.getElementById("hk-refresh-btn");
+        if (btn) {
+            btn.disabled = true;
+            btn.textContent = "⏳ A atualizar...";
+        }
+    }
+    fetchHostkitData(true);
+};
+
+window.switchHostkitSubTab = function(tabName) {
+    hostkitSubTab = tabName === "stats" ? "stats" : "invoicing";
+    showHostkitView();
+};
+
+function renderHostkitInvoicingTab(data) {
+    const s = data.summary || {};
+    const panel = document.getElementById("hk-tab-content");
+    if (!panel) return;
+
+    const emails = Array.isArray(data.emails) ? data.emails : [];
+    const reservations = Array.isArray(data.reservations) ? data.reservations : [];
+    const warnings = Array.isArray(data.warnings) ? data.warnings : [];
+    const propNames = Array.from(new Set(reservations.map(r => r.property_name).filter(Boolean))).sort();
+
+    let warnHtml = "";
+    if (warnings.length > 0) {
+        warnHtml = `
+            <div class="hk-warn-box">
+                <strong>⚠️ Avisos (${warnings.length}):</strong>
+                <ul style="margin: 6px 0 0 18px; padding: 0;">
+                    ${warnings.map(w => `<li>${hkEscapeHtml(w)}</li>`).join("")}
+                </ul>
+            </div>
+        `;
+    }
+
+    const propOptions = [`<option value="">Todos os alojamentos</option>`]
+        .concat(propNames.map(p => `<option value="${hkEscapeHtml(p)}" ${hostkitPropFilter === p ? "selected" : ""}>${hkEscapeHtml(p)}</option>`))
+        .join("");
+
+    panel.innerHTML = `
+        <div class="hk-wrap">
+            <div class="hk-kpi-grid">
+                <div class="hk-card">
+                    <div class="hk-card-label">Reservas na Hostkit</div>
+                    <div class="hk-card-val">${hkEscapeHtml(s.total_reservations ?? 0)}</div>
+                    <div class="hk-card-sub">${hkEscapeHtml(s.emails_detected ?? 0)} emails detetados (últimos ${hkEscapeHtml(data.email_window_days ?? 30)}d)</div>
+                </div>
+                <div class="hk-card">
+                    <div class="hk-card-label">Já Faturadas</div>
+                    <div class="hk-card-val">${hkEscapeHtml(hkFormatEur(s.total_invoiced_value))}</div>
+                    <div class="hk-card-sub">${hkEscapeHtml(s.invoiced_count ?? 0)} reservas com fatura emitida</div>
+                </div>
+                <div class="hk-card">
+                    <div class="hk-card-label">Por Faturar (est.)</div>
+                    <div class="hk-card-val">${hkEscapeHtml(hkFormatEur(s.total_pending_invoice_gross))}</div>
+                    <div class="hk-card-sub">${hkEscapeHtml(s.pending_invoice_count ?? 0)} reservas pendentes</div>
+                </div>
+                <div class="hk-card">
+                    <div class="hk-card-label">Ganho Líquido Total</div>
+                    <div class="hk-card-val">${hkEscapeHtml(hkFormatEur(s.total_net_amount))}</div>
+                    <div class="hk-card-sub">Comissões Airbnb: ${hkEscapeHtml(hkFormatEur(s.total_host_commission))}</div>
+                </div>
+            </div>
+            ${warnHtml}
+            <div class="hk-panel">
+                <h2>
+                    <span>📬 Emails Airbnb Detetados (Gmail) vs Hostkit</span>
+                    <span class="hk-badge hk-badge-info">${emails.length} emails</span>
+                </h2>
+                <div class="hk-table-wrap">
+                    <table class="hk-table">
+                        <thead>
+                            <tr>
+                                <th>Data Email</th>
+                                <th>Evento</th>
+                                <th>Código</th>
+                                <th>Alojamento</th>
+                                <th>Anúncio Airbnb</th>
+                                <th>Hóspede</th>
+                                <th>Check-in</th>
+                                <th>Check-out</th>
+                                <th class="num">Líquido</th>
+                                <th class="num">Comissão</th>
+                                <th>Sync</th>
+                                <th>Faturação</th>
+                            </tr>
+                        </thead>
+                        <tbody id="hk-emails-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="hk-panel">
+                <h2>
+                    <span>🧾 Reservas na Hostkit (Ativas & Arquivadas)</span>
+                    <span id="hk-res-count" class="hk-badge hk-badge-info">0 reservas</span>
+                </h2>
+                <div class="hk-filters">
+                    <input id="hk-res-search" class="hk-input" type="search" placeholder="Filtrar por código, hóspede ou alojamento..." value="${hkEscapeHtml(hostkitSearchQuery)}">
+                    <select id="hk-res-prop" class="hk-select" aria-label="Filtrar por alojamento">${propOptions}</select>
+                    <select id="hk-res-inv" class="hk-select" aria-label="Filtrar por estado de faturação">
+                        <option value="all" ${hostkitInvFilter === "all" ? "selected" : ""}>Faturação: Todas</option>
+                        <option value="yes" ${hostkitInvFilter === "yes" ? "selected" : ""}>Já faturadas</option>
+                        <option value="no" ${hostkitInvFilter === "no" ? "selected" : ""}>Por faturar</option>
+                    </select>
+                    <select id="hk-res-arch" class="hk-select" aria-label="Filtrar por arquivo">
+                        <option value="all" ${hostkitArchFilter === "all" ? "selected" : ""}>Estado: Todas</option>
+                        <option value="active" ${hostkitArchFilter === "active" ? "selected" : ""}>Apenas ativas</option>
+                        <option value="archived" ${hostkitArchFilter === "archived" ? "selected" : ""}>Apenas arquivadas</option>
+                    </select>
+                </div>
+                <div id="hk-res-subtotal" style="font-size: 12.5px; opacity: 0.85; margin-bottom: 10px; font-variant-numeric: tabular-nums;"></div>
+                <div class="hk-table-wrap">
+                    <table class="hk-table">
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Alojamento</th>
+                                <th>Check-in</th>
+                                <th>Check-out</th>
+                                <th class="num">Noites</th>
+                                <th>Hóspede</th>
+                                <th>Canal</th>
+                                <th class="num">Líquido (s/ com.)</th>
+                                <th class="num">Comissão</th>
+                                <th class="num">Bruto</th>
+                                <th>Faturação</th>
+                                <th>Arquivo</th>
+                            </tr>
+                        </thead>
+                        <tbody id="hk-res-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    `;
+
+    const emTbody = document.getElementById("hk-emails-tbody");
+    if (emails.length === 0) {
+        const tr = document.createElement("tr");
+        const td = document.createElement("td");
+        td.colSpan = 12;
+        td.textContent = "Nenhum email de reserva/alteração/cancelamento encontrado na janela.";
+        tr.appendChild(td);
+        emTbody.appendChild(tr);
+    } else {
+        emails.forEach(em => {
+            const tr = document.createElement("tr");
+            tr.appendChild(hkTd(em.received_at_lisbon || "-"));
+            const evtMap = { confirmed: "Confirmada", altered: "Alterada", cancelled: "Cancelada" };
+            const tdEvt = document.createElement("td");
+            const evtCls = em.event_type === "cancelled" ? "hk-badge-warn" : "hk-badge-info";
+            tdEvt.appendChild(hkEl("span", `hk-badge ${evtCls}`, evtMap[em.event_type] || em.event_type || "-"));
+            tr.appendChild(tdEvt);
+            tr.appendChild(hkTd(em.rcode || "-"));
+            tr.appendChild(hkTd(em.property_name || "-"));
+            tr.appendChild(hkTd(em.airbnb_name || "-"));
+            tr.appendChild(hkTd(em.guest_name || "-"));
+            tr.appendChild(hkTd(em.check_in || "-"));
+            tr.appendChild(hkTd(em.check_out || "-"));
+            tr.appendChild(hkTd(hkFormatEur(em.email_net_amount), "num"));
+            tr.appendChild(hkTd(hkFormatEur(em.email_commission), "num"));
+
+            const tdSync = document.createElement("td");
+            const syncTxt = String(em.sync_status || "-");
+            const syncLow = syncTxt.toLowerCase();
+            const syncOk = em.in_hostkit || syncLow.includes("cancelada") || syncLow.includes("atualizada");
+            tdSync.appendChild(hkEl("span", `hk-badge ${syncOk ? "hk-badge-ok" : "hk-badge-warn"}`, syncTxt));
+            tr.appendChild(tdSync);
+
+            const tdInv = document.createElement("td");
+            if (em.invoiced) {
+                tdInv.appendChild(hkEl("span", "hk-badge hk-badge-ok", "Faturada " + hkFormatEur(em.invoiced_value)));
+            } else if (em.in_hostkit) {
+                tdInv.appendChild(hkEl("span", "hk-badge hk-badge-warn", "Por faturar"));
+            } else {
+                tdInv.textContent = "-";
+            }
+            tr.appendChild(tdInv);
+            emTbody.appendChild(tr);
+        });
+    }
+
+    const renderResRows = () => {
+        const q = hostkitSearchQuery.trim().toLowerCase();
+        const filtered = reservations.filter(r => {
+            if (hostkitPropFilter && r.property_name !== hostkitPropFilter) return false;
+            if (hostkitInvFilter === "yes" && !r.invoiced) return false;
+            if (hostkitInvFilter === "no" && r.invoiced) return false;
+            if (hostkitArchFilter === "active" && r.archived) return false;
+            if (hostkitArchFilter === "archived" && !r.archived) return false;
+            if (q) {
+                const hay = `${r.rcode || ""} ${r.property_name || ""} ${r.guest_name || ""} ${r.provider || ""}`.toLowerCase();
+                if (!hay.includes(q)) return false;
+            }
+            return true;
+        });
+
+        let sumNet = 0, sumComm = 0, sumGross = 0, sumNights = 0;
+        filtered.forEach(r => {
+            sumNet += Number(r.net_amount || 0);
+            sumComm += Number(r.host_commission || 0);
+            sumGross += Number(r.gross_amount || 0);
+            sumNights += Number(r.nights || 0);
+        });
+
+        const countEl = document.getElementById("hk-res-count");
+        if (countEl) countEl.textContent = `${filtered.length} reservas`;
+        const subEl = document.getElementById("hk-res-subtotal");
+        if (subEl) {
+            subEl.textContent = `Seleção: ${filtered.length} reserva(s) · ${sumNights} noite(s) · Líquido: ${hkFormatEur(sumNet)} · Comissão: ${hkFormatEur(sumComm)} · Bruto: ${hkFormatEur(sumGross)}`;
+        }
+
+        const tbody = document.getElementById("hk-res-tbody");
+        tbody.textContent = "";
+        if (filtered.length === 0) {
+            const tr = document.createElement("tr");
+            const td = document.createElement("td");
+            td.colSpan = 12;
+            td.textContent = "Sem reservas para os filtros selecionados.";
+            tr.appendChild(td);
+            tbody.appendChild(tr);
+            return;
+        }
+
+        filtered.forEach(r => {
+            const tr = document.createElement("tr");
+            tr.appendChild(hkTd(r.rcode || "-"));
+            tr.appendChild(hkTd(r.property_name || "-"));
+            tr.appendChild(hkTd(r.check_in || "-"));
+            tr.appendChild(hkTd(r.check_out || "-"));
+            tr.appendChild(hkTd(r.nights ?? 0, "num"));
+            tr.appendChild(hkTd(r.guest_name || "-"));
+            tr.appendChild(hkTd(r.provider || "-"));
+            tr.appendChild(hkTd(hkFormatEur(r.net_amount), "num"));
+            tr.appendChild(hkTd(hkFormatEur(r.host_commission), "num"));
+            tr.appendChild(hkTd(hkFormatEur(r.gross_amount), "num"));
+
+            const tdInv = document.createElement("td");
+            tdInv.appendChild(
+                hkEl(
+                    "span",
+                    `hk-badge ${r.invoiced ? "hk-badge-ok" : "hk-badge-warn"}`,
+                    r.invoiced ? ("Faturada " + hkFormatEur(r.invoiced_value)) : "Por faturar"
+                )
+            );
+            tr.appendChild(tdInv);
+
+            const tdArch = document.createElement("td");
+            tdArch.appendChild(
+                hkEl("span", `hk-badge ${r.archived ? "hk-badge-muted" : "hk-badge-info"}`, r.archived ? "Arquivada" : "Ativa")
+            );
+            tr.appendChild(tdArch);
+            tbody.appendChild(tr);
+        });
+    };
+
+    document.getElementById("hk-res-search").addEventListener("input", e => {
+        hostkitSearchQuery = e.target.value;
+        renderResRows();
+    });
+    document.getElementById("hk-res-prop").addEventListener("change", e => {
+        hostkitPropFilter = e.target.value;
+        renderResRows();
+    });
+    document.getElementById("hk-res-inv").addEventListener("change", e => {
+        hostkitInvFilter = e.target.value;
+        renderResRows();
+    });
+    document.getElementById("hk-res-arch").addEventListener("change", e => {
+        hostkitArchFilter = e.target.value;
+        renderResRows();
+    });
+    renderResRows();
+}
+
+function renderHostkitStatsTab(data) {
+    const panel = document.getElementById("hk-tab-content");
+    if (!panel) return;
+
+    const months = Array.isArray(data.monthly_stats) ? data.monthly_stats : [];
+    const propStats = Array.isArray(data.property_stats) ? data.property_stats : [];
+    const crossExamples = Array.isArray(data.cross_month_examples) ? data.cross_month_examples : [];
+
+    const totalNights = months.reduce((acc, m) => acc + Number(m.nights || 0), 0);
+    const totalNet = months.reduce((acc, m) => acc + Number(m.net_amount || 0), 0);
+    const bestMonth = months.reduce((best, m) => (!best || Number(m.net_amount) > Number(best.net_amount) ? m : best), null);
+    const avgPerNight = totalNights > 0 ? (totalNet / totalNights) : 0;
+
+    panel.innerHTML = `
+        <div class="hk-wrap">
+            <div class="hk-meta-bar">
+                <span>💡 <strong>Como é calculado:</strong> entra apenas o valor <strong>líquido ganho sem comissão</strong> (<code>received_amount</code>), dividido proporcionalmente pelo número de noites em cada mês do calendário (exacto ao cêntimo).</span>
+            </div>
+            <div class="hk-kpi-grid">
+                <div class="hk-card">
+                    <div class="hk-card-label">Ganho Líquido na Janela</div>
+                    <div class="hk-card-val">${hkEscapeHtml(hkFormatEur(totalNet))}</div>
+                    <div class="hk-card-sub">${totalNights} noites ocupadas no total</div>
+                </div>
+                <div class="hk-card">
+                    <div class="hk-card-label">Média Líquida / Noite</div>
+                    <div class="hk-card-val">${hkEscapeHtml(hkFormatEur(avgPerNight))}</div>
+                    <div class="hk-card-sub">Média ponderada nos ${propStats.length} ALs</div>
+                </div>
+                <div class="hk-card">
+                    <div class="hk-card-label">Melhor Mês (Líquido)</div>
+                    <div class="hk-card-val">${bestMonth ? hkEscapeHtml(bestMonth.month) : "-"}</div>
+                    <div class="hk-card-sub">${bestMonth ? hkEscapeHtml(hkFormatEur(bestMonth.net_amount)) + " (" + hkEscapeHtml(bestMonth.nights) + " noites)" : "-"}</div>
+                </div>
+            </div>
+            <div class="hk-panel">
+                <h2><span>📈 Evolução Mensal (Líquido Sem Comissão)</span></h2>
+                <div id="hk-monthly-chart" class="hk-chart-wrap"></div>
+            </div>
+            <div class="hk-panel">
+                <h2><span>📅 Detalhe por Mês (Prorrateado por Noite)</span></h2>
+                <div class="hk-table-wrap">
+                    <table class="hk-table">
+                        <thead>
+                            <tr>
+                                <th>Mês</th>
+                                <th class="num">Noites</th>
+                                <th class="num">Reservas</th>
+                                <th class="num">Ganho Líquido</th>
+                                <th class="num">Média / Noite</th>
+                            </tr>
+                        </thead>
+                        <tbody id="hk-monthly-tbody"></tbody>
+                        <tfoot id="hk-monthly-tfoot"></tfoot>
+                    </table>
+                </div>
+            </div>
+            <div class="hk-panel">
+                <h2><span>🏡 Rentabilidade por Alojamento (Líquido)</span></h2>
+                <div class="hk-table-wrap">
+                    <table class="hk-table">
+                        <thead>
+                            <tr>
+                                <th>Alojamento</th>
+                                <th class="num">Noites</th>
+                                <th class="num">Reservas</th>
+                                <th class="num">Ganho Líquido</th>
+                                <th class="num">Média / Noite</th>
+                                <th>Quota</th>
+                            </tr>
+                        </thead>
+                        <tbody id="hk-prop-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="hk-panel">
+                <h2>
+                    <span>🔀 Reservas Divididas Entre Meses</span>
+                    <span class="hk-badge hk-badge-info">${crossExamples.length} reservas</span>
+                </h2>
+                <div class="hk-table-wrap">
+                    <table class="hk-table">
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Alojamento</th>
+                                <th>Check-in</th>
+                                <th>Check-out</th>
+                                <th class="num">Noites</th>
+                                <th class="num">Líquido Total</th>
+                                <th>Repartição Exata por Mês</th>
+                            </tr>
+                        </thead>
+                        <tbody id="hk-cross-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    `;
+
+    // Render responsive SVG bar chart
+    const chartHost = document.getElementById("hk-monthly-chart");
+    if (months.length === 0) {
+        chartHost.textContent = "Sem dados mensais disponíveis na janela.";
+    } else {
+        const barW = 54, gap = 18, padL = 62, padR = 20, padT = 28, padB = 42, innerH = 210;
+        const w = Math.max(520, padL + padR + months.length * (barW + gap));
+        const h = padT + innerH + padB;
+        const maxVal = Math.max(100, ...months.map(m => Number(m.net_amount || 0)));
+        const svgNS = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(svgNS, "svg");
+        svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+        svg.setAttribute("width", String(w));
+        svg.setAttribute("height", String(h));
+        svg.setAttribute("role", "img");
+        svg.setAttribute("aria-label", "Gráfico de barras do ganho líquido mensal sem comissão");
+
+        for (let t = 0; t <= 4; t++) {
+            const y = padT + innerH - (innerH * t) / 4;
+            const grid = document.createElementNS(svgNS, "line");
+            grid.setAttribute("x1", String(padL));
+            grid.setAttribute("x2", String(w - padR));
+            grid.setAttribute("y1", String(y));
+            grid.setAttribute("y2", String(y));
+            grid.setAttribute("stroke", "currentColor");
+            grid.setAttribute("stroke-opacity", "0.14");
+            svg.appendChild(grid);
+
+            const yLbl = document.createElementNS(svgNS, "text");
+            yLbl.setAttribute("x", String(padL - 8));
+            yLbl.setAttribute("y", String(y + 4));
+            yLbl.setAttribute("text-anchor", "end");
+            yLbl.setAttribute("font-size", "11");
+            yLbl.setAttribute("fill", "currentColor");
+            yLbl.setAttribute("opacity", "0.75");
+            yLbl.textContent = Math.round((maxVal * t) / 4) + "€";
+            svg.appendChild(yLbl);
+        }
+
+        months.forEach((m, idx) => {
+            const val = Number(m.net_amount || 0);
+            const barH = (val / maxVal) * innerH;
+            const x = padL + idx * (barW + gap);
+            const y = padT + innerH - barH;
+            const rect = document.createElementNS(svgNS, "rect");
+            rect.setAttribute("x", String(x));
+            rect.setAttribute("y", String(y));
+            rect.setAttribute("width", String(barW));
+            rect.setAttribute("height", String(Math.max(3, barH)));
+            rect.setAttribute("rx", "6");
+            rect.setAttribute("fill", currentTheme === "outono" ? "#f59e0b" : (currentTheme === "cyber" ? "#00ff41" : "#0d9488"));
+            const tt = document.createElementNS(svgNS, "title");
+            tt.textContent = `${m.month}: ${hkFormatEur(m.net_amount)} (${m.nights} noites)`;
+            rect.appendChild(tt);
+            svg.appendChild(rect);
+
+            const vTxt = document.createElementNS(svgNS, "text");
+            vTxt.setAttribute("x", String(x + barW / 2));
+            vTxt.setAttribute("y", String(Math.max(14, y - 6)));
+            vTxt.setAttribute("text-anchor", "middle");
+            vTxt.setAttribute("font-size", "11");
+            vTxt.setAttribute("font-weight", "700");
+            vTxt.setAttribute("fill", "currentColor");
+            vTxt.textContent = Math.round(val) + "€";
+            svg.appendChild(vTxt);
+
+            const mTxt = document.createElementNS(svgNS, "text");
+            mTxt.setAttribute("x", String(x + barW / 2));
+            mTxt.setAttribute("y", String(padT + innerH + 18));
+            mTxt.setAttribute("text-anchor", "middle");
+            mTxt.setAttribute("font-size", "11");
+            mTxt.setAttribute("fill", "currentColor");
+            mTxt.setAttribute("opacity", "0.85");
+            mTxt.textContent = m.month;
+            svg.appendChild(mTxt);
+        });
+        chartHost.appendChild(svg);
+    }
+
+    const mTbody = document.getElementById("hk-monthly-tbody");
+    months.forEach(m => {
+        const tr = document.createElement("tr");
+        tr.appendChild(hkTd(hkFormatMonthLabel(m.month)));
+        tr.appendChild(hkTd(m.nights ?? 0, "num"));
+        tr.appendChild(hkTd(m.reservation_touches ?? 0, "num"));
+        tr.appendChild(hkTd(hkFormatEur(m.net_amount), "num"));
+        tr.appendChild(hkTd(hkFormatEur(m.avg_net_per_night), "num"));
+        mTbody.appendChild(tr);
+    });
+    const mTfoot = document.getElementById("hk-monthly-tfoot");
+    if (months.length > 0) {
+        const trF = document.createElement("tr");
+        trF.appendChild(hkTd("Total"));
+        trF.appendChild(hkTd(totalNights, "num"));
+        trF.appendChild(hkTd("-", "num"));
+        trF.appendChild(hkTd(hkFormatEur(totalNet), "num"));
+        trF.appendChild(hkTd(hkFormatEur(avgPerNight), "num"));
+        mTfoot.appendChild(trF);
+    }
+
+    const pTbody = document.getElementById("hk-prop-tbody");
+    const propTotalNet = propStats.reduce((acc, p) => acc + Math.max(0, Number(p.net_amount || 0)), 0);
+    propStats.forEach(p => {
+        const tr = document.createElement("tr");
+        tr.appendChild(hkTd(p.property_name || `AL ${p.apid}`));
+        tr.appendChild(hkTd(p.nights ?? 0, "num"));
+        tr.appendChild(hkTd(p.reservation_count ?? 0, "num"));
+        tr.appendChild(hkTd(hkFormatEur(p.net_amount), "num"));
+        tr.appendChild(hkTd(hkFormatEur(p.avg_net_per_night), "num"));
+
+        const pct = propTotalNet > 0 ? Math.round((Math.max(0, Number(p.net_amount || 0)) / propTotalNet) * 1000) / 10 : 0;
+        const tdShare = document.createElement("td");
+        const bar = hkEl("span", "hk-share-bar");
+        const fill = hkEl("span", "hk-share-fill");
+        fill.style.width = `${Math.min(100, pct)}%`;
+        bar.appendChild(fill);
+        tdShare.appendChild(bar);
+        tdShare.appendChild(document.createTextNode(`${pct.toFixed(1)}%`));
+        tr.appendChild(tdShare);
+        pTbody.appendChild(tr);
+    });
+
+    const cTbody = document.getElementById("hk-cross-tbody");
+    if (crossExamples.length === 0) {
+        const tr = document.createElement("tr");
+        const td = document.createElement("td");
+        td.colSpan = 7;
+        td.textContent = "Nenhuma reserva a cruzar múltiplos meses na janela atual.";
+        tr.appendChild(td);
+        cTbody.appendChild(tr);
+    } else {
+        crossExamples.forEach(ex => {
+            const tr = document.createElement("tr");
+            tr.appendChild(hkTd(ex.rcode || "-"));
+            tr.appendChild(hkTd(ex.property_name || "-"));
+            tr.appendChild(hkTd(ex.check_in || "-"));
+            tr.appendChild(hkTd(ex.check_out || "-"));
+            tr.appendChild(hkTd(ex.total_nights ?? 0, "num"));
+            tr.appendChild(hkTd(hkFormatEur(ex.net_amount), "num"));
+            const parts = ex.parts || {};
+            const splitStr = Object.keys(parts).sort()
+                .map(k => `${k}: ${parts[k].nights}n (${hkFormatEur(parts[k].net)})`)
+                .join(" · ");
+            tr.appendChild(hkTd(splitStr));
+            cTbody.appendChild(tr);
+        });
+    }
+}
+
+function showHostkitView() {
+    let html = renderNavigation();
+    html += `<h1>🧾 Auto-Faturação & Estatísticas Líquidas</h1>`;
+
+    if (!hostkitSnapshot && !hostkitLoadError) {
+        html += `
+            <div class="hk-meta-bar">
+                <span>⏳ A carregar snapshot mais recente do Hostkit...</span>
+                <button id="hk-refresh-btn" onclick="window.refreshHostkitSnapshot()" class="hk-tab-btn" style="padding: 6px 12px; font-size: 13px;">🔄 Tentar novamente</button>
+            </div>
+        `;
+        result.innerHTML = html;
+        fetchHostkitData(true);
+        return;
+    }
+
+    if (!hostkitSnapshot && hostkitLoadError) {
+        html += `
+            <div class="hk-panel">
+                <p style="margin-top: 0;"><strong>⚠️ Ainda não foi possível ler <code>hostkit-data.json</code></strong> (${hkEscapeHtml(hostkitLoadError)}).</p>
+                <p style="font-size: 13px; opacity: 0.85;">O repositório privado <code>hostkit-channel-manager</code> envia o ficheiro atualizado automaticamente para este site. Se acabaste de configurar, aguarda 1–2 minutos e clica abaixo:</p>
+                <button id="hk-refresh-btn" onclick="window.refreshHostkitSnapshot()" class="hk-tab-btn">🔄 Tentar novamente</button>
+            </div>
+        `;
+        result.innerHTML = html;
+        return;
+    }
+
+    const d = hostkitSnapshot;
+    const isInv = hostkitSubTab !== "stats";
+    html += `
+        <div class="hk-wrap">
+            <div class="hk-meta-bar">
+                <span>
+                    🕒 Atualizado em: <strong>${hkEscapeHtml(d.generated_at_lisbon || "-")}</strong> (Lisboa) ·
+                    Janela: <code>${hkEscapeHtml(d.lookback_start || "-")}</code> → <code>${hkEscapeHtml(d.lookback_end || "-")}</code> ·
+                    Espera Hostkit: <strong>${hkEscapeHtml(d.min_email_age_minutes ?? 60)} min</strong>
+                </span>
+                <button id="hk-refresh-btn" onclick="window.refreshHostkitSnapshot()" class="hk-tab-btn" style="padding: 6px 12px; font-size: 13px;">🔄 Atualizar</button>
+            </div>
+            <div class="hk-tablist" role="tablist" aria-label="Secções Hostkit">
+                <button id="hk-btn-invoicing" role="tab" aria-selected="${isInv ? "true" : "false"}" onclick="window.switchHostkitSubTab('invoicing')" class="hk-tab-btn">🧾 Auto-Faturação & Reservas</button>
+                <button id="hk-btn-stats" role="tab" aria-selected="${!isInv ? "true" : "false"}" onclick="window.switchHostkitSubTab('stats')" class="hk-tab-btn">📊 Estatísticas Mensais (Líquido)</button>
+            </div>
+            <div id="hk-tab-content" role="tabpanel" aria-labelledby="${isInv ? "hk-btn-invoicing" : "hk-btn-stats"}"></div>
+        </div>
+    `;
+    result.innerHTML = html;
+
+    const tabBtns = Array.from(document.querySelectorAll(".hk-tablist [role='tab']"));
+    tabBtns.forEach((btn, idx) => {
+        btn.addEventListener("keydown", e => {
+            if (e.key === "ArrowRight") {
+                const next = tabBtns[(idx + 1) % tabBtns.length];
+                next.click();
+                next.focus();
+            } else if (e.key === "ArrowLeft") {
+                const prev = tabBtns[(idx - 1 + tabBtns.length) % tabBtns.length];
+                prev.click();
+                prev.focus();
+            }
+        });
+    });
+
+    if (isInv) renderHostkitInvoicingTab(d);
+    else renderHostkitStatsTab(d);
 }
 
 loadCalendars();
