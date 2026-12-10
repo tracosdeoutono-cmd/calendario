@@ -1057,7 +1057,30 @@
         .hk-badge-warn { background: rgba(245, 158, 11, 0.18); color: #b45309; }
         .hk-badge-info { background: rgba(2, 132, 199, 0.14); color: #0369a1; }
         .hk-badge-muted { background: rgba(107, 114, 128, 0.16); color: #374151; }
-        .hk-chart-wrap { overflow-x: auto; padding: 6px 0; }
+        .hk-chart-wrap { overflow-x: visible; padding: 6px 0; width: 100%; }
+        .hk-legend-badge {
+            display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px;
+            border-radius: 999px; font-size: 12px; font-weight: 700;
+            background: rgba(249, 115, 22, 0.14); color: #c2410c;
+        }
+        .hk-legend-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; background: #f97316; }
+        body[data-theme="outono"] .hk-legend-badge { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
+        body[data-theme="outono"] .hk-legend-dot { background: #38bdf8; }
+        body[data-theme="cyber"] .hk-legend-badge { background: rgba(250, 204, 21, 0.16); color: #facc15; border: 1px solid #facc15; }
+        body[data-theme="cyber"] .hk-legend-dot { background: #facc15; }
+        .hk-sort-btn,
+        body[data-theme] .hk-table th button.hk-sort-btn {
+            background: none !important; border: none !important; box-shadow: none !important; border-radius: 0 !important;
+            padding: 2px 0 !important; margin: 0 !important; font: inherit !important;
+            color: inherit !important; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+            text-transform: inherit; letter-spacing: inherit; width: 100%; justify-content: flex-start;
+            transform: none !important;
+        }
+        .hk-table th.num .hk-sort-btn { justify-content: flex-end; }
+        .hk-sort-btn:hover { opacity: 0.78; text-decoration: underline; }
+        .hk-sort-btn:focus-visible { outline: 2px solid #0d9488; outline-offset: 2px; border-radius: 4px; }
+        .hk-sort-arrow { font-size: 10px; opacity: 0.55; }
+        .hk-sort-btn.active .hk-sort-arrow { opacity: 1; }
         .hk-share-bar { width: 84px; height: 7px; border-radius: 999px; background: rgba(0, 0, 0, 0.08); overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 6px; }
         .hk-share-fill { height: 100%; background: linear-gradient(90deg, #0d9488, #0284c7); border-radius: 999px; }
         .hk-warn-box { padding: 10px 14px; border-radius: 10px; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); font-size: 12.5px; }
@@ -1235,7 +1258,8 @@ let hostkitInvFilter = "all";
 let hostkitArchFilter = "all";
 let hostkitEmailsLimit = 10;
 let hostkitResLimit = 10;
-let hostkitPropSort = "monthly_avg";
+let hostkitPropSortKey = "monthly_avg";
+let hostkitPropSortDir = "desc";
 let currentView = "cleaning";
 try {
     const urlParams = new URLSearchParams(window.location.search);
@@ -7804,12 +7828,42 @@ function renderHostkitInvoicingTab(data) {
     renderResRows();
 }
 
+function hkCurrentLisbonMonth() {
+    try {
+        return new Intl.DateTimeFormat("en-CA", {
+            timeZone: "Europe/Lisbon",
+            year: "numeric",
+            month: "2-digit",
+        }).format(new Date()).slice(0, 7);
+    } catch (e) {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    }
+}
+
+function hkSelectChartMonthsWithCurrent(months, currentYm, maxBars = 14) {
+    if (!Array.isArray(months) || months.length <= maxBars) return months || [];
+    const curIdx = months.findIndex(m => m.month === currentYm);
+    if (curIdx === -1) return months.slice(-maxBars);
+    let start = Math.max(0, curIdx - (maxBars - 3));
+    if (start + maxBars > months.length) start = Math.max(0, months.length - maxBars);
+    return months.slice(start, start + maxBars);
+}
+
+function hkShortMonthAxisLabel(ym) {
+    if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return ym || "-";
+    return `${ym.slice(5, 7)}/${ym.slice(2, 4)}`;
+}
+
 function renderHostkitStatsTab(data) {
     const panel = document.getElementById("hk-tab-content");
     if (!panel) return;
 
     const { refDateStr, enrichedMonths: months, enrichedProps: propStats, weightedMonthlyPerAl } = computeHostkitActiveMetrics(data);
     const crossExamples = Array.isArray(data.cross_month_examples) ? data.cross_month_examples : [];
+    const currentYm = hkCurrentLisbonMonth();
+    const chartMonths = hkSelectChartMonthsWithCurrent(months, currentYm, 14);
+    const hasCurrentInChart = chartMonths.some(m => m.month === currentYm);
 
     const totalNights = months.reduce((acc, m) => acc + Number(m.nights || 0), 0);
     const totalNet = months.reduce((acc, m) => acc + Number(m.net_amount || 0), 0);
@@ -7830,7 +7884,10 @@ function renderHostkitStatsTab(data) {
                 </div>
             </div>
             <div class="hk-panel">
-                <h2><span>📈 Evolução Mensal (Líquido Sem Comissão)</span></h2>
+                <h2>
+                    <span>📈 Evolução Mensal (Líquido Sem Comissão)</span>
+                    ${hasCurrentInChart ? `<span class="hk-legend-badge"><span class="hk-legend-dot"></span>Mês atual (${hkEscapeHtml(currentYm)})</span>` : ""}
+                </h2>
                 <div id="hk-monthly-chart" class="hk-chart-wrap"></div>
             </div>
             <div class="hk-panel">
@@ -7855,27 +7912,19 @@ function renderHostkitStatsTab(data) {
                 </div>
             </div>
             <div class="hk-panel">
-                <h2>
-                    <span>🏡 Rentabilidade por Alojamento (desde a 1ª Reserva)</span>
-                    <select id="hk-prop-sort" class="hk-select" aria-label="Ordenar alojamentos">
-                        <option value="monthly_avg" ${hostkitPropSort === "monthly_avg" ? "selected" : ""}>Ordenar: Média / Mês (desde 1ª res.)</option>
-                        <option value="total_net" ${hostkitPropSort === "total_net" ? "selected" : ""}>Ordenar: Ganho Líquido Total</option>
-                        <option value="avg_night" ${hostkitPropSort === "avg_night" ? "selected" : ""}>Ordenar: Média / Noite</option>
-                        <option value="occupancy" ${hostkitPropSort === "occupancy" ? "selected" : ""}>Ordenar: Ocupação (até hoje)</option>
-                    </select>
-                </h2>
+                <h2><span>🏡 Rentabilidade por Alojamento</span></h2>
                 <div class="hk-table-wrap">
                     <table class="hk-table">
                         <thead>
-                            <tr>
-                                <th>Alojamento</th>
-                                <th>1ª Reserva</th>
-                                <th class="num">Noites</th>
-                                <th class="num">Ocupação (até hoje)</th>
-                                <th class="num">Média / Mês (desde 1ª res.)</th>
-                                <th class="num">Média / Noite</th>
-                                <th class="num">Ganho Líquido (Total)</th>
-                                <th>Quota</th>
+                            <tr id="hk-prop-thead-row">
+                                <th data-sort-key="name"><button type="button" class="hk-sort-btn">Alojamento <span class="hk-sort-arrow">⇅</span></button></th>
+                                <th data-sort-key="first_res"><button type="button" class="hk-sort-btn">1ª Reserva <span class="hk-sort-arrow">⇅</span></button></th>
+                                <th class="num" data-sort-key="nights"><button type="button" class="hk-sort-btn">Noites <span class="hk-sort-arrow">⇅</span></button></th>
+                                <th class="num" data-sort-key="occupancy"><button type="button" class="hk-sort-btn">Ocupação (até hoje) <span class="hk-sort-arrow">⇅</span></button></th>
+                                <th class="num" data-sort-key="monthly_avg"><button type="button" class="hk-sort-btn">Média / Mês (desde 1ª res.) <span class="hk-sort-arrow">⇅</span></button></th>
+                                <th class="num" data-sort-key="avg_night"><button type="button" class="hk-sort-btn">Média / Noite <span class="hk-sort-arrow">⇅</span></button></th>
+                                <th class="num" data-sort-key="total_net"><button type="button" class="hk-sort-btn">Ganho Líquido (Total) <span class="hk-sort-arrow">⇅</span></button></th>
+                                <th data-sort-key="share"><button type="button" class="hk-sort-btn">Quota <span class="hk-sort-arrow">⇅</span></button></th>
                             </tr>
                         </thead>
                         <tbody id="hk-prop-tbody"></tbody>
@@ -7907,20 +7956,25 @@ function renderHostkitStatsTab(data) {
         </div>
     `;
 
-    // Render responsive SVG bar chart
+    // Render responsive SVG bar chart scaled to container width (no horizontal scroll)
     const chartHost = document.getElementById("hk-monthly-chart");
-    if (months.length === 0) {
+    if (chartMonths.length === 0) {
         chartHost.textContent = "Sem dados mensais disponíveis na janela.";
     } else {
-        const barW = 54, gap = 18, padL = 62, padR = 20, padT = 28, padB = 42, innerH = 210;
-        const w = Math.max(520, padL + padR + months.length * (barW + gap));
-        const h = padT + innerH + padB;
-        const maxVal = Math.max(100, ...months.map(m => Number(m.net_amount || 0)));
+        const vbW = 820, padL = 52, padR = 12, padT = 26, padB = 38, innerH = 196;
+        const vbH = padT + innerH + padB;
+        const plotW = vbW - padL - padR;
+        const slotW = plotW / chartMonths.length;
+        const barW = Math.min(46, Math.max(16, slotW * 0.68));
+        const maxVal = Math.max(100, ...chartMonths.map(m => Number(m.net_amount || 0)));
         const svgNS = "http://www.w3.org/2000/svg";
         const svg = document.createElementNS(svgNS, "svg");
-        svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
-        svg.setAttribute("width", String(w));
-        svg.setAttribute("height", String(h));
+        svg.setAttribute("viewBox", `0 0 ${vbW} ${vbH}`);
+        svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+        svg.style.width = "100%";
+        svg.style.height = "auto";
+        svg.style.maxHeight = "270px";
+        svg.style.display = "block";
         svg.setAttribute("role", "img");
         svg.setAttribute("aria-label", "Gráfico de barras do ganho líquido mensal sem comissão");
 
@@ -7928,7 +7982,7 @@ function renderHostkitStatsTab(data) {
             const y = padT + innerH - (innerH * t) / 4;
             const grid = document.createElementNS(svgNS, "line");
             grid.setAttribute("x1", String(padL));
-            grid.setAttribute("x2", String(w - padR));
+            grid.setAttribute("x2", String(vbW - padR));
             grid.setAttribute("y1", String(y));
             grid.setAttribute("y2", String(y));
             grid.setAttribute("stroke", "currentColor");
@@ -7936,7 +7990,7 @@ function renderHostkitStatsTab(data) {
             svg.appendChild(grid);
 
             const yLbl = document.createElementNS(svgNS, "text");
-            yLbl.setAttribute("x", String(padL - 8));
+            yLbl.setAttribute("x", String(padL - 7));
             yLbl.setAttribute("y", String(y + 4));
             yLbl.setAttribute("text-anchor", "end");
             yLbl.setAttribute("font-size", "11");
@@ -7946,42 +8000,61 @@ function renderHostkitStatsTab(data) {
             svg.appendChild(yLbl);
         }
 
-        months.forEach((m, idx) => {
+        const regularColor = currentTheme === "outono" ? "#f59e0b" : (currentTheme === "cyber" ? "#00ff41" : "#0d9488");
+        const currentColor = currentTheme === "outono" ? "#38bdf8" : (currentTheme === "cyber" ? "#facc15" : "#f97316");
+
+        chartMonths.forEach((m, idx) => {
             const val = Number(m.net_amount || 0);
+            const isCur = m.month === currentYm;
             const barH = (val / maxVal) * innerH;
-            const x = padL + idx * (barW + gap);
+            const xCenter = padL + idx * slotW + slotW / 2;
+            const x = xCenter - barW / 2;
             const y = padT + innerH - barH;
+
+            if (isCur) {
+                const halo = document.createElementNS(svgNS, "rect");
+                halo.setAttribute("x", String(x - 3));
+                halo.setAttribute("y", String(padT - 4));
+                halo.setAttribute("width", String(barW + 6));
+                halo.setAttribute("height", String(innerH + 6));
+                halo.setAttribute("rx", "8");
+                halo.setAttribute("fill", currentColor);
+                halo.setAttribute("fill-opacity", "0.12");
+                svg.appendChild(halo);
+            }
+
             const rect = document.createElementNS(svgNS, "rect");
             rect.setAttribute("x", String(x));
             rect.setAttribute("y", String(y));
             rect.setAttribute("width", String(barW));
-            rect.setAttribute("height", String(Math.max(3, barH)));
-            rect.setAttribute("rx", "6");
-            rect.setAttribute("fill", currentTheme === "outono" ? "#f59e0b" : (currentTheme === "cyber" ? "#00ff41" : "#0d9488"));
+            rect.setAttribute("height", String(Math.max(4, barH)));
+            rect.setAttribute("rx", "5");
+            rect.setAttribute("fill", isCur ? currentColor : regularColor);
             const tt = document.createElementNS(svgNS, "title");
             const avgTxt = m.avgPerActiveAl != null ? ` · ${hkFormatEur(m.avgPerActiveAl)}/AL` : "";
-            tt.textContent = `${m.month}: ${hkFormatEur(m.net_amount)} (${m.nights} noites${avgTxt})`;
+            tt.textContent = `${m.month}${isCur ? " (Mês atual)" : ""}: ${hkFormatEur(m.net_amount)} (${m.nights} noites${avgTxt})`;
             rect.appendChild(tt);
             svg.appendChild(rect);
 
             const vTxt = document.createElementNS(svgNS, "text");
-            vTxt.setAttribute("x", String(x + barW / 2));
-            vTxt.setAttribute("y", String(Math.max(14, y - 6)));
+            vTxt.setAttribute("x", String(xCenter));
+            vTxt.setAttribute("y", String(Math.max(13, y - 5)));
             vTxt.setAttribute("text-anchor", "middle");
-            vTxt.setAttribute("font-size", "11");
-            vTxt.setAttribute("font-weight", "700");
-            vTxt.setAttribute("fill", "currentColor");
-            vTxt.textContent = Math.round(val) + "€";
+            vTxt.setAttribute("font-size", chartMonths.length > 11 ? "10.5" : "11");
+            vTxt.setAttribute("font-weight", isCur ? "900" : "700");
+            vTxt.setAttribute("fill", isCur ? currentColor : "currentColor");
+            vTxt.textContent = val >= 1000 ? `${(val / 1000).toFixed(1).replace(".", ",")}k` : `${Math.round(val)}€`;
             svg.appendChild(vTxt);
 
             const mTxt = document.createElementNS(svgNS, "text");
-            mTxt.setAttribute("x", String(x + barW / 2));
+            mTxt.setAttribute("x", String(xCenter));
             mTxt.setAttribute("y", String(padT + innerH + 18));
             mTxt.setAttribute("text-anchor", "middle");
             mTxt.setAttribute("font-size", "11");
-            mTxt.setAttribute("fill", "currentColor");
-            mTxt.setAttribute("opacity", "0.85");
-            mTxt.textContent = m.month;
+            mTxt.setAttribute("font-weight", isCur ? "900" : "500");
+            mTxt.setAttribute("fill", isCur ? currentColor : "currentColor");
+            mTxt.setAttribute("opacity", isCur ? "1" : "0.85");
+            mTxt.textContent = hkShortMonthAxisLabel(m.month);
             svg.appendChild(mTxt);
         });
         chartHost.appendChild(svg);
@@ -7990,7 +8063,8 @@ function renderHostkitStatsTab(data) {
     const mTbody = document.getElementById("hk-monthly-tbody");
     months.forEach(m => {
         const tr = document.createElement("tr");
-        tr.appendChild(hkTd(hkFormatMonthLabel(m.month)));
+        const isCur = m.month === currentYm;
+        tr.appendChild(hkTd(hkFormatMonthLabel(m.month) + (isCur ? " (Atual)" : "")));
         const alsText = m.openedCount > 0 ? `${m.equivALs.toFixed(1).replace(".", ",")} (${m.openedCount})` : "-";
         tr.appendChild(hkTd(alsText, "num"));
         tr.appendChild(hkTd(m.occPct != null ? `${m.occPct.toFixed(1).replace(".", ",")}%` : "-", "num"));
@@ -8015,15 +8089,43 @@ function renderHostkitStatsTab(data) {
         mTfoot.appendChild(trF);
     }
 
+    const getSortValue = (p, key) => {
+        if (key === "name") return String(p.displayName || "");
+        if (key === "first_res") return String(p.firstReservationDate || "9999-99-99");
+        if (key === "nights") return Number(p.nights || 0);
+        if (key === "occupancy") return p.occToRef ?? -1;
+        if (key === "monthly_avg") return p.avgMonthActive ?? -1;
+        if (key === "avg_night") return Number(p.avg_net_per_night || 0);
+        if (key === "total_net" || key === "share") return Number(p.net_amount || 0);
+        return 0;
+    };
+
+    const updatePropHeaderSortUI = () => {
+        const ths = Array.from(document.querySelectorAll("#hk-prop-thead-row th[data-sort-key]"));
+        ths.forEach(th => {
+            const key = th.getAttribute("data-sort-key");
+            const btn = th.querySelector(".hk-sort-btn");
+            const arrow = th.querySelector(".hk-sort-arrow");
+            const active = key === hostkitPropSortKey;
+            th.setAttribute("aria-sort", active ? (hostkitPropSortDir === "asc" ? "ascending" : "descending") : "none");
+            if (btn) btn.classList.toggle("active", active);
+            if (arrow) arrow.textContent = active ? (hostkitPropSortDir === "asc" ? "▲" : "▼") : "⇅";
+        });
+    };
+
     const renderPropRows = () => {
+        updatePropHeaderSortUI();
         const pTbody = document.getElementById("hk-prop-tbody");
         pTbody.textContent = "";
         const propTotalNet = propStats.reduce((acc, p) => acc + Math.max(0, Number(p.net_amount || 0)), 0);
+        const factor = hostkitPropSortDir === "asc" ? 1 : -1;
         const sortedProps = propStats.slice().sort((a, b) => {
-            if (hostkitPropSort === "total_net") return Number(b.net_amount || 0) - Number(a.net_amount || 0);
-            if (hostkitPropSort === "avg_night") return Number(b.avg_net_per_night || 0) - Number(a.avg_net_per_night || 0);
-            if (hostkitPropSort === "occupancy") return (b.occToRef ?? -1) - (a.occToRef ?? -1);
-            return (b.avgMonthActive ?? -1) - (a.avgMonthActive ?? -1);
+            const va = getSortValue(a, hostkitPropSortKey);
+            const vb = getSortValue(b, hostkitPropSortKey);
+            if (typeof va === "string" || typeof vb === "string") {
+                return String(va).localeCompare(String(vb), "pt") * factor;
+            }
+            return (va - vb) * factor;
         });
         sortedProps.forEach(p => {
             const tr = document.createElement("tr");
@@ -8047,9 +8149,18 @@ function renderHostkitStatsTab(data) {
             pTbody.appendChild(tr);
         });
     };
-    document.getElementById("hk-prop-sort").addEventListener("change", e => {
-        hostkitPropSort = e.target.value;
-        renderPropRows();
+
+    document.querySelectorAll("#hk-prop-thead-row th[data-sort-key] .hk-sort-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const key = btn.closest("th").getAttribute("data-sort-key");
+            if (hostkitPropSortKey === key) {
+                hostkitPropSortDir = hostkitPropSortDir === "desc" ? "asc" : "desc";
+            } else {
+                hostkitPropSortKey = key;
+                hostkitPropSortDir = (key === "name" || key === "first_res") ? "asc" : "desc";
+            }
+            renderPropRows();
+        });
     });
     renderPropRows();
 
