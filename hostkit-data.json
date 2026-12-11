@@ -1,17 +1,17 @@
 {
-  "generated_at_lisbon": "2026-12-11 00:45",
+  "generated_at_lisbon": "2026-12-11 16:55",
   "lookback_start": "2025-12-16",
   "lookback_end": "2028-06-03",
   "email_window_days": 30,
   "min_email_age_minutes": 60,
   "summary": {
-    "total_reservations": 427,
-    "invoiced_count": 374,
+    "total_reservations": 428,
+    "invoiced_count": 375,
     "pending_invoice_count": 53,
-    "total_net_amount": "138662.55",
-    "total_host_commission": "19720.98",
-    "total_invoiced_value": "137721.30",
-    "total_pending_invoice_gross": "20662.23",
+    "total_net_amount": "139035.19",
+    "total_host_commission": "19789.34",
+    "total_invoiced_value": "137991.30",
+    "total_pending_invoice_gross": "20833.23",
     "emails_detected": 5
   },
   "reservations": [
@@ -350,6 +350,33 @@
         "2027-01": {
           "nights": 3,
           "net": "395.46"
+        }
+      }
+    },
+    {
+      "apid": 22232,
+      "property_name": "Achada 5",
+      "rcode": "HMZS23MS4Q",
+      "guest_name": "Stefan H.",
+      "check_in": "2026-12-31",
+      "check_out": "2027-01-03",
+      "nights": 3,
+      "provider": "airbnb",
+      "net_amount": "372.64",
+      "host_commission": "68.36",
+      "gross_amount": "441.00",
+      "cleaning_fee": "0.00",
+      "invoiced": false,
+      "invoiced_value": null,
+      "archived": false,
+      "month_splits": {
+        "2026-12": {
+          "nights": 1,
+          "net": "124.21"
+        },
+        "2027-01": {
+          "nights": 2,
+          "net": "248.43"
         }
       }
     },
@@ -992,8 +1019,8 @@
       "host_commission": "41.85",
       "gross_amount": "270.00",
       "cleaning_fee": "0.00",
-      "invoiced": false,
-      "invoiced_value": null,
+      "invoiced": true,
+      "invoiced_value": "270.00",
       "archived": false,
       "month_splits": {
         "2026-12": {
@@ -5418,7 +5445,7 @@
       "cleaning_fee": "0.00",
       "invoiced": true,
       "invoiced_value": "190.00",
-      "archived": false,
+      "archived": true,
       "month_splits": {
         "2026-09": {
           "nights": 2,
@@ -5487,7 +5514,7 @@
       "cleaning_fee": "0.00",
       "invoiced": true,
       "invoiced_value": "180.00",
-      "archived": false,
+      "archived": true,
       "month_splits": {
         "2026-09": {
           "nights": 2,
@@ -5671,7 +5698,7 @@
       "cleaning_fee": "0.00",
       "invoiced": true,
       "invoiced_value": "600.00",
-      "archived": false,
+      "archived": true,
       "month_splits": {
         "2026-09": {
           "nights": 6,
@@ -5786,7 +5813,7 @@
       "cleaning_fee": "0.00",
       "invoiced": true,
       "invoiced_value": "864.00",
-      "archived": false,
+      "archived": true,
       "month_splits": {
         "2026-09": {
           "nights": 8,
@@ -10248,17 +10275,17 @@
     },
     {
       "month": "2026-12",
-      "nights": 198,
-      "reservation_touches": 47,
-      "net_amount": "10825.40",
-      "avg_net_per_night": "54.67"
+      "nights": 199,
+      "reservation_touches": 48,
+      "net_amount": "10949.61",
+      "avg_net_per_night": "55.02"
     },
     {
       "month": "2027-01",
-      "nights": 137,
-      "reservation_touches": 19,
-      "net_amount": "7922.47",
-      "avg_net_per_night": "57.83"
+      "nights": 139,
+      "reservation_touches": 20,
+      "net_amount": "8170.90",
+      "avg_net_per_night": "58.78"
     },
     {
       "month": "2027-02",
@@ -10336,10 +10363,10 @@
     {
       "apid": 22232,
       "property_name": "Achada 5",
-      "nights": 136,
-      "reservation_count": 30,
-      "net_amount": "9444.39",
-      "avg_net_per_night": "69.44"
+      "nights": 139,
+      "reservation_count": 31,
+      "net_amount": "9817.03",
+      "avg_net_per_night": "70.63"
     },
     {
       "apid": 22234,
@@ -10418,6 +10445,24 @@
         "2027-01": {
           "nights": 8,
           "net": "415.99"
+        }
+      }
+    },
+    {
+      "rcode": "HMZS23MS4Q",
+      "property_name": "Achada 5",
+      "check_in": "2026-12-31",
+      "check_out": "2027-01-03",
+      "total_nights": 3,
+      "net_amount": "372.64",
+      "parts": {
+        "2026-12": {
+          "nights": 1,
+          "net": "124.21"
+        },
+        "2027-01": {
+          "nights": 2,
+          "net": "248.43"
         }
       }
     },
