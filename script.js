@@ -7881,7 +7881,9 @@ function renderHostkitInvoicingTab(data) {
             tr.appendChild(hkTd(em.received_at_lisbon || "-"));
             const evtMap = { confirmed: "Confirmada", altered: "Alterada", cancelled: "Cancelamento" };
             const tdEvt = document.createElement("td");
-            const evtCls = em.event_type === "cancelled" ? "hk-badge-ok" : "hk-badge-info";
+            const evtCls = em.event_type === "cancelled"
+                ? "hk-badge-ok"
+                : (em.event_type === "altered" ? "hk-badge-warn" : "hk-badge-info");
             tdEvt.appendChild(hkEl("span", `hk-badge ${evtCls}`, evtMap[em.event_type] || em.event_type || "-"));
             tr.appendChild(tdEvt);
             tr.appendChild(hkTd(em.rcode || "-"));
@@ -7905,6 +7907,8 @@ function renderHostkitInvoicingTab(data) {
             } else if (!em.in_hostkit && (syncLow === "cancelada" || cancelledRcodes.has(em.rcode))) {
                 syncTxt = "Cancelada";
                 badgeCls = "hk-badge-danger";
+            } else if (syncLow.includes("s/ valores") || syncLow.includes("sem valores") || syncLow.includes("pendente")) {
+                badgeCls = "hk-badge-warn";
             } else if (em.in_hostkit || syncLow.includes("atualizada")) {
                 badgeCls = "hk-badge-ok";
             }
