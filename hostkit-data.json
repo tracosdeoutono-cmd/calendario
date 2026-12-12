@@ -1,5 +1,5 @@
 {
-  "generated_at_lisbon": "2026-12-12 00:51",
+  "generated_at_lisbon": "2026-12-12 00:59",
   "lookback_start": "2025-12-17",
   "lookback_end": "2028-06-04",
   "email_window_days": 30,
@@ -12,7 +12,7 @@
     "total_host_commission": "19789.34",
     "total_invoiced_value": "137991.30",
     "total_pending_invoice_gross": "20833.23",
-    "emails_detected": 5
+    "emails_detected": 6
   },
   "reservations": [
     {
@@ -10122,6 +10122,22 @@
   ],
   "emails": [
     {
+      "received_at_lisbon": "2026-12-12 00:49",
+      "event_type": "altered",
+      "rcode": "HMPJAYRDNA",
+      "property_name": "Achada 3",
+      "airbnb_name": "Blue Horizon Double Bed with Free Parking",
+      "guest_name": "Jaan",
+      "check_in": "-",
+      "check_out": "-",
+      "email_net_amount": "0.00",
+      "email_commission": "0.00",
+      "sync_status": "Alteração s/ valores no email",
+      "in_hostkit": true,
+      "invoiced": false,
+      "invoiced_value": null
+    },
+    {
       "received_at_lisbon": "2026-12-11 00:06",
       "event_type": "confirmed",
       "rcode": "HMN4RSKHYC",
@@ -11565,5 +11581,7 @@
       }
     }
   ],
-  "warnings": []
+  "warnings": [
+    "Alteração na reserva HMPJAYRDNA (Achada 3): o email do Airbnb não traz as novas datas nem o novo valor."
+  ]
 }
