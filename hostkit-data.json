@@ -1,18 +1,18 @@
 {
-  "generated_at_lisbon": "2026-12-12 06:07",
+  "generated_at_lisbon": "2026-12-12 07:07",
   "lookback_start": "2025-12-17",
   "lookback_end": "2028-06-04",
   "email_window_days": 30,
   "min_email_age_minutes": 60,
   "summary": {
-    "total_reservations": 430,
+    "total_reservations": 429,
     "invoiced_count": 376,
-    "pending_invoice_count": 54,
-    "total_net_amount": "139810.90",
-    "total_host_commission": "19931.63",
+    "pending_invoice_count": 53,
+    "total_net_amount": "139438.26",
+    "total_host_commission": "19863.27",
     "total_invoiced_value": "138192.30",
-    "total_pending_invoice_gross": "21550.23",
-    "emails_detected": 8
+    "total_pending_invoice_gross": "21109.23",
+    "emails_detected": 9
   },
   "reservations": [
     {
@@ -373,33 +373,6 @@
         "2027-01": {
           "nights": 3,
           "net": "395.46"
-        }
-      }
-    },
-    {
-      "apid": 22232,
-      "property_name": "Achada 5",
-      "rcode": "HMZS23MS4Q",
-      "guest_name": "Stefan H.",
-      "check_in": "2026-12-31",
-      "check_out": "2027-01-03",
-      "nights": 3,
-      "provider": "airbnb",
-      "net_amount": "372.64",
-      "host_commission": "68.36",
-      "gross_amount": "441.00",
-      "cleaning_fee": "0.00",
-      "invoiced": false,
-      "invoiced_value": null,
-      "archived": false,
-      "month_splits": {
-        "2026-12": {
-          "nights": 1,
-          "net": "124.21"
-        },
-        "2027-01": {
-          "nights": 2,
-          "net": "248.43"
         }
       }
     },
@@ -5541,7 +5514,7 @@
       "cleaning_fee": "0.00",
       "invoiced": true,
       "invoiced_value": "330.00",
-      "archived": false,
+      "archived": true,
       "month_splits": {
         "2026-09": {
           "nights": 3,
@@ -5656,7 +5629,7 @@
       "cleaning_fee": "0.00",
       "invoiced": true,
       "invoiced_value": "425.00",
-      "archived": false,
+      "archived": true,
       "month_splits": {
         "2026-09": {
           "nights": 5,
@@ -10172,6 +10145,22 @@
   ],
   "emails": [
     {
+      "received_at_lisbon": "2026-12-12 07:06",
+      "event_type": "cancelled",
+      "rcode": "HMZS23MS4Q",
+      "property_name": "Achada 5",
+      "airbnb_name": "Blue Horizon Double Bed with Free Parking",
+      "guest_name": "-",
+      "check_in": "-",
+      "check_out": "-",
+      "email_net_amount": "0.00",
+      "email_commission": "0.00",
+      "sync_status": "Cancelamento",
+      "in_hostkit": false,
+      "invoiced": false,
+      "invoiced_value": null
+    },
+    {
       "received_at_lisbon": "2026-12-12 06:06",
       "event_type": "confirmed",
       "rcode": "HMJNFDBXMK",
@@ -10373,17 +10362,17 @@
     },
     {
       "month": "2026-12",
-      "nights": 203,
-      "reservation_touches": 49,
-      "net_amount": "11341.69",
-      "avg_net_per_night": "55.87"
+      "nights": 202,
+      "reservation_touches": 48,
+      "net_amount": "11217.48",
+      "avg_net_per_night": "55.53"
     },
     {
       "month": "2027-01",
-      "nights": 140,
-      "reservation_touches": 21,
-      "net_amount": "8268.92",
-      "avg_net_per_night": "59.06"
+      "nights": 138,
+      "reservation_touches": 20,
+      "net_amount": "8020.49",
+      "avg_net_per_night": "58.12"
     },
     {
       "month": "2027-02",
@@ -10461,10 +10450,10 @@
     {
       "apid": 22232,
       "property_name": "Achada 5",
-      "nights": 139,
-      "reservation_count": 31,
-      "net_amount": "9817.03",
-      "avg_net_per_night": "70.63"
+      "nights": 136,
+      "reservation_count": 30,
+      "net_amount": "9444.39",
+      "avg_net_per_night": "69.44"
     },
     {
       "apid": 22234,
@@ -10543,24 +10532,6 @@
         "2027-01": {
           "nights": 8,
           "net": "415.99"
-        }
-      }
-    },
-    {
-      "rcode": "HMZS23MS4Q",
-      "property_name": "Achada 5",
-      "check_in": "2026-12-31",
-      "check_out": "2027-01-03",
-      "total_nights": 3,
-      "net_amount": "372.64",
-      "parts": {
-        "2026-12": {
-          "nights": 1,
-          "net": "124.21"
-        },
-        "2027-01": {
-          "nights": 2,
-          "net": "248.43"
         }
       }
     },
