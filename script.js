@@ -1111,6 +1111,29 @@
             padding: 0 !important; margin: 0 !important; color: inherit !important; font: inherit !important;
             cursor: pointer; text-align: left; transform: none !important;
         }
+        .hk-fp-alter-wrap {
+            margin: 0 0 18px 0; padding: 14px 16px; border-radius: 14px;
+            background: linear-gradient(135deg, rgba(214, 37, 142, 0.08), rgba(248, 74, 78, 0.07));
+            border: 1.5px solid rgba(214, 37, 142, 0.38);
+            box-shadow: 0 4px 14px rgba(214, 37, 142, 0.08);
+        }
+        .hk-fp-alter-title { font-size: 15px; font-weight: 800; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+        .hk-fp-alter-card {
+            margin-top: 10px; padding: 12px; border-radius: 10px;
+            background: rgba(255, 255, 255, 0.85); border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        .hk-fp-alter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px; margin-top: 8px; }
+        .hk-fp-alter-field label { display: block; font-size: 11px; font-weight: 700; opacity: 0.78; margin-bottom: 3px; text-transform: uppercase; }
+        .hk-fp-alter-field input {
+            width: 100%; padding: 7px 9px; border-radius: 8px; border: 1px solid rgba(0, 0, 0, 0.22);
+            font-size: 13.5px; box-sizing: border-box; background: #fff; color: #111827;
+        }
+        .hk-fp-alter-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+        body[data-theme="outono"] .hk-fp-alter-wrap { background: rgba(245, 158, 11, 0.11); border-color: rgba(245, 158, 11, 0.4); color: #fff8f0; }
+        body[data-theme="outono"] .hk-fp-alter-card { background: rgba(24, 20, 17, 0.88); border-color: rgba(245, 158, 11, 0.25); color: #fff8f0; }
+        body[data-theme="outono"] .hk-fp-alter-field input { background: rgba(12, 10, 8, 0.9); border-color: rgba(245, 158, 11, 0.35); color: #fff8f0; }
+        body[data-theme="cyber"] .hk-fp-alter-wrap, body[data-theme="cyber"] .hk-fp-alter-card { background: #001400; border: 1px solid #00ff41; border-radius: 0; color: #00ff41; }
+        body[data-theme="cyber"] .hk-fp-alter-field input { background: #000; border: 1px solid #00ff41; color: #00ff41; border-radius: 0; }
         body[data-theme="outono"] .hk-legend-badge { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
         body[data-theme="outono"] .hk-legend-dot { background: #38bdf8; }
         body[data-theme="cyber"] .hk-legend-badge { background: rgba(250, 204, 21, 0.16); color: #facc15; border: 1px solid #facc15; }
@@ -3187,6 +3210,9 @@ function showCleaningPlan() {
 
     let sortedKeys=Object.keys(grouped).sort(); if (showHistoryMode) sortedKeys.reverse();
     let html=renderNavigation();
+    if (!showHistoryMode) {
+        html += buildFirstPageAlterationsBannerHTML();
+    }
 
     const futureBlocked = blockedDates.filter(dk => parseDateKey(dk) >= today);
     const blockedBtnLabel = showBlockedDatesPanel
@@ -7461,6 +7487,311 @@ function hkDaysBetweenUtcMs(startMs, endMs) {
     return Math.round((endMs - startMs) / 86400000);
 }
 
+function hkCurrentLisbonDate() {
+    try {
+        return new Intl.DateTimeFormat("en-CA", {
+            timeZone: "Europe/Lisbon",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+        }).format(new Date()).slice(0, 10);
+    } catch (e) {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+}
+
+function hkAddDaysYmd(ymd, deltaDays) {
+    const ms = hkParseYmdUtcMs(ymd);
+    if (ms == null) return null;
+    const d = new Date(ms + Number(deltaDays || 0) * 86400000);
+    return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`;
+}
+
+function hkDetectPendingAlterations() {
+    const snap = hostkitSnapshot;
+    if (!snap || typeof snap !== "object") return [];
+    const emails = Array.isArray(snap.emails) ? snap.emails : [];
+    const reservations = Array.isArray(snap.reservations) ? snap.reservations : [];
+    const resolvedMap = (cloudHistory && typeof cloudHistory["_hostkit_alterations"] === "object" && cloudHistory["_hostkit_alterations"]) || {};
+
+    const cancelledSet = new Set();
+    emails.forEach(em => {
+        if (em && em.event_type === "cancelled" && em.rcode) {
+            cancelledSet.add(String(em.rcode).trim().toUpperCase());
+        }
+    });
+
+    const resByRcode = {};
+    reservations.forEach(r => {
+        if (r && r.rcode) resByRcode[String(r.rcode).trim().toUpperCase()] = r;
+    });
+
+    const icalByCode = {};
+    if (Array.isArray(globalReservations)) {
+        globalReservations.forEach(g => {
+            if (!g || !g.code || !g.checkIn || !g.checkOut) return;
+            const code = String(g.code).trim().toUpperCase();
+            icalByCode[code] = {
+                room: g.room || "",
+                check_in: formatDateKey(g.checkIn),
+                check_out: formatDateKey(g.checkOut),
+            };
+        });
+    }
+
+    const pendingByCode = {};
+
+    emails.forEach(em => {
+        if (!em || em.event_type !== "altered" || !em.rcode) return;
+        const code = String(em.rcode).trim().toUpperCase();
+        if (cancelledSet.has(code)) return;
+        const statusLow = String(em.sync_status || "").toLowerCase();
+        if (statusLow.includes("atualizada")) return;
+
+        const prevRes = resolvedMap[code];
+        const emTs = String(em.received_at_lisbon || "");
+        if (prevRes && prevRes.dismissed) return;
+        if (prevRes && prevRes.resolved_at_lisbon && emTs && prevRes.resolved_at_lisbon >= emTs) return;
+
+        const hk = resByRcode[code] || null;
+        const ical = icalByCode[code] || null;
+        const icalChanged = Boolean(hk && ical && (ical.check_in !== hk.check_in || ical.check_out !== hk.check_out));
+        pendingByCode[code] = {
+            rcode: code,
+            property_name: (hk && hk.property_name) || (em.property_name && em.property_name !== "Não mapeado" ? em.property_name : (ical && ical.room) || em.airbnb_name || "-"),
+            guest_name: (hk && hk.guest_name) || em.guest_name || "-",
+            hk_check_in: hk ? hk.check_in : "-",
+            hk_check_out: hk ? hk.check_out : "-",
+            ical_check_in: ical ? ical.check_in : "",
+            ical_check_out: ical ? ical.check_out : "",
+            icalChanged,
+            old_net: hk ? hk.net_amount : "",
+            old_comm: hk ? hk.host_commission : "",
+            email_received_at_lisbon: emTs,
+            reason: statusLow.includes("valores") ? "Email de alteração aceite sem valores" : "Alteração pendente",
+        };
+    });
+
+    Object.keys(resByRcode).forEach(code => {
+        if (pendingByCode[code] || cancelledSet.has(code)) return;
+        const hk = resByRcode[code];
+        const ical = icalByCode[code];
+        if (!hk || !ical) return;
+        if (ical.check_in === hk.check_in && ical.check_out === hk.check_out) return;
+        const prevRes = resolvedMap[code];
+        if (prevRes && prevRes.dismissed && prevRes.ical_check_in === ical.check_in && prevRes.ical_check_out === ical.check_out) return;
+        if (prevRes && prevRes.check_in === ical.check_in && prevRes.check_out === ical.check_out) return;
+        pendingByCode[code] = {
+            rcode: code,
+            property_name: hk.property_name || ical.room || "-",
+            guest_name: hk.guest_name || "-",
+            hk_check_in: hk.check_in,
+            hk_check_out: hk.check_out,
+            ical_check_in: ical.check_in,
+            ical_check_out: ical.check_out,
+            icalChanged: true,
+            old_net: hk.net_amount || "",
+            old_comm: hk.host_commission || "",
+            email_received_at_lisbon: "",
+            reason: "Datas diferentes entre iCal Airbnb e Hostkit",
+        };
+    });
+
+    return Object.values(pendingByCode);
+}
+
+function buildFirstPageAlterationsBannerHTML() {
+    const list = hkDetectPendingAlterations();
+    if (!list.length) return "";
+    let hasPat = false;
+    try { hasPat = Boolean((localStorage.getItem("hk_gh_pat") || "").trim()); } catch (e) {}
+
+    const cardsHtml = list.map(item => {
+        const defIn = item.ical_check_in || (item.hk_check_in !== "-" ? item.hk_check_in : "");
+        const defOut = item.ical_check_out || (item.hk_check_out !== "-" ? item.hk_check_out : "");
+        const icalNote = item.ical_check_in
+            ? (item.icalChanged
+                ? `<span style="color:#047857; font-weight:700;">iCal atual: ${hkEscapeHtml(item.ical_check_in)} → ${hkEscapeHtml(item.ical_check_out)}</span>`
+                : `<span>iCal atual: ${hkEscapeHtml(item.ical_check_in)} → ${hkEscapeHtml(item.ical_check_out)} (ainda igual ou já atualizado)</span>`)
+            : `<span>iCal: sem datas para este código</span>`;
+
+        return `
+            <div class="hk-fp-alter-card" id="hk-fp-card-${hkEscapeHtml(item.rcode)}">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:6px;">
+                    <div>
+                        <strong>${hkEscapeHtml(item.rcode)}</strong> · ${hkEscapeHtml(item.property_name)} · <span>${hkEscapeHtml(item.guest_name)}</span>
+                        <div style="font-size:12px; opacity:0.85; margin-top:2px;">
+                            Hostkit: <strong>${hkEscapeHtml(item.hk_check_in)} → ${hkEscapeHtml(item.hk_check_out)}</strong>
+                            (${hkEscapeHtml(hkFormatEur(item.old_net))} líq.) · ${icalNote}
+                        </div>
+                    </div>
+                    <span class="hk-badge hk-badge-warn">${hkEscapeHtml(item.reason)}</span>
+                </div>
+                <div class="hk-fp-alter-grid">
+                    <div class="hk-fp-alter-field">
+                        <label for="hk-fp-ci-${hkEscapeHtml(item.rcode)}">Novo Check-in</label>
+                        <input id="hk-fp-ci-${hkEscapeHtml(item.rcode)}" type="date" value="${hkEscapeHtml(defIn)}">
+                    </div>
+                    <div class="hk-fp-alter-field">
+                        <label for="hk-fp-co-${hkEscapeHtml(item.rcode)}">Novo Check-out</label>
+                        <input id="hk-fp-co-${hkEscapeHtml(item.rcode)}" type="date" value="${hkEscapeHtml(defOut)}">
+                    </div>
+                    <div class="hk-fp-alter-field">
+                        <label for="hk-fp-pay-${hkEscapeHtml(item.rcode)}">Novo valor (€ Você ganha)</label>
+                        <input id="hk-fp-pay-${hkEscapeHtml(item.rcode)}" type="number" step="0.01" min="0" placeholder="${hkEscapeHtml(item.old_net || '0.00')}">
+                    </div>
+                    <div class="hk-fp-alter-field">
+                        <label for="hk-fp-comm-${hkEscapeHtml(item.rcode)}">Comissão Airbnb (€ opc.)</label>
+                        <input id="hk-fp-comm-${hkEscapeHtml(item.rcode)}" type="number" step="0.01" min="0" placeholder="Auto 15,5% se vazio">
+                    </div>
+                </div>
+                ${!hasPat ? `
+                    <div class="hk-fp-alter-field" style="margin-top:8px;">
+                        <label for="hk-fp-pat-${hkEscapeHtml(item.rcode)}">🔑 Token GitHub Actions (só 1ª vez neste dispositivo)</label>
+                        <input id="hk-fp-pat-${hkEscapeHtml(item.rcode)}" type="password" placeholder="github_pat_... (guardado só localmente para enviar ao Hostkit)">
+                    </div>
+                ` : ""}
+                <div class="hk-fp-alter-actions">
+                    <button type="button" onclick="window.submitFirstPageAlteration('${hkEscapeHtml(item.rcode)}')"
+                        style="padding:8px 14px; font-size:13px; font-weight:800; border-radius:8px; border:none; background:linear-gradient(135deg,#BD31A1,#F4335E); color:#fff; cursor:pointer;">
+                        🚀 Atualizar Datas & Valor no Hostkit
+                    </button>
+                    <button type="button" onclick="window.dismissFirstPageAlteration('${hkEscapeHtml(item.rcode)}')"
+                        style="padding:7px 11px; font-size:12px; font-weight:700; border-radius:8px; border:1px solid rgba(0,0,0,0.2); background:transparent; color:inherit; cursor:pointer;">
+                        Ignorar
+                    </button>
+                    <span id="hk-fp-msg-${hkEscapeHtml(item.rcode)}" style="font-size:12.5px; font-weight:700;"></span>
+                </div>
+            </div>
+        `;
+    }).join("");
+
+    return `
+        <div class="hk-fp-alter-wrap" id="hk-firstpage-alter-banner">
+            <div class="hk-fp-alter-title">
+                <span>✏️ Alteração de Reserva Detetada (${list.length}) — Qual é o novo valor?</span>
+                <span style="font-size:11.5px; opacity:0.8;">Detetado por email / iCal Airbnb</span>
+            </div>
+            ${cardsHtml}
+        </div>
+    `;
+}
+
+window.submitFirstPageAlteration = async function(rcode) {
+    const code = String(rcode || "").trim().toUpperCase();
+    const ciEl = document.getElementById(`hk-fp-ci-${code}`);
+    const coEl = document.getElementById(`hk-fp-co-${code}`);
+    const payEl = document.getElementById(`hk-fp-pay-${code}`);
+    const commEl = document.getElementById(`hk-fp-comm-${code}`);
+    const patEl = document.getElementById(`hk-fp-pat-${code}`);
+    const msgEl = document.getElementById(`hk-fp-msg-${code}`);
+
+    const checkIn = ciEl ? ciEl.value.trim() : "";
+    const checkOut = coEl ? coEl.value.trim() : "";
+    const rawPay = payEl ? payEl.value.trim().replace(",", ".") : "";
+    if (!checkIn || !checkOut || checkOut <= checkIn) {
+        if (msgEl) { msgEl.style.color = "#dc2626"; msgEl.textContent = "⚠️ Verifica as datas de check-in e check-out."; }
+        return;
+    }
+    const payNum = Number(rawPay);
+    if (!rawPay || Number.isNaN(payNum) || payNum < 0) {
+        if (msgEl) { msgEl.style.color = "#dc2626"; msgEl.textContent = "⚠️ Introduz o novo valor (€ Você ganha)."; }
+        return;
+    }
+    const payStr = payNum.toFixed(2);
+    const rawComm = commEl ? commEl.value.trim().replace(",", ".") : "";
+    const commNum = rawComm !== "" && !Number.isNaN(Number(rawComm))
+        ? Number(rawComm)
+        : (payNum * 0.155 / 0.845);
+    const commStr = commNum.toFixed(2);
+
+    let pat = "";
+    try { pat = (localStorage.getItem("hk_gh_pat") || "").trim(); } catch (e) {}
+    if (!pat && patEl && patEl.value.trim()) {
+        pat = patEl.value.trim();
+        try { localStorage.setItem("hk_gh_pat", pat); } catch (e) {}
+    }
+    if (!pat) {
+        if (msgEl) { msgEl.style.color = "#b45309"; msgEl.textContent = "🔑 Cola o teu Token GitHub no campo acima para atualizar o Hostkit."; }
+        return;
+    }
+
+    if (msgEl) { msgEl.style.color = "#0369a1"; msgEl.textContent = "⏳ A enviar datas e valor para o Hostkit..."; }
+
+    try {
+        const resp = await fetch("https://api.github.com/repos/tracosdeoutono-cmd/hostkit-channel-manager/actions/workflows/sync.yml/dispatches", {
+            method: "POST",
+            headers: {
+                "Authorization": `Bearer ${pat}`,
+                "Accept": "application/vnd.github+json",
+                "Content-Type": "application/json",
+                "X-GitHub-Api-Version": "2022-11-28"
+            },
+            body: JSON.stringify({
+                ref: "main",
+                inputs: {
+                    apply_rcode: code,
+                    apply_check_in: checkIn,
+                    apply_check_out: checkOut,
+                    apply_payout: payStr,
+                    apply_commission: commStr,
+                }
+            })
+        });
+        if (!resp.ok) {
+            const errTxt = await resp.text();
+            throw new Error(`GitHub HTTP ${resp.status}: ${errTxt.slice(0, 120)}`);
+        }
+
+        if (!cloudHistory["_hostkit_alterations"] || typeof cloudHistory["_hostkit_alterations"] !== "object") {
+            cloudHistory["_hostkit_alterations"] = {};
+        }
+        cloudHistory["_hostkit_alterations"][code] = {
+            check_in: checkIn,
+            check_out: checkOut,
+            received_amount: payStr,
+            host_commission: commStr,
+            resolved_at_lisbon: `${hkCurrentLisbonDate()} 23:59`,
+        };
+        if (hostkitSnapshot && Array.isArray(hostkitSnapshot.reservations)) {
+            hostkitSnapshot.reservations.forEach(r => {
+                if (r && String(r.rcode || "").toUpperCase() === code) {
+                    r.check_in = checkIn;
+                    r.check_out = checkOut;
+                    r.net_amount = payStr;
+                    r.host_commission = commStr;
+                    r.gross_amount = (payNum + commNum).toFixed(2);
+                }
+            });
+        }
+        if (historyLoadedOk) saveToCloudHistory(cloudHistory);
+
+        if (msgEl) { msgEl.style.color = "#047857"; msgEl.textContent = "✅ Enviado para o Hostkit! A atualizar dados em ~45s..."; }
+        setTimeout(() => { fetchHostkitData(true); }, 50000);
+        setTimeout(() => { if (currentView === "cleaning") showCleaningPlan(); }, 1800);
+    } catch (err) {
+        if (msgEl) { msgEl.style.color = "#dc2626"; msgEl.textContent = `❌ Erro: ${err && err.message ? err.message : err}`; }
+    }
+};
+
+window.dismissFirstPageAlteration = function(rcode) {
+    const code = String(rcode || "").trim().toUpperCase();
+    const list = hkDetectPendingAlterations();
+    const item = list.find(x => x.rcode === code) || {};
+    if (!cloudHistory["_hostkit_alterations"] || typeof cloudHistory["_hostkit_alterations"] !== "object") {
+        cloudHistory["_hostkit_alterations"] = {};
+    }
+    cloudHistory["_hostkit_alterations"][code] = {
+        dismissed: true,
+        ical_check_in: item.ical_check_in || "",
+        ical_check_out: item.ical_check_out || "",
+        resolved_at_lisbon: `${hkCurrentLisbonDate()} 23:59`,
+    };
+    if (historyLoadedOk) saveToCloudHistory(cloudHistory);
+    showCleaningPlan();
+};
+
 function hkRenderPagination(containerId, totalCount, visibleLimit, itemLabel, onLoadMore) {
     const host = document.getElementById(containerId);
     if (!host) return;
@@ -7507,14 +7838,14 @@ function computeHostkitActiveMetrics(data) {
     const rawTotalByProp = {};
     const adjTotalByProp = {};
 
-    const todayLocal = new Date();
-    const fallbackToday = `${todayLocal.getFullYear()}-${String(todayLocal.getMonth() + 1).padStart(2, "0")}-${String(todayLocal.getDate()).padStart(2, "0")}`;
-    const refDateStr = ((data.generated_at_lisbon || "").slice(0, 10) || fallbackToday);
+    const todayLisbonYmd = hkCurrentLisbonDate();
+    const refDateStr = ((data.generated_at_lisbon || "").slice(0, 10) || todayLisbonYmd);
     const refMs = hkParseYmdUtcMs(refDateStr);
 
     let totalRawNet = 0;
     let totalAdjNet = 0;
     let totalAdjInvoiced = 0;
+    let totalAdjInvoicedNet = 0;
     let totalAdjPending = 0;
 
     reservations.forEach(r => {
@@ -7532,6 +7863,7 @@ function computeHostkitActiveMetrics(data) {
         if (r.invoiced) {
             const invBase = r.invoiced_value != null && r.invoiced_value !== "" ? Number(r.invoiced_value) : resRawWithFees;
             totalAdjInvoiced += hkRound2(invBase * share);
+            totalAdjInvoicedNet += resAdjNet;
         } else {
             totalAdjPending += resAdjWithFees;
         }
@@ -7544,6 +7876,9 @@ function computeHostkitActiveMetrics(data) {
             adjTotalByProp[p] = (adjTotalByProp[p] || 0) + resAdjNet;
         }
 
+        const payoutDate = hkAddDaysYmd(ci, 3);
+        const isPaidRes = Boolean(payoutDate && payoutDate <= todayLisbonYmd);
+
         const splits = r.month_splits && typeof r.month_splits === "object" ? r.month_splits : null;
         if (splits) {
             Object.keys(splits).forEach(ym => {
@@ -7551,11 +7886,12 @@ function computeHostkitActiveMetrics(data) {
                 const partNights = Number(part.nights || 0);
                 const partRaw = Number(part.net || 0);
                 const partAdj = hkRound2(partRaw * share);
-                if (!monthlyAgg[ym]) monthlyAgg[ym] = { nights: 0, touches: 0, rawNet: 0, adjNet: 0 };
+                if (!monthlyAgg[ym]) monthlyAgg[ym] = { nights: 0, touches: 0, rawNet: 0, adjNet: 0, paidAdjNet: 0 };
                 monthlyAgg[ym].nights += partNights;
                 monthlyAgg[ym].touches += 1;
                 monthlyAgg[ym].rawNet += partRaw;
                 monthlyAgg[ym].adjNet += partAdj;
+                if (isPaidRes) monthlyAgg[ym].paidAdjNet += partAdj;
             });
         }
 
@@ -7587,6 +7923,7 @@ function computeHostkitActiveMetrics(data) {
         const touches = agg ? agg.touches : Number(fallbackMs.reservation_touches || 0);
         const rawNet = agg ? hkRound2(agg.rawNet) : Number(fallbackMs.net_amount || 0);
         const adjNet = agg ? hkRound2(agg.adjNet) : rawNet;
+        const paidAdjNet = agg ? hkRound2(agg.paidAdjNet) : adjNet;
 
         const parts = String(ym).split("-").map(Number);
         let activeDays = 0;
@@ -7615,6 +7952,7 @@ function computeHostkitActiveMetrics(data) {
             reservation_touches: touches,
             rawNetAmount: rawNet,
             net_amount: adjNet,
+            paidNetAmount: paidAdjNet,
             avg_net_per_night: avgPerNightAdj,
             openedCount,
             activeDays,
@@ -7677,11 +8015,13 @@ function computeHostkitActiveMetrics(data) {
     const weightedMonthlyPerAl = sumActiveMonths > 0 ? sumAccruedNet / sumActiveMonths : null;
     const weightedDailyPerAlWithFees = sumActiveDays > 0 ? sumAccruedGrossFees / sumActiveDays : null;
     return {
+        todayLisbonYmd,
         refDateStr,
         totalUniqueReservations: reservations.length,
         totalRawNet: hkRound2(totalRawNet),
         totalAdjNet: hkRound2(totalAdjNet),
         totalAdjInvoiced: hkRound2(totalAdjInvoiced),
+        totalAdjInvoicedNet: hkRound2(totalAdjInvoicedNet),
         totalAdjPending: hkRound2(totalAdjPending),
         enrichedMonths,
         enrichedProps,
@@ -7707,8 +8047,8 @@ async function fetchHostkitData(rerender = false) {
     } catch (err) {
         hostkitLoadError = err && err.message ? err.message : "Erro ao carregar snapshot";
     }
-    if (rerender && currentView === "hostkit") {
-        showHostkitView();
+    if (rerender && (currentView === "hostkit" || currentView === "cleaning")) {
+        renderCurrentView();
     }
 }
 
@@ -7739,8 +8079,8 @@ function renderHostkitInvoicingTab(data) {
     const warnings = Array.isArray(data.warnings) ? data.warnings : [];
     const propNames = Array.from(new Set(reservations.map(r => r.property_name).filter(Boolean))).sort();
     const {
-        totalAdjNet: ownerGrossShare,
         totalAdjInvoiced,
+        totalAdjInvoicedNet,
         totalAdjPending,
     } = computeHostkitActiveMetrics(data);
 
@@ -7798,19 +8138,14 @@ function renderHostkitInvoicingTab(data) {
                     <div class="hk-card-sub">${hkEscapeHtml(s.emails_detected ?? 0)} emails detetados (últimos ${hkEscapeHtml(data.email_window_days ?? 30)}d)</div>
                 </div>
                 <div class="hk-card">
-                    <div class="hk-card-label">Já Faturadas</div>
+                    <div class="hk-card-label">Já Faturadas (c/ taxas · 45% Vizinhos)</div>
                     <div class="hk-card-val">${hkEscapeHtml(hkFormatEur(totalAdjInvoiced))}</div>
-                    <div class="hk-card-sub">${hkEscapeHtml(s.invoiced_count ?? 0)} reservas emitidas (c/ 45% Vizinho 1–3)</div>
+                    <div class="hk-card-sub">Sem taxa Airbnb: ${hkEscapeHtml(hkFormatEur(totalAdjInvoicedNet))} · ${hkEscapeHtml(s.invoiced_count ?? 0)} reservas</div>
                 </div>
                 <div class="hk-card">
                     <div class="hk-card-label">Por Faturar (est.)</div>
                     <div class="hk-card-val">${hkEscapeHtml(hkFormatEur(totalAdjPending))}</div>
                     <div class="hk-card-sub">${hkEscapeHtml(s.pending_invoice_count ?? 0)} reservas pendentes (c/ 45% Vizinho 1–3)</div>
-                </div>
-                <div class="hk-card">
-                    <div class="hk-card-label">Ganho Bruto (s/ Taxas Airbnb)</div>
-                    <div class="hk-card-val">${hkEscapeHtml(hkFormatEur(ownerGrossShare))}</div>
-                    <div class="hk-card-sub">c/ 45% Vizinho 1–3 · Comissões: ${hkEscapeHtml(hkFormatEur(s.total_host_commission))}</div>
                 </div>
             </div>
             <div class="hk-panel">
@@ -8064,7 +8399,7 @@ function hkShortMonthAxisLabel(ym) {
     return `${ym.slice(5, 7)}/${ym.slice(2, 4)}`;
 }
 
-function hkRenderMonthlyBarChart(hostId, items, currentYm, selectedMonth, autoCenter, onSelectMonth, getValue, getTooltip, ariaLabel) {
+function hkRenderMonthlyBarChart(hostId, items, currentYm, selectedMonth, autoCenter, onSelectMonth, getValue, getTooltip, ariaLabel, getPaidValue = null) {
     const chartHost = document.getElementById(hostId);
     if (!chartHost) return;
     const prevScroll = chartHost.scrollLeft;
@@ -8177,7 +8512,7 @@ function hkRenderMonthlyBarChart(hostId, items, currentYm, selectedMonth, autoCe
         }
 
         const r = Math.min(8, barH / 2, barW / 2);
-        const barPath = document.createElementNS(svgNS, "path");
+        const clipId = `hk-clip-${hostId}-${idx}`;
         let dPath = "";
         if (val >= 0) {
             const b = y + barH;
@@ -8186,9 +8521,54 @@ function hkRenderMonthlyBarChart(hostId, items, currentYm, selectedMonth, autoCe
             const b = y + barH;
             dPath = `M${x},${y} L${x + barW},${y} L${x + barW},${b - r} Q${x + barW},${b} ${x + barW - r},${b} L${x + r},${b} Q${x},${b} ${x},${b - r} Z`;
         }
+
+        const unpaidColor = currentTheme === "outono"
+            ? "rgba(214, 37, 142, 0.28)"
+            : (currentTheme === "cyber" ? "rgba(0, 255, 65, 0.22)" : "#FAE6F5");
+
+        if (val >= 0 && typeof getPaidValue === "function") {
+            const clip = document.createElementNS(svgNS, "clipPath");
+            clip.setAttribute("id", clipId);
+            const clipShape = document.createElementNS(svgNS, "path");
+            clipShape.setAttribute("d", dPath);
+            clip.appendChild(clipShape);
+            defs.appendChild(clip);
+
+            const paidVal = Math.max(0, Math.min(val, Number(getPaidValue(m) || 0)));
+            const paidH = val > 0 ? (paidVal / val) * barH : 0;
+
+            const grp = document.createElementNS(svgNS, "g");
+            grp.setAttribute("clip-path", `url(#${clipId})`);
+
+            if (paidH < barH) {
+                const unpaidRect = document.createElementNS(svgNS, "rect");
+                unpaidRect.setAttribute("x", String(x));
+                unpaidRect.setAttribute("y", String(y));
+                unpaidRect.setAttribute("width", String(barW));
+                unpaidRect.setAttribute("height", String(barH));
+                unpaidRect.setAttribute("fill", unpaidColor);
+                grp.appendChild(unpaidRect);
+            }
+            if (paidH > 0) {
+                const paidRect = document.createElementNS(svgNS, "rect");
+                paidRect.setAttribute("x", String(x));
+                paidRect.setAttribute("y", String(y + barH - paidH));
+                paidRect.setAttribute("width", String(barW));
+                paidRect.setAttribute("height", String(paidH));
+                paidRect.setAttribute("fill", currentTheme === "cyber" ? (isCur ? "#facc15" : "#00ff41") : "url(#hkAirbnbBarGrad)");
+                grp.appendChild(paidRect);
+            }
+            svg.appendChild(grp);
+        }
+
+        const barPath = document.createElementNS(svgNS, "path");
         barPath.setAttribute("d", dPath);
         if (val < 0) {
             barPath.setAttribute("fill", negativeColor);
+        } else if (typeof getPaidValue === "function") {
+            barPath.setAttribute("fill", "transparent");
+            barPath.setAttribute("stroke", currentTheme === "cyber" ? (isCur ? "#facc15" : "#00ff41") : "#D32690");
+            barPath.setAttribute("stroke-width", isCur || isSel ? "1.6" : "1");
         } else if (currentTheme === "cyber") {
             barPath.setAttribute("fill", isCur ? "#facc15" : "#00ff41");
         } else {
@@ -8296,6 +8676,7 @@ function renderHostkitNetSalaryTab(data) {
     if (!panel) return;
 
     const {
+        todayLisbonYmd,
         refDateStr,
         totalUniqueReservations,
         totalRawNet,
@@ -8334,6 +8715,8 @@ function renderHostkitNetSalaryTab(data) {
     const rows = allMonthKeys.map(ym => {
         const ms = monthMap[ym] || null;
         const gross = ms ? Number(ms.net_amount || 0) : 0;
+        const paidGross = ms ? Number(ms.paidNetAmount != null ? ms.paidNetAmount : gross) : 0;
+        const unpaidGross = Math.max(0, hkRound2(gross - paidGross));
         const salary = hkRound2(salaryByMonth[ym] || 0);
         const net = hkRound2(gross - salary);
         const equivALs = ms ? Number(ms.equivALs || 0) : 0;
@@ -8348,6 +8731,8 @@ function renderHostkitNetSalaryTab(data) {
             month: ym,
             ms,
             gross,
+            paidGross,
+            unpaidGross,
             salary,
             net,
             nights,
@@ -8419,7 +8804,11 @@ function renderHostkitNetSalaryTab(data) {
             <div class="hk-panel">
                 <h2>
                     <span>📈 Desempenho Mensal</span>
-                    ${hasCurrentInChart ? `<span class="hk-legend-badge"><span class="hk-legend-dot"></span>Mês atual (${hkEscapeHtml(hkShortMonthAxisLabel(currentYm))})</span>` : ""}
+                    <span style="display:inline-flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                        <span class="hk-legend-badge"><span class="hk-legend-dot"></span>Pago</span>
+                        <span class="hk-legend-badge"><span style="width:9px; height:9px; border-radius:50%; display:inline-block; background:#FAE6F5; border:1px solid #D32690;"></span>Por pagar (ch-in+3d)</span>
+                        ${hasCurrentInChart ? `<span class="hk-legend-badge" style="background:#222; color:#fff;">Mês atual (${hkEscapeHtml(hkShortMonthAxisLabel(currentYm))})</span>` : ""}
+                    </span>
                 </h2>
                 <div class="hk-al-filter-wrap">
                     <button id="hk-chart-filter-toggle" type="button" class="hk-tab-btn" style="padding: 6px 12px; font-size: 12.5px;"></button>
@@ -8515,22 +8904,29 @@ function renderHostkitNetSalaryTab(data) {
         reservations.forEach(r => {
             if (!hostkitChartSelectedProps.has(r.property_name)) return;
             const share = hkPropertyRevenueShare(r.property_name);
+            const payoutDate = hkAddDaysYmd(r.check_in, 3);
+            const isPaidRes = Boolean(payoutDate && payoutDate <= todayLisbonYmd);
             const splits = r.month_splits && typeof r.month_splits === "object" ? r.month_splits : null;
             if (!splits) return;
             Object.keys(splits).forEach(ym => {
                 const part = splits[ym] || {};
-                if (!aggByYm[ym]) aggByYm[ym] = { gross: 0, nights: 0, touches: 0 };
-                aggByYm[ym].gross = hkRound2(aggByYm[ym].gross + hkRound2(Number(part.net || 0) * share));
+                const partAmt = hkRound2(Number(part.net || 0) * share);
+                if (!aggByYm[ym]) aggByYm[ym] = { gross: 0, paidGross: 0, nights: 0, touches: 0 };
+                aggByYm[ym].gross = hkRound2(aggByYm[ym].gross + partAmt);
+                if (isPaidRes) aggByYm[ym].paidGross = hkRound2(aggByYm[ym].paidGross + partAmt);
                 aggByYm[ym].nights += Number(part.nights || 0);
                 aggByYm[ym].touches += 1;
             });
         });
 
         const chartRows = rows.map(r => {
-            const agg = aggByYm[r.month] || { gross: 0, nights: 0, touches: 0 };
+            const agg = aggByYm[r.month] || { gross: 0, paidGross: 0, nights: 0, touches: 0 };
+            const unpaidGross = Math.max(0, hkRound2(agg.gross - agg.paidGross));
             return {
                 ...r,
                 gross: agg.gross,
+                paidGross: agg.paidGross,
+                unpaidGross,
                 nights: agg.nights,
                 touches: agg.touches,
             };
@@ -8553,6 +8949,7 @@ function renderHostkitNetSalaryTab(data) {
         if (allSelected && sel.occPct != null) metaParts.push(`${sel.occPct.toFixed(1).replace(".", ",")}% ocupação`);
         if (allSelected && sel.openedCount > 0) metaParts.push(`${sel.equivALs.toFixed(1).replace(".", ",")} ALs ativos`);
         if (!allSelected) metaParts.push(`${hostkitChartSelectedProps.size}/${allChartProps.length} ALs selecionados`);
+        if (sel.unpaidGross > 0) metaParts.push(`Pago ${hkFormatEur(sel.paidGross)} · Falta ${hkFormatEur(sel.unpaidGross)}`);
         const marginText = sel.marginPct != null ? `Margem ${sel.marginPct.toFixed(1).replace(".", ",")}%` : "Sem receita bruta";
         const netAlText = sel.avgNetAl != null ? `${hkFormatEur(sel.avgNetAl)}/AL` : "-";
 
@@ -8614,10 +9011,14 @@ function renderHostkitNetSalaryTab(data) {
                 drawChartAndDetail(false);
             },
             r => r.gross,
-            (r, isCur) => allSelected
-                ? `${r.month}${isCur ? " (Mês atual)" : ""}: ${hkFormatEur(r.gross)} (Salários ${hkFormatEur(r.salary)} · Ganho Líquido ${hkFormatEur(r.net)})`
-                : `${r.month}${isCur ? " (Mês atual)" : ""}: ${hkFormatEur(r.gross)} (${hostkitChartSelectedProps.size}/${allChartProps.length} ALs)`,
-            "Gráfico de barras do desempenho mensal"
+            (r, isCur) => {
+                const splitNote = r.unpaidGross > 0 ? ` · Pago ${hkFormatEur(r.paidGross)} / Falta ${hkFormatEur(r.unpaidGross)}` : "";
+                return allSelected
+                    ? `${r.month}${isCur ? " (Mês atual)" : ""}: ${hkFormatEur(r.gross)}${splitNote} (Salários ${hkFormatEur(r.salary)} · Ganho Líquido ${hkFormatEur(r.net)})`
+                    : `${r.month}${isCur ? " (Mês atual)" : ""}: ${hkFormatEur(r.gross)}${splitNote} (${hostkitChartSelectedProps.size}/${allChartProps.length} ALs)`;
+            },
+            "Gráfico de barras do desempenho mensal",
+            r => r.paidGross
         );
         renderSelectedMonthCard(chartRows, allSelected);
     };
