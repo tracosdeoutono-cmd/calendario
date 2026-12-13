@@ -1,5 +1,5 @@
 {
-  "generated_at_lisbon": "2026-12-13 18:53",
+  "generated_at_lisbon": "2026-12-13 21:55",
   "lookback_start": "2025-12-18",
   "lookback_end": "2028-06-05",
   "email_window_days": 30,
@@ -8,10 +8,10 @@
     "total_reservations": 437,
     "invoiced_count": 380,
     "pending_invoice_count": 57,
-    "total_net_amount": "140848.57",
-    "total_host_commission": "20121.96",
+    "total_net_amount": "141650.30",
+    "total_host_commission": "20269.03",
     "total_invoiced_value": "139070.30",
-    "total_pending_invoice_gross": "21900.23",
+    "total_pending_invoice_gross": "22849.03",
     "emails_detected": 17
   },
   "reservations": [
@@ -322,14 +322,14 @@
       "apid": 22235,
       "property_name": "Achada 2",
       "rcode": "HMETFRRXDE",
-      "guest_name": "unknown u.",
+      "guest_name": "Tymofii H.",
       "check_in": "2027-01-07",
       "check_out": "2027-01-11",
       "nights": 4,
       "provider": "airbnb",
-      "net_amount": "0.00",
-      "host_commission": "0.00",
-      "gross_amount": "0.00",
+      "net_amount": "135.20",
+      "host_commission": "24.80",
+      "gross_amount": "160.00",
       "cleaning_fee": "0.00",
       "invoiced": false,
       "invoiced_value": null,
@@ -337,7 +337,7 @@
       "month_splits": {
         "2027-01": {
           "nights": 4,
-          "net": "0.00"
+          "net": "135.20"
         }
       }
     },
@@ -661,14 +661,14 @@
       "apid": 22235,
       "property_name": "Achada 2",
       "rcode": "HMZ9BQDP8Z",
-      "guest_name": "unknown u.",
+      "guest_name": "Jan F.",
       "check_in": "2026-12-28",
       "check_out": "2027-01-03",
       "nights": 6,
       "provider": "airbnb",
-      "net_amount": "0.00",
-      "host_commission": "0.00",
-      "gross_amount": "0.00",
+      "net_amount": "383.29",
+      "host_commission": "70.31",
+      "gross_amount": "453.60",
       "cleaning_fee": "0.00",
       "invoiced": false,
       "invoiced_value": null,
@@ -676,11 +676,11 @@
       "month_splits": {
         "2026-12": {
           "nights": 4,
-          "net": "0.00"
+          "net": "255.53"
         },
         "2027-01": {
           "nights": 2,
-          "net": "0.00"
+          "net": "127.76"
         }
       }
     },
@@ -738,14 +738,14 @@
       "apid": 22235,
       "property_name": "Achada 2",
       "rcode": "HM4NX9YADS",
-      "guest_name": "unknown u.",
+      "guest_name": "Vasilica Ș.",
       "check_in": "2026-12-21",
       "check_out": "2026-12-28",
       "nights": 7,
       "provider": "airbnb",
-      "net_amount": "0.00",
-      "host_commission": "0.00",
-      "gross_amount": "0.00",
+      "net_amount": "283.24",
+      "host_commission": "51.96",
+      "gross_amount": "335.20",
       "cleaning_fee": "0.00",
       "invoiced": false,
       "invoiced_value": null,
@@ -753,7 +753,7 @@
       "month_splits": {
         "2026-12": {
           "nights": 7,
-          "net": "0.00"
+          "net": "283.24"
         }
       }
     },
@@ -10684,15 +10684,15 @@
       "month": "2026-12",
       "nights": 220,
       "reservation_touches": 53,
-      "net_amount": "11930.38",
-      "avg_net_per_night": "54.23"
+      "net_amount": "12469.15",
+      "avg_net_per_night": "56.68"
     },
     {
       "month": "2027-01",
       "nights": 156,
       "reservation_touches": 25,
-      "net_amount": "8717.90",
-      "avg_net_per_night": "55.88"
+      "net_amount": "8980.86",
+      "avg_net_per_night": "57.57"
     },
     {
       "month": "2027-02",
@@ -10796,8 +10796,8 @@
       "property_name": "Achada 2",
       "nights": 149,
       "reservation_count": 27,
-      "net_amount": "7430.51",
-      "avg_net_per_night": "49.87"
+      "net_amount": "8232.24",
+      "avg_net_per_night": "55.25"
     }
   ],
   "cross_month_examples": [
@@ -11005,15 +11005,15 @@
       "check_in": "2026-12-28",
       "check_out": "2027-01-03",
       "total_nights": 6,
-      "net_amount": "0.00",
+      "net_amount": "383.29",
       "parts": {
         "2026-12": {
           "nights": 4,
-          "net": "0.00"
+          "net": "255.53"
         },
         "2027-01": {
           "nights": 2,
-          "net": "0.00"
+          "net": "127.76"
         }
       }
     },
