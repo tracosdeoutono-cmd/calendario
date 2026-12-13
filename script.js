@@ -2072,6 +2072,7 @@ window.toggleTimelineCalendar = function(event) {
         currentView = "cleaning";
     } else {
         currentView = "calendar";
+        if (!hostkitSnapshot) fetchHostkitData(true);
     }
     showFloatingSubMenu = false;
     renderCurrentView();
@@ -6354,18 +6355,248 @@ window.calendarGoToday = function() {
     window.scrollTimelineToToday(false);
 };
 
+function hkFormatCompactEur(val) {
+    const n = Number(val);
+    if (val == null || val === "" || Number.isNaN(n)) return "";
+    return n.toLocaleString("pt-PT", {
+        minimumFractionDigits: Math.abs(n % 1) < 0.005 ? 0 : 2,
+        maximumFractionDigits: 2
+    }) + " €";
+}
+
+function hkBuildTimelineIndex() {
+    const snap = hostkitSnapshot;
+    if (!snap || typeof snap !== "object") return null;
+    const reservations = Array.isArray(snap.reservations) ? snap.reservations : [];
+    const emails = Array.isArray(snap.emails) ? snap.emails : [];
+    const byCode = {};
+    const byRoom = {};
+    const emailByCode = {};
+
+    reservations.forEach(r => {
+        if (!r) return;
+        const code = String(r.rcode || "").trim().toUpperCase();
+        if (code) byCode[code] = r;
+        const prop = String(r.property_name || "").trim();
+        if (prop) {
+            if (!byRoom[prop]) byRoom[prop] = [];
+            byRoom[prop].push(r);
+        }
+    });
+
+    emails.forEach(em => {
+        if (!em || !em.rcode) return;
+        const code = String(em.rcode || "").trim().toUpperCase();
+        if (!code) return;
+        const prev = emailByCode[code];
+        const emTs = String(em.received_at_lisbon || "");
+        const prevTs = prev ? String(prev.received_at_lisbon || "") : "";
+        if (!prev || emTs >= prevTs) {
+            emailByCode[code] = em;
+        }
+    });
+
+    return {
+        generatedAt: snap.generated_at_lisbon || "",
+        byCode,
+        byRoom,
+        emailByCode
+    };
+}
+
+function hkVerifyTimelineReservation(r, hkIndex) {
+    const ciStr = formatDateKey(r.checkIn);
+    const coStr = formatDateKey(r.checkOut);
+    const code = String(r.code || "").trim().toUpperCase();
+    const fallbackName = (r.summary && r.summary !== "Reserved")
+        ? r.summary
+        : (code ? `Airbnb ${code}` : "Reserva");
+
+    if (!hkIndex) {
+        return {
+            status: "unavailable",
+            badgeIcon: "🧳",
+            barBadgeText: "",
+            displayName: fallbackName,
+            displayCode: code,
+            netAmount: null,
+            grossAmount: null,
+            commission: null,
+            invoiced: null,
+            invoicedValue: null,
+            hkDetail: "Snapshot do Hostkit ainda a carregar ou indisponível.",
+            hkSnapshotAt: ""
+        };
+    }
+
+    let hk = code ? (hkIndex.byCode[code] || null) : null;
+    const email = code ? (hkIndex.emailByCode[code] || null) : null;
+
+    // Fallback para histórico antigo sem código guardado: procura no mesmo alojamento
+    if (!hk && !code && r.room && hkIndex.byRoom[r.room]) {
+        const candidates = hkIndex.byRoom[r.room];
+        hk = candidates.find(item => item.check_in === ciStr && item.check_out === coStr) || null;
+        if (!hk) {
+            hk = candidates.find(item => item.check_in === ciStr || item.check_out === coStr) || null;
+        }
+    }
+
+    if (hk) {
+        const hkCode = String(hk.rcode || code || "").trim().toUpperCase();
+        const rawGuest = String(hk.guest_name || "").trim();
+        const isUnknownGuest = !rawGuest || /^unknown/i.test(rawGuest) || rawGuest === "-";
+        const guestName = !isUnknownGuest ? rawGuest : fallbackName;
+
+        const netVal = hk.net_amount != null && hk.net_amount !== "" ? Number(hk.net_amount) : null;
+        const commVal = hk.host_commission != null && hk.host_commission !== "" ? Number(hk.host_commission) : null;
+        const grossVal = hk.gross_amount != null && hk.gross_amount !== ""
+            ? Number(hk.gross_amount)
+            : (netVal != null && commVal != null ? hkRound2(netVal + commVal) : netVal);
+
+        const hasValidValue = (netVal != null && netVal > 0) || (grossVal != null && grossVal > 0);
+        const sameRoom = !hk.property_name || hk.property_name === r.room;
+        const sameDates = hk.check_in === ciStr && hk.check_out === coStr;
+
+        const diffs = [];
+        if (!sameRoom) diffs.push(`Alojamento Hostkit: ${hk.property_name}`);
+        if (!sameDates) diffs.push(`Datas Hostkit: ${hk.check_in} → ${hk.check_out}`);
+        if (isUnknownGuest) diffs.push("Hóspede por preencher (unknown)");
+        if (!hasValidValue) diffs.push("Valor a 0,00 € no Hostkit");
+
+        const isExact = diffs.length === 0;
+        let barBadgeText = "";
+        if (!isExact) {
+            barBadgeText = (!sameRoom || !sameDates) ? "Dif. HK" : "HK s/ valor";
+        }
+
+        return {
+            status: isExact ? "exact" : "mismatch",
+            badgeIcon: isExact ? "✅" : "⚠️",
+            barBadgeText,
+            displayName: guestName,
+            displayCode: hkCode,
+            netAmount: netVal,
+            grossAmount: grossVal,
+            commission: commVal,
+            invoiced: Boolean(hk.invoiced),
+            invoicedValue: hk.invoiced_value,
+            hkDetail: isExact
+                ? "Confirmado no Hostkit com o mesmo quarto, datas e valor."
+                : diffs.join(" · "),
+            hkSnapshotAt: hkIndex.generatedAt
+        };
+    }
+
+    if (email) {
+        const rawEmailGuest = String(email.guest_name || "").trim();
+        const guestName = rawEmailGuest && rawEmailGuest !== "-" ? rawEmailGuest : fallbackName;
+        const emailNet = email.email_net_amount != null && email.email_net_amount !== "" ? Number(email.email_net_amount) : null;
+        const emailComm = email.email_commission != null && email.email_commission !== "" ? Number(email.email_commission) : null;
+        const emailGross = (emailNet != null && emailComm != null) ? hkRound2(emailNet + emailComm) : emailNet;
+        const isCancelled = email.event_type === "cancelled" || /cancelad/i.test(String(email.sync_status || ""));
+
+        return {
+            status: isCancelled ? "cancelled_email" : "pending_sync",
+            badgeIcon: isCancelled ? "❌" : "⏳",
+            barBadgeText: isCancelled ? "Cancelada HK" : "Falta HK",
+            displayName: guestName,
+            displayCode: code,
+            netAmount: emailNet,
+            grossAmount: emailGross,
+            commission: emailComm,
+            invoiced: Boolean(email.invoiced),
+            invoicedValue: email.invoiced_value,
+            hkDetail: isCancelled
+                ? "Email de cancelamento detetado; não está ativa no Hostkit."
+                : `Email detetado (${email.sync_status || "pendente"}), mas ainda não consta nas reservas do Hostkit.`,
+            hkSnapshotAt: hkIndex.generatedAt
+        };
+    }
+
+    return {
+        status: "missing",
+        badgeIcon: "❌",
+        barBadgeText: "Sem HK",
+        displayName: fallbackName,
+        displayCode: code,
+        netAmount: null,
+        grossAmount: null,
+        commission: null,
+        invoiced: null,
+        invoicedValue: null,
+        hkDetail: "Esta reserva não aparece marcada no Hostkit.",
+        hkSnapshotAt: hkIndex.generatedAt
+    };
+}
+
 window.openTimelineResModal = function(encodedData) {
     try {
         const data = JSON.parse(decodeURIComponent(encodedData));
         const modal = document.getElementById('al-timeline-modal');
         if (!modal) return;
         document.getElementById('modal-res-room').textContent = data.room || 'Quarto';
-        document.getElementById('modal-res-summary').textContent = data.summary || 'Reserva Airbnb';
+        document.getElementById('modal-res-summary').textContent = data.guestName || data.summary || 'Reserva Airbnb';
         document.getElementById('modal-res-checkin').textContent = data.checkIn || '—';
         document.getElementById('modal-res-checkout').textContent = data.checkOut || '—';
         document.getElementById('modal-res-nights').textContent = (data.nights || 1) + ' noite(s)';
         document.getElementById('modal-res-code').textContent = data.code || '—';
         document.getElementById('modal-res-phone').textContent = data.phone ? `*** ${data.phone}` : '—';
+
+        const netEl = document.getElementById('modal-res-net');
+        const grossEl = document.getElementById('modal-res-gross');
+        const invEl = document.getElementById('modal-res-invoiced');
+        const bannerEl = document.getElementById('modal-res-hk-banner');
+        const snapEl = document.getElementById('modal-res-hk-snapshot');
+
+        if (netEl) {
+            netEl.textContent = data.netAmount != null ? hkFormatEur(data.netAmount) : '—';
+        }
+        if (grossEl) {
+            if (data.grossAmount != null) {
+                const commStr = data.commission != null ? ` (com. ${hkFormatEur(data.commission)})` : '';
+                grossEl.textContent = hkFormatEur(data.grossAmount) + commStr;
+            } else {
+                grossEl.textContent = '—';
+            }
+        }
+        if (invEl) {
+            if (data.invoiced === true) {
+                invEl.textContent = data.invoicedValue != null ? `✅ Faturada (${hkFormatEur(data.invoicedValue)})` : '✅ Faturada';
+                invEl.style.color = '#059669';
+            } else if (data.invoiced === false) {
+                invEl.textContent = '⏳ Por faturar';
+                invEl.style.color = '#b45309';
+            } else {
+                invEl.textContent = '—';
+                invEl.style.color = '#64748b';
+            }
+        }
+        if (bannerEl) {
+            const st = data.hkStatus || 'unavailable';
+            let bg = '#f1f5f9', border = '#cbd5e1', color = '#334155', title = 'ℹ️ Hostkit indisponível';
+            if (st === 'exact') {
+                bg = '#ecfdf5'; border = '#10b981'; color = '#065f46';
+                title = '✅ Marcado corretamente no Hostkit';
+            } else if (st === 'mismatch') {
+                bg = '#fffbeb'; border = '#f59e0b'; color = '#92400e';
+                title = '⚠️ Divergência / Incompleto no Hostkit';
+            } else if (st === 'pending_sync') {
+                bg = '#eff6ff'; border = '#3b82f6'; color = '#1e40af';
+                title = '⏳ Email recebido · Falta entrar no Hostkit';
+            } else if (st === 'missing' || st === 'cancelled_email') {
+                bg = '#fef2f2'; border = '#ef4444'; color = '#991b1b';
+                title = st === 'cancelled_email' ? '❌ Cancelada no Hostkit' : '❌ Não está marcado no Hostkit';
+            }
+            bannerEl.style.background = bg;
+            bannerEl.style.border = `1.5px solid ${border}`;
+            bannerEl.style.color = color;
+            bannerEl.innerHTML = `<div style="font-weight:800; font-size:13px;">${hkEscapeHtml(title)}</div>` +
+                (data.hkDetail ? `<div style="font-size:12px; margin-top:3px; opacity:0.95;">${hkEscapeHtml(data.hkDetail)}</div>` : '');
+        }
+        if (snapEl) {
+            snapEl.textContent = data.hkSnapshotAt ? `Snapshot Hostkit: ${data.hkSnapshotAt}` : '';
+        }
+
         modal.style.display = 'flex';
     } catch(e) { console.error(e); }
 };
@@ -6468,14 +6699,51 @@ function showTimelineCalendarView() {
     });
 
     const allReservations = getAllReservationsWithHistory();
+    const hkIndex = hkBuildTimelineIndex();
+    const hkByRes = new WeakMap();
+    const todayTs = today.getTime();
+    const visibleRoomSet = new Set(displayRooms.map(rm => rm.name));
+    let hkActiveTotal = 0;
+    let hkActiveExact = 0;
+    let hkActiveIssues = 0;
+
+    allReservations.forEach(r => {
+        const resHk = hkVerifyTimelineReservation(r, hkIndex);
+        hkByRes.set(r, resHk);
+        if (hkIndex && visibleRoomSet.has(r.room) && r.checkOut.getTime() >= todayTs) {
+            hkActiveTotal++;
+            if (resHk.status === "exact") hkActiveExact++;
+            else hkActiveIssues++;
+        }
+    });
+
+    const hkShortTs = hkIndex && hkIndex.generatedAt
+        ? hkIndex.generatedAt.replace(/^(\d{4})-(\d{2})-(\d{2})\s+(\d{2}:\d{2}).*$/, '$3/$2 $4')
+        : '';
+    let hkPillBg = '#f1f5f9', hkPillBorder = '#cbd5e1', hkPillColor = '#334155';
+    let hkPillText = hostkitLoadError ? '⚠️ Hostkit indisponível' : '⏳ Hostkit a carregar...';
+    let hkPillTitle = hostkitLoadError
+        ? `Erro ao carregar hostkit-data.json: ${hostkitLoadError}`
+        : 'A aguardar leitura do snapshot do Hostkit.';
+    if (hkIndex) {
+        if (hkActiveIssues === 0) {
+            hkPillBg = '#ecfdf5'; hkPillBorder = '#86efac'; hkPillColor = '#065f46';
+            hkPillText = `✅ Hostkit: ${hkActiveExact}/${hkActiveTotal} ativas OK${hkShortTs ? ` (${hkShortTs})` : ''}`;
+        } else {
+            hkPillBg = '#fffbeb'; hkPillBorder = '#fcd34d'; hkPillColor = '#92400e';
+            hkPillText = `⚠️ Hostkit: ${hkActiveExact}/${hkActiveTotal} OK · ${hkActiveIssues} c/ alerta${hkShortTs ? ` (${hkShortTs})` : ''}`;
+        }
+        hkPillTitle = `Reservas ativas/futuras verificadas contra o snapshot Hostkit (${hkIndex.generatedAt || '-'}).`;
+    }
+
     const CALENDAR_ROOM_COL_WIDTH = 86;
 
     let html = renderNavigation();
 
     html += `
         <div style="margin-bottom: 20px; margin-top: 4px;">
-            <!-- Controlo Superior: Botão Hoje e Filtro de Casa Ativo -->
-            <div style="display: flex; align-items: center; justify-content: flex-start; gap: 8px; margin-bottom: 8px;">
+            <!-- Controlo Superior: Botão Hoje, Filtro de Casa Ativo e Estado Hostkit -->
+            <div style="display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;">
                 <button onclick="window.calendarGoToday()"
                     style="padding: 6px 16px; font-size: 13px; font-weight: 800; cursor: pointer; border-radius: 8px; border: 1px solid #0284c7; background: #0284c7; color: white; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25); transition: transform 0.15s ease;"
                     onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='none'">
@@ -6490,6 +6758,17 @@ function showTimelineCalendarView() {
                         <span style="font-weight: 500; font-size: 11px;">(Mostrar todos)</span>
                     </button>
                 ` : ''}
+                <div style="margin-left: auto; display: inline-flex; align-items: center; gap: 6px;">
+                    <span title="${hkEscapeHtml(hkPillTitle)}"
+                        style="padding: 5px 10px; font-size: 11.5px; font-weight: 700; border-radius: 999px; border: 1px solid ${hkPillBorder}; background: ${hkPillBg}; color: ${hkPillColor}; line-height: 1.25;">
+                        ${hkEscapeHtml(hkPillText)}
+                    </span>
+                    <button type="button" onclick="this.disabled=true; this.textContent='⏳'; window.refreshHostkitSnapshot()"
+                        title="Atualizar dados do Hostkit"
+                        style="padding: 5px 9px; font-size: 12px; font-weight: 700; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff; color: #334155; cursor: pointer; line-height: 1.2;">
+                        🔄
+                    </button>
+                </div>
             </div>
 
             <!-- CONTAINER DA TIMELINE COM SCROLL HORIZONTAL (2 ANOS: 365d passados + 365d futuros) -->
@@ -6593,33 +6872,65 @@ function showTimelineCalendarView() {
                                             }
                                             const widthPx = Math.max(rightPx - leftPx, 18);
 
+                                            const hk = hkByRes.get(r) || hkVerifyTimelineReservation(r, hkIndex);
+
                                             const encData = encodeURIComponent(JSON.stringify({
                                                 room: r.room,
                                                 checkIn: formatDateKey(r.checkIn),
                                                 checkOut: formatDateKey(r.checkOut),
                                                 nights: nights,
-                                                code: r.code || '',
+                                                code: hk.displayCode || r.code || '',
                                                 phone: r.phone || '',
-                                                summary: r.summary || ''
-                                            }));
+                                                summary: r.summary || '',
+                                                guestName: hk.displayName,
+                                                netAmount: hk.netAmount,
+                                                grossAmount: hk.grossAmount,
+                                                commission: hk.commission,
+                                                invoiced: hk.invoiced,
+                                                invoicedValue: hk.invoicedValue,
+                                                hkStatus: hk.status,
+                                                hkDetail: hk.hkDetail,
+                                                hkSnapshotAt: hk.hkSnapshotAt
+                                            })).replace(/'/g, "%27");
 
-                                            const displayTitle = r.summary && r.summary !== 'Reserved'
-                                                ? r.summary
-                                                : (r.code ? `Airbnb ${r.code}` : 'Reserva');
+                                            const primaryAmount = hk.netAmount != null ? hk.netAmount : hk.grossAmount;
+                                            const valText = hkFormatCompactEur(primaryAmount);
+                                            const metaParts = [];
+                                            if (valText) metaParts.push(valText);
+                                            metaParts.push(`${nights}n`);
+                                            if (hk.barBadgeText) metaParts.push(hk.barBadgeText);
+                                            const metaText = metaParts.join(' · ');
+
+                                            let barBorder = `1px solid ${houseStyle.border}`;
+                                            let barShadow = houseStyle.shadow;
+                                            if (hk.status === 'missing' || hk.status === 'cancelled_email') {
+                                                barBorder = '2px solid #ef4444';
+                                                barShadow = '0 2px 8px rgba(239, 68, 68, 0.45)';
+                                            } else if (hk.status === 'mismatch') {
+                                                barBorder = '2px solid #f59e0b';
+                                                barShadow = '0 2px 8px rgba(245, 158, 11, 0.45)';
+                                            } else if (hk.status === 'pending_sync') {
+                                                barBorder = '2px solid #38bdf8';
+                                                barShadow = '0 2px 8px rgba(56, 189, 248, 0.45)';
+                                            }
+
+                                            const valTitleParts = [];
+                                            if (hk.netAmount != null) valTitleParts.push(`Líquido: ${hkFormatEur(hk.netAmount)}`);
+                                            if (hk.grossAmount != null && hk.grossAmount !== hk.netAmount) valTitleParts.push(`Total: ${hkFormatEur(hk.grossAmount)}`);
+                                            const barTitle = `${rm.name}: ${hk.displayName}${valTitleParts.length ? ` | ${valTitleParts.join(' / ')}` : ''} | ${formatDateKey(r.checkIn)} até ${formatDateKey(r.checkOut)} (${nights} noites) | Hostkit: ${hk.hkDetail}`;
 
                                             return `
                                                 <div onclick="window.openTimelineResModal('${encData}')"
-                                                    title="${rm.name}: ${formatDateKey(r.checkIn)} até ${formatDateKey(r.checkOut)} (${nights} noites) - Clique para ver detalhes"
-                                                    style="position: absolute; top: 8px; height: 38px; left: ${leftPx}px; width: ${widthPx}px; background: ${houseStyle.bg}; color: #ffffff; border-radius: ${roundLeft} ${roundRight} ${roundRight} ${roundLeft}; box-shadow: ${houseStyle.shadow}; display: flex; align-items: center; padding: 0 8px; gap: 6px; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; z-index: 10; border: 1px solid ${houseStyle.border}; transition: transform 0.15s ease, box-shadow 0.15s ease;"
+                                                    title="${hkEscapeHtml(barTitle)}"
+                                                    style="box-sizing: border-box; position: absolute; top: 8px; height: 38px; left: ${leftPx}px; width: ${widthPx}px; background: ${houseStyle.bg}; color: #ffffff; border-radius: ${roundLeft} ${roundRight} ${roundRight} ${roundLeft}; box-shadow: ${barShadow}; display: flex; flex-direction: column; justify-content: center; padding: 2px 7px; gap: 1px; line-height: 1.15; cursor: pointer; overflow: hidden; z-index: 10; border: ${barBorder}; transition: transform 0.15s ease, box-shadow 0.15s ease;"
                                                     onmouseover="this.style.transform='scaleY(1.06)'; this.style.zIndex='15';"
                                                     onmouseout="this.style.transform='none'; this.style.zIndex='10';">
-                                                    <span style="font-size: 13px;">🧳</span>
-                                                    <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-                                                        ${displayTitle}
-                                                    </span>
-                                                    <span style="opacity: 0.85; font-size: 10.5px; font-weight: 600; margin-left: 2px;">
-                                                        (${nights}n)
-                                                    </span>
+                                                    <div style="width: 100%; color: #ffffff; font-size: 11px; font-weight: 700; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left;">
+                                                        ${hk.badgeIcon} ${hkEscapeHtml(hk.displayName)}
+                                                    </div>
+                                                    <div style="width: 100%; color: #ffffff; opacity: 0.95; font-size: 9.5px; font-weight: 600; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left;">
+                                                        ${hkEscapeHtml(metaText)}
+                                                    </div>
                                                 </div>
                                             `;
                                         }).join('')}
@@ -6632,38 +6943,54 @@ function showTimelineCalendarView() {
             </div>
 
             <!-- MODAL DE DETALHES DA RESERVA -->
-            <div id="al-timeline-modal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center; padding: 16px;">
-                <div style="background: #ffffff; border-radius: 16px; padding: 24px; max-width: 420px; width: 100%; box-shadow: 0 10px 40px rgba(0,0,0,0.25); position: relative; font-family: 'Plus Jakarta Sans', sans-serif;">
+            <div id="al-timeline-modal" onclick="if (event.target === this) window.closeTimelineResModal()" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center; padding: 16px;">
+                <div style="background: #ffffff; border-radius: 16px; padding: 24px; max-width: 440px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: 0 10px 40px rgba(0,0,0,0.25); position: relative; font-family: 'Plus Jakarta Sans', sans-serif;">
                     <button onclick="window.closeTimelineResModal()" style="position: absolute; top: 16px; right: 16px; background: none; border: none; font-size: 20px; cursor: pointer; color: #94a3b8; font-weight: bold;">✕</button>
                     <div style="font-size: 13px; font-weight: 800; color: #0284c7; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Detalhes da Reserva</div>
-                    <h2 id="modal-res-room" style="margin: 0 0 14px 0; font-size: 22px; font-weight: 800; color: #0f172a;">Quarto</h2>
+                    <h2 id="modal-res-room" style="margin: 0 0 12px 0; font-size: 22px; font-weight: 800; color: #0f172a;">Quarto</h2>
 
-                    <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 10px; font-size: 14px;">
-                        <div style="display: flex; justify-content: space-between;">
-                            <span style="color: #64748b;">Hóspede / Título:</span>
+                    <div id="modal-res-hk-banner" style="border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; line-height: 1.35;"></div>
+
+                    <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 10px; font-size: 14px;">
+                        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px;">
+                            <span style="color: #64748b;">Hóspede:</span>
                             <strong id="modal-res-summary" style="color: #0f172a; text-align: right;">—</strong>
                         </div>
-                        <div style="display: flex; justify-content: space-between;">
+                        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px;">
                             <span style="color: #64748b;">Check-in:</span>
-                            <strong id="modal-res-checkin" style="color: #10b981;">—</strong>
+                            <strong id="modal-res-checkin" style="color: #10b981; text-align: right;">—</strong>
                         </div>
-                        <div style="display: flex; justify-content: space-between;">
+                        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px;">
                             <span style="color: #64748b;">Check-out:</span>
-                            <strong id="modal-res-checkout" style="color: #ef4444;">—</strong>
+                            <strong id="modal-res-checkout" style="color: #ef4444; text-align: right;">—</strong>
                         </div>
-                        <div style="display: flex; justify-content: space-between;">
+                        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px;">
                             <span style="color: #64748b;">Duração:</span>
-                            <strong id="modal-res-nights" style="color: #0f172a;">—</strong>
+                            <strong id="modal-res-nights" style="color: #0f172a; text-align: right;">—</strong>
                         </div>
-                        <div style="display: flex; justify-content: space-between;">
+                        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding-top: 6px; border-top: 1px solid #e2e8f0;">
+                            <span style="color: #64748b;">Valor Líquido (Hostkit):</span>
+                            <strong id="modal-res-net" style="color: #0f172a; text-align: right;">—</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px;">
+                            <span style="color: #64748b;">Total Hóspede (c/ comissão):</span>
+                            <strong id="modal-res-gross" style="color: #334155; text-align: right;">—</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px;">
+                            <span style="color: #64748b;">Faturação Hostkit:</span>
+                            <strong id="modal-res-invoiced" style="color: #64748b; text-align: right;">—</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding-top: 6px; border-top: 1px solid #e2e8f0;">
                             <span style="color: #64748b;">Código Airbnb:</span>
-                            <strong id="modal-res-code" style="color: #0284c7; font-family: monospace;">—</strong>
+                            <strong id="modal-res-code" style="color: #0284c7; font-family: monospace; text-align: right;">—</strong>
                         </div>
-                        <div style="display: flex; justify-content: space-between;">
+                        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px;">
                             <span style="color: #64748b;">Telefone (finais):</span>
-                            <strong id="modal-res-phone" style="color: #0f172a;">—</strong>
+                            <strong id="modal-res-phone" style="color: #0f172a; text-align: right;">—</strong>
                         </div>
                     </div>
+
+                    <div id="modal-res-hk-snapshot" style="font-size: 11px; color: #64748b; text-align: right; margin-bottom: 12px;"></div>
 
                     <div style="display: flex; gap: 8px;">
                         <button onclick="window.closeTimelineResModal()"
@@ -8084,7 +8411,7 @@ async function fetchHostkitData(rerender = false) {
     } catch (err) {
         hostkitLoadError = err && err.message ? err.message : "Erro ao carregar snapshot";
     }
-    if (rerender && (currentView === "hostkit" || currentView === "cleaning")) {
+    if (rerender && (currentView === "hostkit" || currentView === "cleaning" || currentView === "calendar")) {
         renderCurrentView();
     }
 }
