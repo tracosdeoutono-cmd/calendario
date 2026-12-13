@@ -7671,7 +7671,7 @@ function buildFirstPageAlterationsBannerHTML() {
         return `
             <div class="hk-fp-alter-card" id="hk-fp-card-${hkEscapeHtml(item.rcode)}" style="padding:10px 12px;">
                 <div style="font-size:13.5px; margin-bottom:4px;">
-                    ✏️ <strong>${hkEscapeHtml(item.rcode)}</strong> · ${hkEscapeHtml(item.property_name)} <span style="opacity:0.8;">(${hkEscapeHtml(item.guest_name)})</span>
+                    ✏️ <strong>${hkEscapeHtml(item.guest_name)}</strong> · ${hkEscapeHtml(item.property_name)}
                 </div>
                 <div style="font-size:12px; margin-bottom:8px;">${datesHtml}</div>
                 <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
