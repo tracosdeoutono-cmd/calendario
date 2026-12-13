@@ -1,13 +1,13 @@
 {
-  "generated_at_lisbon": "2026-12-13 11:27",
+  "generated_at_lisbon": "2026-12-13 12:29",
   "lookback_start": "2025-12-18",
   "lookback_end": "2028-06-05",
   "email_window_days": 30,
   "min_email_age_minutes": 60,
   "summary": {
-    "total_reservations": 433,
+    "total_reservations": 434,
     "invoiced_count": 380,
-    "pending_invoice_count": 53,
+    "pending_invoice_count": 54,
     "total_net_amount": "140264.67",
     "total_host_commission": "20014.86",
     "total_invoiced_value": "139070.30",
@@ -627,6 +627,33 @@
         "2027-01": {
           "nights": 1,
           "net": "98.02"
+        }
+      }
+    },
+    {
+      "apid": 22235,
+      "property_name": "Achada 2",
+      "rcode": "HMZ9BQDP8Z",
+      "guest_name": "unknown u.",
+      "check_in": "2026-12-28",
+      "check_out": "2027-01-03",
+      "nights": 6,
+      "provider": "airbnb",
+      "net_amount": "0.00",
+      "host_commission": "0.00",
+      "gross_amount": "0.00",
+      "cleaning_fee": "0.00",
+      "invoiced": false,
+      "invoiced_value": null,
+      "archived": false,
+      "month_splits": {
+        "2026-12": {
+          "nights": 4,
+          "net": "0.00"
+        },
+        "2027-01": {
+          "nights": 2,
+          "net": "0.00"
         }
       }
     },
@@ -10247,8 +10274,8 @@
       "check_out": "2027-01-03",
       "email_net_amount": "383.29",
       "email_commission": "70.31",
-      "sync_status": "A aguardar (58m)",
-      "in_hostkit": false,
+      "sync_status": "Na Hostkit",
+      "in_hostkit": true,
       "invoiced": false,
       "invoiced_value": null
     },
@@ -10534,17 +10561,17 @@
     },
     {
       "month": "2026-12",
-      "nights": 205,
-      "reservation_touches": 49,
+      "nights": 209,
+      "reservation_touches": 50,
       "net_amount": "11582.52",
-      "avg_net_per_night": "56.50"
+      "avg_net_per_night": "55.42"
     },
     {
       "month": "2027-01",
-      "nights": 152,
-      "reservation_touches": 23,
+      "nights": 154,
+      "reservation_touches": 24,
       "net_amount": "8481.86",
-      "avg_net_per_night": "55.80"
+      "avg_net_per_night": "55.08"
     },
     {
       "month": "2027-02",
@@ -10646,10 +10673,10 @@
     {
       "apid": 22235,
       "property_name": "Achada 2",
-      "nights": 136,
-      "reservation_count": 25,
+      "nights": 142,
+      "reservation_count": 26,
       "net_amount": "7430.51",
-      "avg_net_per_night": "54.64"
+      "avg_net_per_night": "52.33"
     }
   ],
   "cross_month_examples": [
@@ -10830,6 +10857,24 @@
         "2027-01": {
           "nights": 1,
           "net": "98.02"
+        }
+      }
+    },
+    {
+      "rcode": "HMZ9BQDP8Z",
+      "property_name": "Achada 2",
+      "check_in": "2026-12-28",
+      "check_out": "2027-01-03",
+      "total_nights": 6,
+      "net_amount": "0.00",
+      "parts": {
+        "2026-12": {
+          "nights": 4,
+          "net": "0.00"
+        },
+        "2027-01": {
+          "nights": 2,
+          "net": "0.00"
         }
       }
     },
