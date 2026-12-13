@@ -1,5 +1,5 @@
 {
-  "generated_at_lisbon": "2026-12-13 03:08",
+  "generated_at_lisbon": "2026-12-13 11:27",
   "lookback_start": "2025-12-18",
   "lookback_end": "2028-06-05",
   "email_window_days": 30,
@@ -12,7 +12,7 @@
     "total_host_commission": "20014.86",
     "total_invoiced_value": "139070.30",
     "total_pending_invoice_gross": "21209.23",
-    "emails_detected": 13
+    "emails_detected": 14
   },
   "reservations": [
     {
@@ -5583,7 +5583,7 @@
       "cleaning_fee": "0.00",
       "invoiced": true,
       "invoiced_value": "464.00",
-      "archived": false,
+      "archived": true,
       "month_splits": {
         "2026-09": {
           "nights": 4,
@@ -5652,7 +5652,7 @@
       "cleaning_fee": "0.00",
       "invoiced": false,
       "invoiced_value": null,
-      "archived": false,
+      "archived": true,
       "month_splits": {
         "2026-09": {
           "nights": 4,
@@ -5675,7 +5675,7 @@
       "cleaning_fee": "0.00",
       "invoiced": true,
       "invoiced_value": "476.00",
-      "archived": false,
+      "archived": true,
       "month_splits": {
         "2026-09": {
           "nights": 4,
@@ -5698,7 +5698,7 @@
       "cleaning_fee": "0.00",
       "invoiced": true,
       "invoiced_value": "520.00",
-      "archived": false,
+      "archived": true,
       "month_splits": {
         "2026-09": {
           "nights": 5,
@@ -10236,6 +10236,22 @@
     }
   ],
   "emails": [
+    {
+      "received_at_lisbon": "2026-12-13 11:25",
+      "event_type": "confirmed",
+      "rcode": "HMZ9BQDP8Z",
+      "property_name": "Achada 2",
+      "airbnb_name": "Blue Horizon Single Bed with Ac and Free Parking",
+      "guest_name": "Jan F.",
+      "check_in": "2026-12-28",
+      "check_out": "2027-01-03",
+      "email_net_amount": "383.29",
+      "email_commission": "70.31",
+      "sync_status": "A aguardar (58m)",
+      "in_hostkit": false,
+      "invoiced": false,
+      "invoiced_value": null
+    },
     {
       "received_at_lisbon": "2026-12-13 02:04",
       "event_type": "confirmed",
