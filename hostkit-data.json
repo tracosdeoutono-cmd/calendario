@@ -1,5 +1,5 @@
 {
-  "generated_at_lisbon": "2026-12-13 22:01",
+  "generated_at_lisbon": "2026-12-13 22:07",
   "lookback_start": "2025-12-18",
   "lookback_end": "2028-06-05",
   "email_window_days": 30,
@@ -1158,8 +1158,8 @@
       "rcode": "HMPJAYRDNA",
       "guest_name": "Jaan M.",
       "check_in": "2026-12-11",
-      "check_out": "2026-12-16",
-      "nights": 5,
+      "check_out": "2026-12-12",
+      "nights": 1,
       "provider": "airbnb",
       "net_amount": "42.25",
       "host_commission": "7.75",
@@ -1170,7 +1170,7 @@
       "archived": false,
       "month_splits": {
         "2026-12": {
-          "nights": 5,
+          "nights": 1,
           "net": "42.25"
         }
       }
@@ -10682,10 +10682,10 @@
     },
     {
       "month": "2026-12",
-      "nights": 220,
+      "nights": 216,
       "reservation_touches": 53,
       "net_amount": "12285.79",
-      "avg_net_per_night": "55.84"
+      "avg_net_per_night": "56.88"
     },
     {
       "month": "2027-01",
@@ -10786,10 +10786,10 @@
     {
       "apid": 22234,
       "property_name": "Achada 3",
-      "nights": 122,
+      "nights": 118,
       "reservation_count": 27,
       "net_amount": "8616.25",
-      "avg_net_per_night": "70.62"
+      "avg_net_per_night": "73.02"
     },
     {
       "apid": 22235,
