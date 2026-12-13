@@ -7604,9 +7604,8 @@ function hkDetectPendingAlterations() {
 const hkInFlightIcalSync = new Set();
 
 function hkAutoSyncAwaitedIcalDates() {
-    let pat = "";
-    try { pat = (localStorage.getItem("hk_gh_pat") || "").trim(); } catch (e) {}
-    if (!pat || !cloudHistory || typeof cloudHistory["_hostkit_alterations"] !== "object") return;
+    try { localStorage.removeItem("hk_gh_pat"); } catch (e) {}
+    if (!cloudHistory || typeof cloudHistory["_hostkit_alterations"] !== "object") return;
     if (!Array.isArray(globalReservations) || globalReservations.length === 0) return;
 
     const alterations = cloudHistory["_hostkit_alterations"];
@@ -7624,29 +7623,29 @@ function hkAutoSyncAwaitedIcalDates() {
         if (!entry || !entry.awaiting_ical_dates || hkInFlightIcalSync.has(code)) return;
         const ical = icalByCode[code];
         if (!ical) return;
-        if (ical.check_in === entry.old_check_in && ical.check_out === entry.old_check_out) return;
+        const oldCi = entry.old_check_in && entry.old_check_in !== "-" ? entry.old_check_in : "";
+        const oldCo = entry.old_check_out && entry.old_check_out !== "-" ? entry.old_check_out : "";
+        if (!oldCi || !oldCo) return;
+        if (ical.check_in === oldCi && ical.check_out === oldCo) return;
 
         hkInFlightIcalSync.add(code);
-        fetch("https://api.github.com/repos/tracosdeoutono-cmd/hostkit-channel-manager/actions/workflows/sync.yml/dispatches", {
+        fetch(`${WORKER_BASE_URL}?action=applyHostkitUpdate`, {
             method: "POST",
             headers: {
-                "Authorization": `Bearer ${pat}`,
-                "Accept": "application/vnd.github+json",
-                "Content-Type": "application/json",
-                "X-GitHub-Api-Version": "2022-11-28"
+                "Content-Type": "application/json"
             },
             body: JSON.stringify({
-                ref: "main",
-                inputs: {
-                    apply_rcode: code,
-                    apply_check_in: ical.check_in,
-                    apply_check_out: ical.check_out,
-                    apply_payout: entry.received_amount || "",
-                    apply_commission: entry.host_commission || "",
-                }
+                rcode: code,
+                check_in: ical.check_in,
+                check_out: ical.check_out,
+                payout: entry.received_amount || "",
+                commission: entry.host_commission || "",
             })
         }).then(resp => {
-            if (!resp.ok) return;
+            if (!resp.ok) {
+                hkInFlightIcalSync.delete(code);
+                return;
+            }
             entry.awaiting_ical_dates = false;
             entry.check_in = ical.check_in;
             entry.check_out = ical.check_out;
@@ -7661,8 +7660,6 @@ function buildFirstPageAlterationsBannerHTML() {
     hkAutoSyncAwaitedIcalDates();
     const list = hkDetectPendingAlterations();
     if (!list.length) return "";
-    let hasPat = false;
-    try { hasPat = Boolean((localStorage.getItem("hk_gh_pat") || "").trim()); } catch (e) {}
 
     const cardsHtml = list.map(item => {
         const oldGross = (Number(item.old_net || 0) + Number(item.old_comm || 0));
@@ -7681,7 +7678,6 @@ function buildFirstPageAlterationsBannerHTML() {
                     <input id="hk-fp-total-${hkEscapeHtml(item.rcode)}" type="number" step="0.01" min="0"
                         placeholder="Novo valor final c/ comissão (€ ex: ${hkEscapeHtml(placeholderTotal)})"
                         style="flex:1 1 190px; max-width:260px; padding:7px 9px; border-radius:8px; border:1px solid rgba(0,0,0,0.25); font-size:13px;">
-                    ${!hasPat ? `<input id="hk-fp-pat-${hkEscapeHtml(item.rcode)}" type="password" placeholder="🔑 Token GitHub (1ª vez)" style="flex:1 1 160px; max-width:220px; padding:7px 9px; border-radius:8px; border:1px solid rgba(0,0,0,0.25); font-size:12.5px;">` : ""}
                     <button type="button" onclick="window.submitFirstPageAlteration('${hkEscapeHtml(item.rcode)}')"
                         style="padding:7px 13px; font-size:12.5px; font-weight:800; border-radius:8px; border:none; background:linear-gradient(135deg,#BD31A1,#F4335E); color:#fff; cursor:pointer;">
                         Atualizar
@@ -7709,7 +7705,6 @@ function buildFirstPageAlterationsBannerHTML() {
 window.submitFirstPageAlteration = async function(rcode) {
     const code = String(rcode || "").trim().toUpperCase();
     const totalEl = document.getElementById(`hk-fp-total-${code}`);
-    const patEl = document.getElementById(`hk-fp-pat-${code}`);
     const msgEl = document.getElementById(`hk-fp-msg-${code}`);
 
     const rawTotal = totalEl ? totalEl.value.trim().replace(",", ".") : "";
@@ -7730,42 +7725,33 @@ window.submitFirstPageAlteration = async function(rcode) {
     const applyCheckIn = hasNewIcalDates ? item.ical_check_in : "";
     const applyCheckOut = hasNewIcalDates ? item.ical_check_out : "";
 
-    let pat = "";
-    try { pat = (localStorage.getItem("hk_gh_pat") || "").trim(); } catch (e) {}
-    if (!pat && patEl && patEl.value.trim()) {
-        pat = patEl.value.trim();
-        try { localStorage.setItem("hk_gh_pat", pat); } catch (e) {}
-    }
-    if (!pat) {
-        if (msgEl) { msgEl.style.color = "#b45309"; msgEl.textContent = "🔑 Falta o Token GitHub para enviar ao Hostkit."; }
-        return;
-    }
-
+    try { localStorage.removeItem("hk_gh_pat"); } catch (e) {}
     if (msgEl) { msgEl.style.color = "#0369a1"; msgEl.textContent = "⏳ A atualizar Hostkit..."; }
 
     try {
-        const resp = await fetch("https://api.github.com/repos/tracosdeoutono-cmd/hostkit-channel-manager/actions/workflows/sync.yml/dispatches", {
+        const resp = await fetch(`${WORKER_BASE_URL}?action=applyHostkitUpdate`, {
             method: "POST",
             headers: {
-                "Authorization": `Bearer ${pat}`,
-                "Accept": "application/vnd.github+json",
-                "Content-Type": "application/json",
-                "X-GitHub-Api-Version": "2022-11-28"
+                "Content-Type": "application/json"
             },
             body: JSON.stringify({
-                ref: "main",
-                inputs: {
-                    apply_rcode: code,
-                    apply_check_in: applyCheckIn,
-                    apply_check_out: applyCheckOut,
-                    apply_payout: payStr,
-                    apply_commission: commStr,
-                }
+                rcode: code,
+                check_in: applyCheckIn,
+                check_out: applyCheckOut,
+                payout: payStr,
+                commission: commStr,
             })
         });
         if (!resp.ok) {
-            const errTxt = await resp.text();
-            throw new Error(`GitHub HTTP ${resp.status}: ${errTxt.slice(0, 120)}`);
+            let errDetail = "";
+            try {
+                const errJson = await resp.json();
+                errDetail = errJson && errJson.error ? errJson.error : "";
+            } catch (e) {}
+            if (!errDetail) {
+                try { errDetail = (await resp.text()).slice(0, 120); } catch (e) {}
+            }
+            throw new Error(errDetail || `HTTP ${resp.status}`);
         }
 
         if (!cloudHistory["_hostkit_alterations"] || typeof cloudHistory["_hostkit_alterations"] !== "object") {
