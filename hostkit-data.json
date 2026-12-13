@@ -1,5 +1,5 @@
 {
-  "generated_at_lisbon": "2026-12-13 13:13",
+  "generated_at_lisbon": "2026-12-13 16:05",
   "lookback_start": "2025-12-18",
   "lookback_end": "2028-06-05",
   "email_window_days": 30,
@@ -12,7 +12,7 @@
     "total_host_commission": "20079.80",
     "total_invoiced_value": "139070.30",
     "total_pending_invoice_gross": "21628.23",
-    "emails_detected": 15
+    "emails_detected": 16
   },
   "reservations": [
     {
@@ -10290,6 +10290,22 @@
     }
   ],
   "emails": [
+    {
+      "received_at_lisbon": "2026-12-13 16:03",
+      "event_type": "confirmed",
+      "rcode": "HM4NX9YADS",
+      "property_name": "Achada 2",
+      "airbnb_name": "Blue Horizon Single Bed with Ac and Free Parking",
+      "guest_name": "Vasilica Ș.",
+      "check_in": "2026-12-21",
+      "check_out": "2026-12-28",
+      "email_net_amount": "283.24",
+      "email_commission": "51.96",
+      "sync_status": "A aguardar (58m)",
+      "in_hostkit": false,
+      "invoiced": false,
+      "invoiced_value": null
+    },
     {
       "received_at_lisbon": "2026-12-13 13:11",
       "event_type": "confirmed",
