@@ -2342,7 +2342,8 @@ function parseDateKey(key) {
 function parseICS(text, roomName) {
     const r = [];
     if (!text || !text.includes("BEGIN:VEVENT")) return r;
-    for (const event of text.split("BEGIN:VEVENT")) {
+    const unfoldedText = String(text).replace(/\r?\n[ \t]/g, "");
+    for (const event of unfoldedText.split("BEGIN:VEVENT")) {
         const summary = event.match(/SUMMARY:(.*)/i);
         if (summary && /not available|unavailable|blocked|indispon/i.test(summary[1].trim())) {
             continue;
@@ -7609,6 +7610,16 @@ function hkAutoSyncAwaitedIcalDates() {
     if (!Array.isArray(globalReservations) || globalReservations.length === 0) return;
 
     const alterations = cloudHistory["_hostkit_alterations"];
+    const hkByCode = {};
+    if (hostkitSnapshot && Array.isArray(hostkitSnapshot.reservations)) {
+        hostkitSnapshot.reservations.forEach(r => {
+            if (!r || !r.rcode) return;
+            hkByCode[String(r.rcode).trim().toUpperCase()] = {
+                check_in: r.check_in || "",
+                check_out: r.check_out || "",
+            };
+        });
+    }
     const icalByCode = {};
     globalReservations.forEach(g => {
         if (!g || !g.code || !g.checkIn || !g.checkOut) return;
@@ -7623,6 +7634,14 @@ function hkAutoSyncAwaitedIcalDates() {
         if (!entry || !entry.awaiting_ical_dates || hkInFlightIcalSync.has(code)) return;
         const ical = icalByCode[code];
         if (!ical) return;
+        const hk = hkByCode[code];
+        if (hk && hk.check_in === ical.check_in && hk.check_out === ical.check_out) {
+            entry.awaiting_ical_dates = false;
+            entry.check_in = ical.check_in;
+            entry.check_out = ical.check_out;
+            if (historyLoadedOk) saveToCloudHistory(cloudHistory);
+            return;
+        }
         const oldCi = entry.old_check_in && entry.old_check_in !== "-" ? entry.old_check_in : "";
         const oldCo = entry.old_check_out && entry.old_check_out !== "-" ? entry.old_check_out : "";
         if (!oldCi || !oldCo) return;
