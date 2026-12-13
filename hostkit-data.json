@@ -1,13 +1,13 @@
 {
-  "generated_at_lisbon": "2026-12-13 16:37",
+  "generated_at_lisbon": "2026-12-13 17:14",
   "lookback_start": "2025-12-18",
   "lookback_end": "2028-06-05",
   "email_window_days": 30,
   "min_email_age_minutes": 60,
   "summary": {
-    "total_reservations": 435,
+    "total_reservations": 436,
     "invoiced_count": 380,
-    "pending_invoice_count": 55,
+    "pending_invoice_count": 56,
     "total_net_amount": "140618.73",
     "total_host_commission": "20079.80",
     "total_invoiced_value": "139070.30",
@@ -708,6 +708,29 @@
         "2027-01": {
           "nights": 1,
           "net": "71.41"
+        }
+      }
+    },
+    {
+      "apid": 22235,
+      "property_name": "Achada 2",
+      "rcode": "HM4NX9YADS",
+      "guest_name": "unknown u.",
+      "check_in": "2026-12-21",
+      "check_out": "2026-12-28",
+      "nights": 7,
+      "provider": "airbnb",
+      "net_amount": "0.00",
+      "host_commission": "0.00",
+      "gross_amount": "0.00",
+      "cleaning_fee": "0.00",
+      "invoiced": false,
+      "invoiced_value": null,
+      "archived": false,
+      "month_splits": {
+        "2026-12": {
+          "nights": 7,
+          "net": "0.00"
         }
       }
     },
@@ -10301,8 +10324,8 @@
       "check_out": "2026-12-28",
       "email_net_amount": "283.24",
       "email_commission": "51.96",
-      "sync_status": "A aguardar (26m)",
-      "in_hostkit": false,
+      "sync_status": "Na Hostkit",
+      "in_hostkit": true,
       "invoiced": false,
       "invoiced_value": null
     },
@@ -10620,10 +10643,10 @@
     },
     {
       "month": "2026-12",
-      "nights": 210,
-      "reservation_touches": 51,
+      "nights": 217,
+      "reservation_touches": 52,
       "net_amount": "11700.54",
-      "avg_net_per_night": "55.72"
+      "avg_net_per_night": "53.92"
     },
     {
       "month": "2027-01",
@@ -10732,10 +10755,10 @@
     {
       "apid": 22235,
       "property_name": "Achada 2",
-      "nights": 142,
-      "reservation_count": 26,
+      "nights": 149,
+      "reservation_count": 27,
       "net_amount": "7430.51",
-      "avg_net_per_night": "52.33"
+      "avg_net_per_night": "49.87"
     }
   ],
   "cross_month_examples": [
