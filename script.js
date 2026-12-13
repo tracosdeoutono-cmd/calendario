@@ -6355,15 +6355,6 @@ window.calendarGoToday = function() {
     window.scrollTimelineToToday(false);
 };
 
-function hkFormatCompactEur(val) {
-    const n = Number(val);
-    if (val == null || val === "" || Number.isNaN(n)) return "";
-    return n.toLocaleString("pt-PT", {
-        minimumFractionDigits: Math.abs(n % 1) < 0.005 ? 0 : 2,
-        maximumFractionDigits: 2
-    }) + " €";
-}
-
 function hkBuildTimelineIndex() {
     const snap = hostkitSnapshot;
     if (!snap || typeof snap !== "object") return null;
@@ -6893,14 +6884,6 @@ function showTimelineCalendarView() {
                                                 hkSnapshotAt: hk.hkSnapshotAt
                                             })).replace(/'/g, "%27");
 
-                                            const primaryAmount = hk.netAmount != null ? hk.netAmount : hk.grossAmount;
-                                            const valText = hkFormatCompactEur(primaryAmount);
-                                            const metaParts = [];
-                                            if (valText) metaParts.push(valText);
-                                            metaParts.push(`${nights}n`);
-                                            if (hk.barBadgeText) metaParts.push(hk.barBadgeText);
-                                            const metaText = metaParts.join(' · ');
-
                                             let barBorder = `1px solid ${houseStyle.border}`;
                                             let barShadow = houseStyle.shadow;
                                             if (hk.status === 'missing' || hk.status === 'cancelled_email') {
@@ -6914,23 +6897,26 @@ function showTimelineCalendarView() {
                                                 barShadow = '0 2px 8px rgba(56, 189, 248, 0.45)';
                                             }
 
-                                            const valTitleParts = [];
-                                            if (hk.netAmount != null) valTitleParts.push(`Líquido: ${hkFormatEur(hk.netAmount)}`);
-                                            if (hk.grossAmount != null && hk.grossAmount !== hk.netAmount) valTitleParts.push(`Total: ${hkFormatEur(hk.grossAmount)}`);
-                                            const barTitle = `${rm.name}: ${hk.displayName}${valTitleParts.length ? ` | ${valTitleParts.join(' / ')}` : ''} | ${formatDateKey(r.checkIn)} até ${formatDateKey(r.checkOut)} (${nights} noites) | Hostkit: ${hk.hkDetail}`;
+                                            const barTitle = `${rm.name}: ${hk.displayName} | ${formatDateKey(r.checkIn)} até ${formatDateKey(r.checkOut)} (${nights} noites) | Hostkit: ${hk.hkDetail}`;
 
                                             return `
                                                 <div onclick="window.openTimelineResModal('${encData}')"
                                                     title="${hkEscapeHtml(barTitle)}"
-                                                    style="box-sizing: border-box; position: absolute; top: 8px; height: 38px; left: ${leftPx}px; width: ${widthPx}px; background: ${houseStyle.bg}; color: #ffffff; border-radius: ${roundLeft} ${roundRight} ${roundRight} ${roundLeft}; box-shadow: ${barShadow}; display: flex; flex-direction: column; justify-content: center; padding: 2px 7px; gap: 1px; line-height: 1.15; cursor: pointer; overflow: hidden; z-index: 10; border: ${barBorder}; transition: transform 0.15s ease, box-shadow 0.15s ease;"
+                                                    style="box-sizing: border-box; position: absolute; top: 8px; height: 38px; left: ${leftPx}px; width: ${widthPx}px; background: ${houseStyle.bg}; color: #ffffff; border-radius: ${roundLeft} ${roundRight} ${roundRight} ${roundLeft}; box-shadow: ${barShadow}; display: flex; align-items: center; padding: 0 8px; gap: 5px; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; overflow: hidden; z-index: 10; border: ${barBorder}; transition: transform 0.15s ease, box-shadow 0.15s ease;"
                                                     onmouseover="this.style.transform='scaleY(1.06)'; this.style.zIndex='15';"
                                                     onmouseout="this.style.transform='none'; this.style.zIndex='10';">
-                                                    <div style="width: 100%; color: #ffffff; font-size: 11px; font-weight: 700; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left;">
-                                                        ${hk.badgeIcon} ${hkEscapeHtml(hk.displayName)}
-                                                    </div>
-                                                    <div style="width: 100%; color: #ffffff; opacity: 0.95; font-size: 9.5px; font-weight: 600; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left;">
-                                                        ${hkEscapeHtml(metaText)}
-                                                    </div>
+                                                    <span style="font-size: 12px; color: #ffffff; flex-shrink: 0; line-height: 1;">${hk.badgeIcon}</span>
+                                                    <span style="min-width: 0; color: #ffffff; font-size: 11.5px; font-weight: 700; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                                                        ${hkEscapeHtml(hk.displayName)}
+                                                    </span>
+                                                    <span style="color: #ffffff; opacity: 0.9; font-size: 10.5px; font-weight: 600; line-height: 1.2; white-space: nowrap; flex-shrink: ${widthPx >= 75 ? '0' : '1'};">
+                                                        (${nights}n)
+                                                    </span>
+                                                    ${hk.barBadgeText ? `
+                                                        <span style="color: #ffffff; opacity: 0.92; font-size: 10px; font-weight: 700; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                                                            · ${hkEscapeHtml(hk.barBadgeText)}
+                                                        </span>
+                                                    ` : ''}
                                                 </div>
                                             `;
                                         }).join('')}
