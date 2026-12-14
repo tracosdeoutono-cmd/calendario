@@ -1327,6 +1327,7 @@ function getThemeEmoji(key) {
 
 const result = document.getElementById("result");
 let globalReservations = [];
+let hkLivePrunableRooms = new Set();
 let cloudHistory = {};
 let hostkitSnapshot = null;
 let hostkitLoadError = null;
@@ -2307,22 +2308,94 @@ async function loadCalendars() {
     try {
         const historyPromise = fetchCloudHistory();
         const hostkitPromise = fetchHostkitData(false);
-        
+        const icalCachePromise = fetchWithTimeout(`ical-cache.json?_t=${Date.now()}`, {}, 6000)
+            .then(r => (r.ok ? r.json() : null))
+            .catch(() => null);
+
         const calendarPromises = calendars.map(async (calendar) => {
             try {
-                const response = await fetchWithTimeout(calendar.url, {}, 12000);
-                if (!response.ok) return [];
+                const sep = calendar.url.includes("?") ? "&" : "?";
+                const response = await fetchWithTimeout(`${calendar.url}${sep}_t=${Date.now()}`, {}, 12000);
+                if (!response.ok) return { room: calendar.name, items: [], resolved: false, liveFresh: false };
                 const text = await response.text();
-                return parseICS(text, calendar.name);
+                if (!text || !text.includes("BEGIN:VCALENDAR")) {
+                    return { room: calendar.name, items: [], resolved: false, liveFresh: false };
+                }
+                const xCache = String(response.headers.get("X-Cache") || "").toUpperCase();
+                const liveFresh = !xCache || xCache === "HIT" || xCache === "REFRESH";
+                return {
+                    room: calendar.name,
+                    items: parseICS(text, calendar.name),
+                    resolved: true,
+                    liveFresh,
+                };
             } catch (e) {
-                console.warn("Erro ou atraso extremo ao carregar " + calendar.name + ". A ignorar este calendário por agora.");
-                return [];
+                console.warn("Erro ou atraso extremo ao carregar " + calendar.name + ". A usar backup local/Hostkit.");
+                return { room: calendar.name, items: [], resolved: false, liveFresh: false };
             }
         });
-        const [_, __, results] = await Promise.all([historyPromise, hostkitPromise, Promise.all(calendarPromises)]);
-        globalReservations = results.flat();
-        syncPersistentStayHistory(globalReservations);
-        syncCleaningPlan();
+        const [_, __, icalCacheData, perRoomResults] = await Promise.all([
+            historyPromise,
+            hostkitPromise,
+            icalCachePromise,
+            Promise.all(calendarPromises),
+        ]);
+
+        const prunableRooms = new Set();
+        const combined = [];
+        const cutoffDate = addDays(new Date(), -7);
+        cutoffDate.setHours(0, 0, 0, 0);
+        const cutoffKey = formatDateKey(cutoffDate);
+
+        perRoomResults.forEach(entry => {
+            if (entry.resolved) {
+                combined.push(...entry.items);
+                if (entry.liveFresh) prunableRooms.add(entry.room);
+                return;
+            }
+            const cachedList = icalCacheData && icalCacheData.rooms && icalCacheData.rooms[entry.room];
+            if (Array.isArray(cachedList) && cachedList.length > 0) {
+                cachedList.forEach(ev => {
+                    if (!ev || !ev.checkIn || !ev.checkOut) return;
+                    const ci = parseDateKey(ev.checkIn);
+                    const co = parseDateKey(ev.checkOut);
+                    if (co > ci) {
+                        combined.push({
+                            room: entry.room,
+                            checkIn: ci,
+                            checkOut: co,
+                            code: ev.code || "",
+                            phone: ev.phone || "",
+                            summary: ev.summary || "Reserved",
+                        });
+                    }
+                });
+                return;
+            }
+            if (hostkitSnapshot && Array.isArray(hostkitSnapshot.reservations)) {
+                hostkitSnapshot.reservations.forEach(r => {
+                    if (!r || r.property_name !== entry.room || !r.check_in || !r.check_out) return;
+                    if (r.check_out < cutoffKey) return;
+                    const ci = parseDateKey(r.check_in);
+                    const co = parseDateKey(r.check_out);
+                    if (co > ci) {
+                        combined.push({
+                            room: entry.room,
+                            checkIn: ci,
+                            checkOut: co,
+                            code: r.rcode || "",
+                            phone: "",
+                            summary: "Reserved",
+                        });
+                    }
+                });
+            }
+        });
+
+        hkLivePrunableRooms = prunableRooms;
+        globalReservations = combined;
+        syncPersistentStayHistory(globalReservations, prunableRooms);
+        syncCleaningPlan(prunableRooms);
         renderCurrentView();
     } catch (err) {
         result.innerHTML = `<p style="color: red; font-weight: bold;">Erro geral: ${err.message}</p>`;
@@ -2369,7 +2442,7 @@ function parseICS(text, roomName) {
     return r;
 }
 
-function syncPersistentStayHistory(liveReservations) {
+function syncPersistentStayHistory(liveReservations, prunableRooms = null) {
     if (!cloudHistory["_stay_history"] || typeof cloudHistory["_stay_history"] !== 'object') {
         cloudHistory["_stay_history"] = {};
     }
@@ -2399,15 +2472,19 @@ function syncPersistentStayHistory(liveReservations) {
         });
     }
 
-    // Se uma reserva futura já não vier no feed do Airbnb, foi cancelada!
-    Object.keys(store).forEach(k => {
-        const item = store[k];
-        if (item && item.checkIn && item.checkIn >= todayKey) {
-            if (!activeKeys.has(k)) {
-                delete store[k];
+    // Só apaga reservas futuras se o feed ao vivo desse alojamento respondeu sem erro e sem apagão global!
+    const minMajority = Math.ceil(calendars.length * 0.5);
+    const canPruneAny = prunableRooms instanceof Set && prunableRooms.size >= minMajority && Array.isArray(liveReservations) && liveReservations.length > 0;
+    if (canPruneAny) {
+        Object.keys(store).forEach(k => {
+            const item = store[k];
+            if (item && item.room && prunableRooms.has(item.room) && item.checkIn && item.checkIn >= todayKey) {
+                if (!activeKeys.has(k)) {
+                    delete store[k];
+                }
             }
-        }
-    });
+        });
+    }
 
     try { localStorage.setItem("al_cloud_history_backup", JSON.stringify(cloudHistory)); } catch(e) {}
     if (historyLoadedOk) {
@@ -2511,12 +2588,17 @@ function getCleaningInfo(reservation, allReservations) {
     };
 }
 
-function syncCleaningPlan() {
+function syncCleaningPlan(prunableRooms = hkLivePrunableRooms) {
     try {
         let today = new Date();
         today.setHours(0,0,0,0);
         const todayStr = formatDateKey(today);
         let hasChanges = false;
+        const canVerifyRoom = (roomName) => (
+            prunableRooms instanceof Set
+            && prunableRooms.size >= Math.ceil(calendars.length * 0.5)
+            && prunableRooms.has(roomName)
+        );
 
         if (!cloudHistory["_plan"] || typeof cloudHistory["_plan"] !== 'object') {
             cloudHistory["_plan"] = {};
@@ -2622,6 +2704,9 @@ function syncCleaningPlan() {
 
             if (cleanDate >= today) {
                 if (!activeCleanings[key]) {
+                    if (!canVerifyRoom(existing.room)) {
+                        return;
+                    }
                     const checkinDate = existing.checkinKey ? parseDateKey(existing.checkinKey) : null;
                     const checkoutDate = existing.checkoutKey ? parseDateKey(existing.checkoutKey) : null;
 

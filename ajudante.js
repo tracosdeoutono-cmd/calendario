@@ -791,7 +791,8 @@ function formatDateKey(date) {
 function parseICS(text, roomName) {
     const r = [];
     if (!text || !text.includes("BEGIN:VEVENT")) return r;
-    for (const event of text.split("BEGIN:VEVENT")) {
+    const unfolded = String(text).replace(/\r?\n[ \t]/g, "");
+    for (const event of unfolded.split("BEGIN:VEVENT")) {
         const summary = event.match(/SUMMARY:(.*)/i);
         if (summary && /not available|unavailable|blocked|indispon/i.test(summary[1].trim())) {
             continue;
@@ -2094,19 +2095,72 @@ async function loadCalendars() {
 
     try {
         const historyPromise = fetchCloudHistory();
+        const icalCachePromise = fetchWithTimeout(`ical-cache.json?_t=${Date.now()}`, {}, 6000)
+            .then(r => (r.ok ? r.json() : null))
+            .catch(() => null);
+        const hostkitPromise = fetchWithTimeout(`hostkit-data.json?_t=${Date.now()}`, {}, 6000)
+            .then(r => (r.ok ? r.json() : null))
+            .catch(() => null);
         const calendarPromises = calendars.map(async (calendar) => {
             try {
-                const response = await fetchWithTimeout(calendar.url, {}, 12000);
-                if (!response.ok) return [];
+                const sep = calendar.url.includes("?") ? "&" : "?";
+                const response = await fetchWithTimeout(`${calendar.url}${sep}_t=${Date.now()}`, {}, 12000);
+                if (!response.ok) return { room: calendar.name, items: [], resolved: false };
                 const text = await response.text();
-                return parseICS(text, calendar.name);
+                if (!text || !text.includes("BEGIN:VCALENDAR")) {
+                    return { room: calendar.name, items: [], resolved: false };
+                }
+                return { room: calendar.name, items: parseICS(text, calendar.name), resolved: true };
             } catch (e) {
-                return [];
+                return { room: calendar.name, items: [], resolved: false };
             }
         });
 
-        const [_, results] = await Promise.all([historyPromise, Promise.all(calendarPromises)]);
-        globalReservations = results.flat();
+        const [_, icalCacheData, hostkitSnap, perRoomResults] = await Promise.all([
+            historyPromise,
+            icalCachePromise,
+            hostkitPromise,
+            Promise.all(calendarPromises),
+        ]);
+        const cutoffKey = formatDateKey(new Date(Date.now() - 7 * 86400000));
+        const combined = [];
+        perRoomResults.forEach(entry => {
+            if (entry.resolved) {
+                combined.push(...entry.items);
+                return;
+            }
+            const cachedList = icalCacheData && icalCacheData.rooms && icalCacheData.rooms[entry.room];
+            if (Array.isArray(cachedList) && cachedList.length > 0) {
+                cachedList.forEach(ev => {
+                    if (!ev || !ev.checkIn || !ev.checkOut) return;
+                    const ci = parseDateKey(ev.checkIn);
+                    const co = parseDateKey(ev.checkOut);
+                    if (co > ci) combined.push({ room: entry.room, checkIn: ci, checkOut: co });
+                });
+                return;
+            }
+            if (hostkitSnap && Array.isArray(hostkitSnap.reservations)) {
+                let addedHk = 0;
+                hostkitSnap.reservations.forEach(r => {
+                    if (!r || r.property_name !== entry.room || !r.check_in || !r.check_out) return;
+                    if (r.check_out < cutoffKey) return;
+                    const ci = parseDateKey(r.check_in);
+                    const co = parseDateKey(r.check_out);
+                    if (co > ci) { combined.push({ room: entry.room, checkIn: ci, checkOut: co }); addedHk++; }
+                });
+                if (addedHk > 0) return;
+            }
+            if (cloudHistory && cloudHistory["_stay_history"] && typeof cloudHistory["_stay_history"] === "object") {
+                Object.values(cloudHistory["_stay_history"]).forEach(st => {
+                    if (!st || st.room !== entry.room || !st.checkIn || !st.checkOut) return;
+                    if (st.checkOut < cutoffKey) return;
+                    const ci = parseDateKey(st.checkIn);
+                    const co = parseDateKey(st.checkOut);
+                    if (co > ci) combined.push({ room: entry.room, checkIn: ci, checkOut: co });
+                });
+            }
+        });
+        globalReservations = combined;
         showWorkerView();
     } catch (err) {
         result.innerHTML = `<p style="color: red; font-weight: bold;">Erro: ${err.message}</p>`;

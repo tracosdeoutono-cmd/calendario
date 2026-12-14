@@ -1,0 +1,606 @@
+{
+  "updated_at": "2026-12-14T21:47:25.630449+00:00",
+  "source": "hostkit-fallback-seed",
+  "rooms": {
+    "Achada 4": [
+      {
+        "room": "Achada 4",
+        "checkIn": "2026-12-02",
+        "checkOut": "2026-12-05",
+        "code": "HMJXMSSR8E",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Achada 4",
+        "checkIn": "2026-12-05",
+        "checkOut": "2026-12-07",
+        "code": "HMEQQMNZY8",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Achada 4",
+        "checkIn": "2026-12-07",
+        "checkOut": "2026-12-11",
+        "code": "HM3F28EPR8",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Achada 4",
+        "checkIn": "2026-12-11",
+        "checkOut": "2026-12-14",
+        "code": "HM5CWSRZWB",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Achada 4",
+        "checkIn": "2026-12-16",
+        "checkOut": "2027-01-16",
+        "code": "HM4QDQFPHK",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Achada 4",
+        "checkIn": "2027-01-19",
+        "checkOut": "2027-01-25",
+        "code": "HM3MJW9K5P",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Achada 4",
+        "checkIn": "2027-02-25",
+        "checkOut": "2027-03-01",
+        "code": "HMJNFDBXMK",
+        "phone": "",
+        "summary": "Reserved"
+      }
+    ],
+    "Achada 6": [
+      {
+        "room": "Achada 6",
+        "checkIn": "2026-12-02",
+        "checkOut": "2026-12-06",
+        "code": "HMZYPCQF4Z",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Achada 6",
+        "checkIn": "2026-12-07",
+        "checkOut": "2026-12-11",
+        "code": "HMPBHJK5S9",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Achada 6",
+        "checkIn": "2026-12-11",
+        "checkOut": "2026-12-14",
+        "code": "HMZN38AXDC",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Achada 6",
+        "checkIn": "2026-12-15",
+        "checkOut": "2026-12-19",
+        "code": "HMHNNW5Z2K",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Achada 6",
+        "checkIn": "2026-12-19",
+        "checkOut": "2026-12-22",
+        "code": "HMSZF334N8",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Achada 6",
+        "checkIn": "2026-12-31",
+        "checkOut": "2027-01-04",
+        "code": "HMYYN29AFY",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Achada 6",
+        "checkIn": "2027-01-07",
+        "checkOut": "2027-01-10",
+        "code": "HMY2MK4WPA",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Achada 6",
+        "checkIn": "2027-01-11",
+        "checkOut": "2027-01-18",
+        "code": "HMXD5ZDP8R",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Achada 6",
+        "checkIn": "2027-01-18",
+        "checkOut": "2027-01-23",
+        "code": "HMSTZKRCFS",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Achada 6",
+        "checkIn": "2027-01-29",
+        "checkOut": "2027-02-05",
+        "code": "HM5CNW3PFF",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Achada 6",
+        "checkIn": "2027-02-22",
+        "checkOut": "2027-02-26",
+        "code": "HMDFYWQW9A",
+        "phone": "",
+        "summary": "Reserved"
+      }
+    ],
+    "Impasse 2": [
+      {
+        "room": "Impasse 2",
+        "checkIn": "2026-11-28",
+        "checkOut": "2026-12-05",
+        "code": "HM3W849F42",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Impasse 2",
+        "checkIn": "2026-12-11",
+        "checkOut": "2026-12-15",
+        "code": "HMZBTWYBET",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Impasse 2",
+        "checkIn": "2026-12-15",
+        "checkOut": "2026-12-22",
+        "code": "HM25DP4KEQ",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Impasse 2",
+        "checkIn": "2026-12-28",
+        "checkOut": "2027-01-02",
+        "code": "HM9E2C2ARN",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Impasse 2",
+        "checkIn": "2027-01-06",
+        "checkOut": "2027-02-03",
+        "code": "HMWEB4MH2W",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Impasse 2",
+        "checkIn": "2027-02-16",
+        "checkOut": "2027-02-21",
+        "code": "HMS53KX8SX",
+        "phone": "",
+        "summary": "Reserved"
+      }
+    ],
+    "Vizinho 1": [
+      {
+        "room": "Vizinho 1",
+        "checkIn": "2026-11-24",
+        "checkOut": "2026-12-03",
+        "code": "HMEX5WYYYF",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Vizinho 1",
+        "checkIn": "2026-12-11",
+        "checkOut": "2026-12-15",
+        "code": "HM9RFMEJXF",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Vizinho 1",
+        "checkIn": "2026-12-16",
+        "checkOut": "2026-12-19",
+        "code": "HMPRB2934M",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Vizinho 1",
+        "checkIn": "2026-12-26",
+        "checkOut": "2027-01-02",
+        "code": "HMPR58PQ42",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Vizinho 1",
+        "checkIn": "2027-01-05",
+        "checkOut": "2027-01-13",
+        "code": "HMQBRPBX9E",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Vizinho 1",
+        "checkIn": "2027-01-28",
+        "checkOut": "2027-02-01",
+        "code": "HM4TRA5NYW",
+        "phone": "",
+        "summary": "Reserved"
+      }
+    ],
+    "Impasse 3": [
+      {
+        "room": "Impasse 3",
+        "checkIn": "2026-11-30",
+        "checkOut": "2026-12-04",
+        "code": "HM485XFPTT",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Impasse 3",
+        "checkIn": "2026-12-12",
+        "checkOut": "2026-12-20",
+        "code": "HMY5SNZRRP",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Impasse 3",
+        "checkIn": "2026-12-30",
+        "checkOut": "2027-01-02",
+        "code": "HMKE3MPN23",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Impasse 3",
+        "checkIn": "2027-01-20",
+        "checkOut": "2027-01-27",
+        "code": "HM9S892HBR",
+        "phone": "",
+        "summary": "Reserved"
+      }
+    ],
+    "Achada 5": [
+      {
+        "room": "Achada 5",
+        "checkIn": "2026-12-01",
+        "checkOut": "2026-12-05",
+        "code": "HMC99C29Q5",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Achada 5",
+        "checkIn": "2026-12-05",
+        "checkOut": "2026-12-08",
+        "code": "HME3C2RQSA",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Achada 5",
+        "checkIn": "2026-12-10",
+        "checkOut": "2026-12-13",
+        "code": "HMXX3HCJJ5",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Achada 5",
+        "checkIn": "2026-12-15",
+        "checkOut": "2026-12-22",
+        "code": "HMBM32ZKTH",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Achada 5",
+        "checkIn": "2026-12-29",
+        "checkOut": "2027-01-01",
+        "code": "HMPKCR5QYW",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Achada 5",
+        "checkIn": "2027-01-11",
+        "checkOut": "2027-01-17",
+        "code": "HMR8CEPBSW",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Achada 5",
+        "checkIn": "2027-01-18",
+        "checkOut": "2027-01-27",
+        "code": "HMQAY8NKDK",
+        "phone": "",
+        "summary": "Reserved"
+      }
+    ],
+    "Achada 2": [
+      {
+        "room": "Achada 2",
+        "checkIn": "2026-11-30",
+        "checkOut": "2026-12-06",
+        "code": "HMQXEDK9SK",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Achada 2",
+        "checkIn": "2026-12-09",
+        "checkOut": "2026-12-14",
+        "code": "HM2JSWB435",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Achada 2",
+        "checkIn": "2026-12-14",
+        "checkOut": "2026-12-21",
+        "code": "HMTPM4M3ET",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Achada 2",
+        "checkIn": "2026-12-21",
+        "checkOut": "2026-12-28",
+        "code": "HM4NX9YADS",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Achada 2",
+        "checkIn": "2026-12-28",
+        "checkOut": "2027-01-03",
+        "code": "HMZ9BQDP8Z",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Achada 2",
+        "checkIn": "2026-12-30",
+        "checkOut": "2027-01-11",
+        "code": "HMCHTBJM3N",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Achada 2",
+        "checkIn": "2027-01-07",
+        "checkOut": "2027-01-11",
+        "code": "HMETFRRXDE",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Achada 2",
+        "checkIn": "2027-01-15",
+        "checkOut": "2027-01-22",
+        "code": "HMTQEWWHSR",
+        "phone": "",
+        "summary": "Reserved"
+      }
+    ],
+    "Vizinho 2": [
+      {
+        "room": "Vizinho 2",
+        "checkIn": "2026-11-23",
+        "checkOut": "2026-12-04",
+        "code": "HMZJTTYEES",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Vizinho 2",
+        "checkIn": "2026-12-08",
+        "checkOut": "2026-12-12",
+        "code": "HM9Q4F2KHS",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Vizinho 2",
+        "checkIn": "2026-12-15",
+        "checkOut": "2026-12-18",
+        "code": "HM5QQXXSZ3",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Vizinho 2",
+        "checkIn": "2026-12-18",
+        "checkOut": "2026-12-22",
+        "code": "HMZ98ZNH9B",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Vizinho 2",
+        "checkIn": "2026-12-31",
+        "checkOut": "2027-01-09",
+        "code": "HM5FEX4BBX",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Vizinho 2",
+        "checkIn": "2027-01-09",
+        "checkOut": "2027-01-23",
+        "code": "HMD8YARB2P",
+        "phone": "",
+        "summary": "Reserved"
+      }
+    ],
+    "Vizinho 3": [
+      {
+        "room": "Vizinho 3",
+        "checkIn": "2026-11-30",
+        "checkOut": "2026-12-07",
+        "code": "HMS2SBDANF",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Vizinho 3",
+        "checkIn": "2026-12-11",
+        "checkOut": "2026-12-15",
+        "code": "HM8ARQRMQR",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Vizinho 3",
+        "checkIn": "2026-12-15",
+        "checkOut": "2026-12-22",
+        "code": "HMMCJKBJZF",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Vizinho 3",
+        "checkIn": "2026-12-30",
+        "checkOut": "2027-01-11",
+        "code": "HMP2F252D5",
+        "phone": "",
+        "summary": "Reserved"
+      }
+    ],
+    "Achada 3": [
+      {
+        "room": "Achada 3",
+        "checkIn": "2026-12-01",
+        "checkOut": "2026-12-04",
+        "code": "HM4WYMYZRA",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Achada 3",
+        "checkIn": "2026-12-04",
+        "checkOut": "2026-12-11",
+        "code": "HMZCNJNNW8",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Achada 3",
+        "checkIn": "2026-12-11",
+        "checkOut": "2026-12-12",
+        "code": "HMPJAYRDNA",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Achada 3",
+        "checkIn": "2026-12-15",
+        "checkOut": "2026-12-18",
+        "code": "HMDDZMEESZ",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Achada 3",
+        "checkIn": "2026-12-29",
+        "checkOut": "2027-01-02",
+        "code": "HMW4Z5RQC4",
+        "phone": "",
+        "summary": "Reserved"
+      }
+    ],
+    "Achada 1": [
+      {
+        "room": "Achada 1",
+        "checkIn": "2026-11-28",
+        "checkOut": "2026-12-10",
+        "code": "HMS5PABPDH",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Achada 1",
+        "checkIn": "2026-12-11",
+        "checkOut": "2026-12-14",
+        "code": "HMC3STBRST",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Achada 1",
+        "checkIn": "2026-12-22",
+        "checkOut": "2026-12-25",
+        "code": "HMZANTS5DE",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Achada 1",
+        "checkIn": "2026-12-29",
+        "checkOut": "2027-01-03",
+        "code": "HMWNR4MSTX",
+        "phone": "",
+        "summary": "Reserved"
+      }
+    ],
+    "Impasse 4": [
+      {
+        "room": "Impasse 4",
+        "checkIn": "2026-11-28",
+        "checkOut": "2026-12-01",
+        "code": "HMMPPCJH3J",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Impasse 4",
+        "checkIn": "2026-12-01",
+        "checkOut": "2026-12-04",
+        "code": "HMBWPRZKTK",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Impasse 4",
+        "checkIn": "2026-12-11",
+        "checkOut": "2026-12-12",
+        "code": "HMN4RSKHYC",
+        "phone": "",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Impasse 4",
+        "checkIn": "2026-12-12",
+        "checkOut": "2026-12-19",
+        "code": "HMR59PFHD9",
+        "phone": "",
+        "summary": "Reserved"
+      }
+    ]
+  }
+}
