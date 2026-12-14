@@ -1,18 +1,18 @@
 {
-  "generated_at_lisbon": "2026-12-14 11:16",
+  "generated_at_lisbon": "2026-12-14 11:59",
   "lookback_start": "2025-12-19",
   "lookback_end": "2028-06-06",
   "email_window_days": 30,
   "min_email_age_minutes": 60,
   "summary": {
-    "total_reservations": 436,
+    "total_reservations": 437,
     "invoiced_count": 382,
-    "pending_invoice_count": 54,
-    "total_net_amount": "141056.27",
-    "total_host_commission": "20160.06",
+    "pending_invoice_count": 55,
+    "total_net_amount": "141352.16",
+    "total_host_commission": "20214.34",
     "total_invoiced_value": "139315.30",
-    "total_pending_invoice_gross": "22118.03",
-    "emails_detected": 18
+    "total_pending_invoice_gross": "22468.20",
+    "emails_detected": 19
   },
   "reservations": [
     {
@@ -869,6 +869,29 @@
         "2026-12": {
           "nights": 3,
           "net": "114.07"
+        }
+      }
+    },
+    {
+      "apid": 15492,
+      "property_name": "Impasse 2",
+      "rcode": "HM25DP4KEQ",
+      "guest_name": "Hannes W.",
+      "check_in": "2026-12-15",
+      "check_out": "2026-12-22",
+      "nights": 7,
+      "provider": "airbnb",
+      "net_amount": "295.89",
+      "host_commission": "54.28",
+      "gross_amount": "350.17",
+      "cleaning_fee": "0.00",
+      "invoiced": false,
+      "invoiced_value": null,
+      "archived": false,
+      "month_splits": {
+        "2026-12": {
+          "nights": 7,
+          "net": "295.89"
         }
       }
     },
@@ -10310,6 +10333,22 @@
   ],
   "emails": [
     {
+      "received_at_lisbon": "2026-12-14 11:58",
+      "event_type": "confirmed",
+      "rcode": "HM25DP4KEQ",
+      "property_name": "Impasse 2",
+      "airbnb_name": "Skyline Stay with Double Bed and Gym",
+      "guest_name": "Hannes W.",
+      "check_in": "2026-12-15",
+      "check_out": "2026-12-22",
+      "email_net_amount": "295.89",
+      "email_commission": "54.28",
+      "sync_status": "Na Hostkit",
+      "in_hostkit": true,
+      "invoiced": false,
+      "invoiced_value": null
+    },
+    {
       "received_at_lisbon": "2026-12-14 11:14",
       "event_type": "cancelled",
       "rcode": "HM9ZEFEQZR",
@@ -10671,10 +10710,10 @@
     },
     {
       "month": "2026-12",
-      "nights": 214,
-      "reservation_touches": 52,
-      "net_amount": "12111.16",
-      "avg_net_per_night": "56.59"
+      "nights": 221,
+      "reservation_touches": 53,
+      "net_amount": "12407.05",
+      "avg_net_per_night": "56.14"
     },
     {
       "month": "2027-01",
@@ -10695,10 +10734,10 @@
     {
       "apid": 15492,
       "property_name": "Impasse 2",
-      "nights": 287,
-      "reservation_count": 51,
-      "net_amount": "19115.44",
-      "avg_net_per_night": "66.60"
+      "nights": 294,
+      "reservation_count": 52,
+      "net_amount": "19411.33",
+      "avg_net_per_night": "66.02"
     },
     {
       "apid": 15493,
