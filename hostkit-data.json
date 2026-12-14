@@ -1,5 +1,5 @@
 {
-  "generated_at_lisbon": "2026-12-14 09:24",
+  "generated_at_lisbon": "2026-12-14 10:12",
   "lookback_start": "2025-12-19",
   "lookback_end": "2028-06-06",
   "email_window_days": 30,
@@ -8,10 +8,10 @@
     "total_reservations": 437,
     "invoiced_count": 382,
     "pending_invoice_count": 55,
-    "total_net_amount": "141466.94",
-    "total_host_commission": "20235.39",
+    "total_net_amount": "141410.33",
+    "total_host_commission": "20225.00",
     "total_invoiced_value": "139315.30",
-    "total_pending_invoice_gross": "22604.03",
+    "total_pending_invoice_gross": "22537.03",
     "emails_detected": 17
   },
   "reservations": [
@@ -900,6 +900,29 @@
       }
     },
     {
+      "apid": 22237,
+      "property_name": "Achada 6",
+      "rcode": "HMHNNW5Z2K",
+      "guest_name": "Leo Z.",
+      "check_in": "2026-12-15",
+      "check_out": "2026-12-19",
+      "nights": 4,
+      "provider": "airbnb",
+      "net_amount": "219.70",
+      "host_commission": "40.30",
+      "gross_amount": "260.00",
+      "cleaning_fee": "0.00",
+      "invoiced": false,
+      "invoiced_value": null,
+      "archived": false,
+      "month_splits": {
+        "2026-12": {
+          "nights": 4,
+          "net": "219.70"
+        }
+      }
+    },
+    {
       "apid": 22232,
       "property_name": "Achada 5",
       "rcode": "HMBM32ZKTH",
@@ -919,29 +942,6 @@
         "2026-12": {
           "nights": 7,
           "net": "366.93"
-        }
-      }
-    },
-    {
-      "apid": 22237,
-      "property_name": "Achada 6",
-      "rcode": "HMHNNW5Z2K",
-      "guest_name": "Leo Z.",
-      "check_in": "2026-12-14",
-      "check_out": "2026-12-19",
-      "nights": 5,
-      "provider": "airbnb",
-      "net_amount": "276.31",
-      "host_commission": "50.69",
-      "gross_amount": "327.00",
-      "cleaning_fee": "0.00",
-      "invoiced": false,
-      "invoiced_value": null,
-      "archived": false,
-      "month_splits": {
-        "2026-12": {
-          "nights": 5,
-          "net": "276.31"
         }
       }
     },
@@ -10682,9 +10682,9 @@
     },
     {
       "month": "2026-12",
-      "nights": 216,
+      "nights": 215,
       "reservation_touches": 53,
-      "net_amount": "12285.79",
+      "net_amount": "12229.18",
       "avg_net_per_night": "56.88"
     },
     {
@@ -10730,10 +10730,10 @@
     {
       "apid": 22237,
       "property_name": "Achada 6",
-      "nights": 160,
+      "nights": 159,
       "reservation_count": 38,
-      "net_amount": "12008.94",
-      "avg_net_per_night": "75.06"
+      "net_amount": "11952.33",
+      "avg_net_per_night": "75.17"
     },
     {
       "apid": 20737,
