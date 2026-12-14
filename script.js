@@ -6398,6 +6398,7 @@ function hkBuildTimelineIndex() {
 function hkVerifyTimelineReservation(r, hkIndex) {
     const ciStr = formatDateKey(r.checkIn);
     const coStr = formatDateKey(r.checkOut);
+    const calNights = Math.max(1, Math.round((r.checkOut.getTime() - r.checkIn.getTime()) / (1000 * 60 * 60 * 24)));
     const code = String(r.code || "").trim().toUpperCase();
     const fallbackName = (r.summary && r.summary !== "Reserved")
         ? r.summary
@@ -6416,6 +6417,7 @@ function hkVerifyTimelineReservation(r, hkIndex) {
             invoiced: null,
             invoicedValue: null,
             hkDetail: "Snapshot do Hostkit ainda a carregar ou indisponível.",
+            hkDiffs: [],
             hkSnapshotAt: ""
         };
     }
@@ -6436,7 +6438,8 @@ function hkVerifyTimelineReservation(r, hkIndex) {
         const hkCode = String(hk.rcode || code || "").trim().toUpperCase();
         const rawGuest = String(hk.guest_name || "").trim();
         const isUnknownGuest = !rawGuest || /^unknown/i.test(rawGuest) || rawGuest === "-";
-        const guestName = !isUnknownGuest ? rawGuest : fallbackName;
+        const emailGuest = email && email.guest_name && email.guest_name !== "-" ? String(email.guest_name).trim() : "";
+        const guestName = !isUnknownGuest ? rawGuest : (emailGuest || fallbackName);
 
         const netVal = hk.net_amount != null && hk.net_amount !== "" ? Number(hk.net_amount) : null;
         const commVal = hk.host_commission != null && hk.host_commission !== "" ? Number(hk.host_commission) : null;
@@ -6444,20 +6447,77 @@ function hkVerifyTimelineReservation(r, hkIndex) {
             ? Number(hk.gross_amount)
             : (netVal != null && commVal != null ? hkRound2(netVal + commVal) : netVal);
 
+        const parseUtcDay = s => {
+            const p = String(s || "").split("-").map(Number);
+            return (p.length === 3 && p.every(n => !Number.isNaN(n))) ? Date.UTC(p[0], p[1] - 1, p[2]) : NaN;
+        };
+        const hkDateNights = (parseUtcDay(hk.check_out) - parseUtcDay(hk.check_in)) / 86400000;
+        const hkNights = hk.nights != null ? Number(hk.nights) : (!Number.isNaN(hkDateNights) ? Math.max(1, Math.round(hkDateNights)) : calNights);
+
         const hasValidValue = (netVal != null && netVal > 0) || (grossVal != null && grossVal > 0);
         const sameRoom = !hk.property_name || hk.property_name === r.room;
-        const sameDates = hk.check_in === ciStr && hk.check_out === coStr;
+        const sameCheckIn = !hk.check_in || hk.check_in === ciStr;
+        const sameCheckOut = !hk.check_out || hk.check_out === coStr;
+        const sameDates = sameCheckIn && sameCheckOut;
+        const sameCode = !code || !hkCode || code === hkCode;
 
         const diffs = [];
-        if (!sameRoom) diffs.push(`Alojamento Hostkit: ${hk.property_name}`);
-        if (!sameDates) diffs.push(`Datas Hostkit: ${hk.check_in} → ${hk.check_out}`);
-        if (isUnknownGuest) diffs.push("Hóspede por preencher (unknown)");
-        if (!hasValidValue) diffs.push("Valor a 0,00 € no Hostkit");
+        const hkDiffs = [];
+        const addDiff = (summaryText, field, calendarVal, hostkitVal) => {
+            diffs.push(summaryText);
+            hkDiffs.push({
+                field,
+                calendarVal: String(calendarVal == null || calendarVal === "" ? "—" : calendarVal),
+                hostkitVal: String(hostkitVal == null || hostkitVal === "" ? "—" : hostkitVal),
+            });
+        };
+
+        if (!sameRoom) addDiff(`Alojamento Hostkit: ${hk.property_name}`, "Quarto", r.room || "—", hk.property_name || "—");
+        if (!sameCheckIn) addDiff(`Check-in Hostkit: ${hk.check_in}`, "Check-in", ciStr, hk.check_in || "—");
+        if (!sameCheckOut) addDiff(`Check-out Hostkit: ${hk.check_out}`, "Check-out", coStr, hk.check_out || "—");
+        if (hkNights !== calNights) addDiff(`Duração Hostkit: ${hkNights}n`, "Duração", `${calNights} noite(s)`, `${hkNights} noite(s)`);
+        if (!sameCode) addDiff(`Código Hostkit: ${hkCode}`, "Código", code, hkCode);
+        if (isUnknownGuest) {
+            const expectedGuest = emailGuest || (r.summary && r.summary !== "Reserved" ? r.summary : (hkCode ? `Airbnb ${hkCode}` : "Reserva"));
+            addDiff("Hóspede por preencher (unknown)", "Hóspede", expectedGuest, rawGuest || "(vazio)");
+        }
+        if (!hasValidValue) {
+            const emailNetVal = email && email.email_net_amount != null && email.email_net_amount !== "" ? Number(email.email_net_amount) : null;
+            const calPriceLabel = (emailNetVal != null && emailNetVal > 0)
+                ? `${hkFormatEur(emailNetVal)} (email)`
+                : "Sem valor no iCal";
+            addDiff("Valor a 0,00 € no Hostkit", "Valor Líquido", calPriceLabel, netVal != null ? hkFormatEur(netVal) : "—");
+        }
+
+        const isPendingEmailAlt = Boolean(email && email.event_type === "altered" && !/atualizada/i.test(String(email.sync_status || "")));
+        if (isPendingEmailAlt) {
+            const emailInfoParts = [];
+            if (email.check_in && email.check_in !== "-" && email.check_out && email.check_out !== "-") {
+                emailInfoParts.push(`${email.check_in} → ${email.check_out}`);
+            }
+            if (email.email_net_amount != null && Number(email.email_net_amount) > 0) {
+                emailInfoParts.push(hkFormatEur(Number(email.email_net_amount)));
+            }
+            addDiff(
+                `Email: ${email.sync_status || "Alteração pendente"}`,
+                "Alteração (Email)",
+                emailInfoParts.length ? emailInfoParts.join(" · ") : (email.sync_status || "Alteração recebida"),
+                `HK: ${hk.check_in || "-"} → ${hk.check_out || "-"}${netVal != null ? ` · ${hkFormatEur(netVal)}` : ""}`
+            );
+        }
+
+        const isEmailCancelled = Boolean(email && (email.event_type === "cancelled" || /cancelad/i.test(String(email.sync_status || ""))));
+        if (isEmailCancelled) {
+            addDiff("Email indica cancelamento", "Estado (Email)", "Cancelada no email", "Ainda ativa no Hostkit");
+        }
 
         const isExact = diffs.length === 0;
         let barBadgeText = "";
         if (!isExact) {
-            barBadgeText = (!sameRoom || !sameDates) ? "Dif. HK" : "HK s/ valor";
+            if (!sameRoom || !sameDates || !sameCode) barBadgeText = "Dif. HK";
+            else if (isEmailCancelled || isPendingEmailAlt) barBadgeText = "Alt. HK";
+            else if (!hasValidValue) barBadgeText = "HK s/ valor";
+            else barBadgeText = "Inc. HK";
         }
 
         return {
@@ -6474,6 +6534,7 @@ function hkVerifyTimelineReservation(r, hkIndex) {
             hkDetail: isExact
                 ? "Confirmado no Hostkit com o mesmo quarto, datas e valor."
                 : diffs.join(" · "),
+            hkDiffs,
             hkSnapshotAt: hkIndex.generatedAt
         };
     }
@@ -6485,6 +6546,21 @@ function hkVerifyTimelineReservation(r, hkIndex) {
         const emailComm = email.email_commission != null && email.email_commission !== "" ? Number(email.email_commission) : null;
         const emailGross = (emailNet != null && emailComm != null) ? hkRound2(emailNet + emailComm) : emailNet;
         const isCancelled = email.event_type === "cancelled" || /cancelad/i.test(String(email.sync_status || ""));
+        const hkDiffs = isCancelled
+            ? [
+                { field: "Estado", calendarVal: `Ativa no calendário (${r.room || "-"})`, hostkitVal: "Cancelada (removida do Hostkit)" },
+                { field: "Datas", calendarVal: `${ciStr} → ${coStr} (${calNights}n)`, hostkitVal: "Sem reserva ativa no Hostkit" }
+            ]
+            : [
+                { field: "Estado", calendarVal: `No calendário (${r.room || "-"})`, hostkitVal: `Falta no Hostkit (${email.sync_status || "pendente"})` },
+                {
+                    field: "Quarto / Datas",
+                    calendarVal: `${r.room || "-"} (${ciStr} → ${coStr})`,
+                    hostkitVal: (email.check_in && email.check_in !== "-" && email.check_out && email.check_out !== "-")
+                        ? `Email: ${email.property_name || r.room} (${email.check_in} → ${email.check_out})`
+                        : "Ainda sem registo no Hostkit"
+                }
+            ];
 
         return {
             status: isCancelled ? "cancelled_email" : "pending_sync",
@@ -6500,8 +6576,36 @@ function hkVerifyTimelineReservation(r, hkIndex) {
             hkDetail: isCancelled
                 ? "Email de cancelamento detetado; não está ativa no Hostkit."
                 : `Email detetado (${email.sync_status || "pendente"}), mas ainda não consta nas reservas do Hostkit.`,
+            hkDiffs,
             hkSnapshotAt: hkIndex.generatedAt
         };
+    }
+
+    const overlapping = (r.room && hkIndex.byRoom[r.room])
+        ? hkIndex.byRoom[r.room].filter(item => item.check_in && item.check_out && item.check_in < coStr && item.check_out > ciStr)
+        : [];
+    const hkDiffs = [
+        {
+            field: "Quarto / Datas",
+            calendarVal: `${r.room || "-"} · ${ciStr} → ${coStr} (${calNights}n)`,
+            hostkitVal: "Não encontrada no Hostkit"
+        }
+    ];
+    if (overlapping.length > 0) {
+        const overlapDesc = overlapping.map(o =>
+            `${o.guest_name || o.rcode || "Reserva"} (${o.check_in} → ${o.check_out}${o.rcode ? `, ${o.rcode}` : ""})`
+        ).join("; ");
+        hkDiffs.push({
+            field: "Sobreposição",
+            calendarVal: `${code || fallbackName} (${ciStr} → ${coStr})`,
+            hostkitVal: overlapDesc
+        });
+    } else {
+        hkDiffs.push({
+            field: `Hostkit (${r.room || "Quarto"})`,
+            calendarVal: "Reserva visível no calendário",
+            hostkitVal: "Sem nenhuma reserva nestas datas"
+        });
     }
 
     return {
@@ -6515,7 +6619,10 @@ function hkVerifyTimelineReservation(r, hkIndex) {
         commission: null,
         invoiced: null,
         invoicedValue: null,
-        hkDetail: "Esta reserva não aparece marcada no Hostkit.",
+        hkDetail: overlapping.length > 0
+            ? "Não aparece marcada com esta reserva no Hostkit, mas há outra reserva sobreposta nesse quarto."
+            : "Esta reserva não aparece marcada no Hostkit.",
+        hkDiffs,
         hkSnapshotAt: hkIndex.generatedAt
     };
 }
@@ -6537,6 +6644,7 @@ window.openTimelineResModal = function(encodedData) {
         const grossEl = document.getElementById('modal-res-gross');
         const invEl = document.getElementById('modal-res-invoiced');
         const bannerEl = document.getElementById('modal-res-hk-banner');
+        const diffsEl = document.getElementById('modal-res-hk-diffs');
         const snapEl = document.getElementById('modal-res-hk-snapshot');
 
         if (netEl) {
@@ -6562,8 +6670,8 @@ window.openTimelineResModal = function(encodedData) {
                 invEl.style.color = '#64748b';
             }
         }
+        const st = data.hkStatus || 'unavailable';
         if (bannerEl) {
-            const st = data.hkStatus || 'unavailable';
             let bg = '#f1f5f9', border = '#cbd5e1', color = '#334155', title = 'ℹ️ Hostkit indisponível';
             if (st === 'exact') {
                 bg = '#ecfdf5'; border = '#10b981'; color = '#065f46';
@@ -6583,6 +6691,39 @@ window.openTimelineResModal = function(encodedData) {
             bannerEl.style.color = color;
             bannerEl.innerHTML = `<div style="font-weight:800; font-size:13px;">${hkEscapeHtml(title)}</div>` +
                 (data.hkDetail ? `<div style="font-size:12px; margin-top:3px; opacity:0.95;">${hkEscapeHtml(data.hkDetail)}</div>` : '');
+        }
+        if (diffsEl) {
+            const diffsList = Array.isArray(data.hkDiffs) ? data.hkDiffs : [];
+            if (diffsList.length > 0 && st !== 'exact' && st !== 'unavailable') {
+                const isRed = (st === 'missing' || st === 'cancelled_email');
+                const diffBg = isRed ? '#fff5f5' : (st === 'pending_sync' ? '#f0f9ff' : '#fffbeb');
+                const diffBorder = isRed ? '#fecaca' : (st === 'pending_sync' ? '#bae6fd' : '#fde68a');
+                const hkAccent = isRed ? '#b91c1c' : (st === 'pending_sync' ? '#1d4ed8' : '#b45309');
+                const rowsHtml = diffsList.map(d => `
+                    <div style="display: grid; grid-template-columns: minmax(72px, 92px) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; padding: 6px 0; border-top: 1px solid rgba(15, 23, 42, 0.08); align-items: start; font-size: 12px;">
+                        <span style="color: #475569; font-weight: 700;">${hkEscapeHtml(d.field)}</span>
+                        <span style="color: #0369a1; font-weight: 600; word-break: break-word;">${hkEscapeHtml(d.calendarVal)}</span>
+                        <span style="color: ${hkAccent}; font-weight: 700; word-break: break-word;">${hkEscapeHtml(d.hostkitVal)}</span>
+                    </div>
+                `).join('');
+                diffsEl.style.background = diffBg;
+                diffsEl.style.border = `1px solid ${diffBorder}`;
+                diffsEl.innerHTML = `
+                    <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; color: ${hkAccent}; margin-bottom: 6px;">
+                        Diferença (Calendário vs Hostkit)
+                    </div>
+                    <div style="display: grid; grid-template-columns: minmax(72px, 92px) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; padding-bottom: 4px; font-size: 10.5px; font-weight: 800; text-transform: uppercase; color: #64748b;">
+                        <span>Campo</span>
+                        <span style="color: #0369a1;">Calendário</span>
+                        <span style="color: ${hkAccent};">Hostkit</span>
+                    </div>
+                    ${rowsHtml}
+                `;
+                diffsEl.style.display = 'block';
+            } else {
+                diffsEl.innerHTML = '';
+                diffsEl.style.display = 'none';
+            }
         }
         if (snapEl) {
             snapEl.textContent = data.hkSnapshotAt ? `Snapshot Hostkit: ${data.hkSnapshotAt}` : '';
@@ -6881,6 +7022,7 @@ function showTimelineCalendarView() {
                                                 invoicedValue: hk.invoicedValue,
                                                 hkStatus: hk.status,
                                                 hkDetail: hk.hkDetail,
+                                                hkDiffs: hk.hkDiffs,
                                                 hkSnapshotAt: hk.hkSnapshotAt
                                             })).replace(/'/g, "%27");
 
@@ -6930,12 +7072,13 @@ function showTimelineCalendarView() {
 
             <!-- MODAL DE DETALHES DA RESERVA -->
             <div id="al-timeline-modal" onclick="if (event.target === this) window.closeTimelineResModal()" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center; padding: 16px;">
-                <div style="background: #ffffff; border-radius: 16px; padding: 24px; max-width: 440px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: 0 10px 40px rgba(0,0,0,0.25); position: relative; font-family: 'Plus Jakarta Sans', sans-serif;">
+                <div style="background: #ffffff; border-radius: 16px; padding: 24px; max-width: 480px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: 0 10px 40px rgba(0,0,0,0.25); position: relative; font-family: 'Plus Jakarta Sans', sans-serif;">
                     <button onclick="window.closeTimelineResModal()" style="position: absolute; top: 16px; right: 16px; background: none; border: none; font-size: 20px; cursor: pointer; color: #94a3b8; font-weight: bold;">✕</button>
                     <div style="font-size: 13px; font-weight: 800; color: #0284c7; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Detalhes da Reserva</div>
                     <h2 id="modal-res-room" style="margin: 0 0 12px 0; font-size: 22px; font-weight: 800; color: #0f172a;">Quarto</h2>
 
-                    <div id="modal-res-hk-banner" style="border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; line-height: 1.35;"></div>
+                    <div id="modal-res-hk-banner" style="border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; line-height: 1.35;"></div>
+                    <div id="modal-res-hk-diffs" style="display: none; border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; line-height: 1.35;"></div>
 
                     <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 10px; font-size: 14px;">
                         <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px;">
