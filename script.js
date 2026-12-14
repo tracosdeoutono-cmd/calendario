@@ -6422,6 +6422,11 @@ function hkVerifyTimelineReservation(r, hkIndex) {
         };
     }
 
+    const parseUtcDay = s => {
+        const p = String(s || "").split("-").map(Number);
+        return (p.length === 3 && p.every(n => !Number.isNaN(n))) ? Date.UTC(p[0], p[1] - 1, p[2]) : NaN;
+    };
+
     let hk = code ? (hkIndex.byCode[code] || null) : null;
     const email = code ? (hkIndex.emailByCode[code] || null) : null;
 
@@ -6430,15 +6435,35 @@ function hkVerifyTimelineReservation(r, hkIndex) {
         const candidates = hkIndex.byRoom[r.room];
         hk = candidates.find(item => item.check_in === ciStr && item.check_out === coStr) || null;
         if (!hk) {
-            hk = candidates.find(item => item.check_in === ciStr || item.check_out === coStr) || null;
+            const ciTs = parseUtcDay(ciStr);
+            const coTs = parseUtcDay(coStr);
+            const scored = candidates
+                .map(item => {
+                    const itemCi = parseUtcDay(item.check_in);
+                    const itemCo = parseUtcDay(item.check_out);
+                    if (Number.isNaN(itemCi) || Number.isNaN(itemCo)) return null;
+                    const overlapDays = Math.max(0, Math.round((Math.min(coTs, itemCo) - Math.max(ciTs, itemCi)) / 86400000));
+                    const sameEdge = item.check_in === ciStr || item.check_out === coStr;
+                    if (!sameEdge && overlapDays <= 0) return null;
+                    const shiftDays = Math.abs(Math.round((ciTs - itemCi) / 86400000)) + Math.abs(Math.round((coTs - itemCo) / 86400000));
+                    return { item, sameEdge, overlapDays, shiftDays };
+                })
+                .filter(Boolean)
+                .sort((a, b) => {
+                    if (a.sameEdge !== b.sameEdge) return a.sameEdge ? -1 : 1;
+                    if (a.overlapDays !== b.overlapDays) return b.overlapDays - a.overlapDays;
+                    return a.shiftDays - b.shiftDays;
+                });
+            hk = scored.length ? scored[0].item : null;
         }
     }
 
     if (hk) {
         const hkCode = String(hk.rcode || code || "").trim().toUpperCase();
+        const hkEmail = email || (hkCode ? (hkIndex.emailByCode[hkCode] || null) : null);
         const rawGuest = String(hk.guest_name || "").trim();
         const isUnknownGuest = !rawGuest || /^unknown/i.test(rawGuest) || rawGuest === "-";
-        const emailGuest = email && email.guest_name && email.guest_name !== "-" ? String(email.guest_name).trim() : "";
+        const emailGuest = hkEmail && hkEmail.guest_name && hkEmail.guest_name !== "-" ? String(hkEmail.guest_name).trim() : "";
         const guestName = !isUnknownGuest ? rawGuest : (emailGuest || fallbackName);
 
         const netVal = hk.net_amount != null && hk.net_amount !== "" ? Number(hk.net_amount) : null;
@@ -6447,10 +6472,6 @@ function hkVerifyTimelineReservation(r, hkIndex) {
             ? Number(hk.gross_amount)
             : (netVal != null && commVal != null ? hkRound2(netVal + commVal) : netVal);
 
-        const parseUtcDay = s => {
-            const p = String(s || "").split("-").map(Number);
-            return (p.length === 3 && p.every(n => !Number.isNaN(n))) ? Date.UTC(p[0], p[1] - 1, p[2]) : NaN;
-        };
         const hkDateNights = (parseUtcDay(hk.check_out) - parseUtcDay(hk.check_in)) / 86400000;
         const hkNights = hk.nights != null ? Number(hk.nights) : (!Number.isNaN(hkDateNights) ? Math.max(1, Math.round(hkDateNights)) : calNights);
 
@@ -6482,31 +6503,31 @@ function hkVerifyTimelineReservation(r, hkIndex) {
             addDiff("Hóspede por preencher (unknown)", "Hóspede", expectedGuest, rawGuest || "(vazio)");
         }
         if (!hasValidValue) {
-            const emailNetVal = email && email.email_net_amount != null && email.email_net_amount !== "" ? Number(email.email_net_amount) : null;
+            const emailNetVal = hkEmail && hkEmail.email_net_amount != null && hkEmail.email_net_amount !== "" ? Number(hkEmail.email_net_amount) : null;
             const calPriceLabel = (emailNetVal != null && emailNetVal > 0)
                 ? `${hkFormatEur(emailNetVal)} (email)`
                 : "Sem valor no iCal";
             addDiff("Valor a 0,00 € no Hostkit", "Valor Líquido", calPriceLabel, netVal != null ? hkFormatEur(netVal) : "—");
         }
 
-        const isPendingEmailAlt = Boolean(email && email.event_type === "altered" && !/atualizada/i.test(String(email.sync_status || "")));
+        const isPendingEmailAlt = Boolean(hkEmail && hkEmail.event_type === "altered" && !/atualizada/i.test(String(hkEmail.sync_status || "")));
         if (isPendingEmailAlt) {
             const emailInfoParts = [];
-            if (email.check_in && email.check_in !== "-" && email.check_out && email.check_out !== "-") {
-                emailInfoParts.push(`${email.check_in} → ${email.check_out}`);
+            if (hkEmail.check_in && hkEmail.check_in !== "-" && hkEmail.check_out && hkEmail.check_out !== "-") {
+                emailInfoParts.push(`${hkEmail.check_in} → ${hkEmail.check_out}`);
             }
-            if (email.email_net_amount != null && Number(email.email_net_amount) > 0) {
-                emailInfoParts.push(hkFormatEur(Number(email.email_net_amount)));
+            if (hkEmail.email_net_amount != null && Number(hkEmail.email_net_amount) > 0) {
+                emailInfoParts.push(hkFormatEur(Number(hkEmail.email_net_amount)));
             }
             addDiff(
-                `Email: ${email.sync_status || "Alteração pendente"}`,
+                `Email: ${hkEmail.sync_status || "Alteração pendente"}`,
                 "Alteração (Email)",
-                emailInfoParts.length ? emailInfoParts.join(" · ") : (email.sync_status || "Alteração recebida"),
+                emailInfoParts.length ? emailInfoParts.join(" · ") : (hkEmail.sync_status || "Alteração recebida"),
                 `HK: ${hk.check_in || "-"} → ${hk.check_out || "-"}${netVal != null ? ` · ${hkFormatEur(netVal)}` : ""}`
             );
         }
 
-        const isEmailCancelled = Boolean(email && (email.event_type === "cancelled" || /cancelad/i.test(String(email.sync_status || ""))));
+        const isEmailCancelled = Boolean(hkEmail && (hkEmail.event_type === "cancelled" || /cancelad/i.test(String(hkEmail.sync_status || ""))));
         if (isEmailCancelled) {
             addDiff("Email indica cancelamento", "Estado (Email)", "Cancelada no email", "Ainda ativa no Hostkit");
         }
