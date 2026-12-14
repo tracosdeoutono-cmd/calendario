@@ -1,18 +1,18 @@
 {
-  "generated_at_lisbon": "2026-12-14 16:53",
+  "generated_at_lisbon": "2026-12-14 20:58",
   "lookback_start": "2025-12-19",
   "lookback_end": "2028-06-06",
   "email_window_days": 30,
   "min_email_age_minutes": 60,
   "summary": {
-    "total_reservations": 438,
+    "total_reservations": 439,
     "invoiced_count": 382,
-    "pending_invoice_count": 56,
-    "total_net_amount": "141483.13",
-    "total_host_commission": "20238.37",
+    "pending_invoice_count": 57,
+    "total_net_amount": "141950.33",
+    "total_host_commission": "20324.07",
     "total_invoiced_value": "139315.30",
-    "total_pending_invoice_gross": "22623.20",
-    "emails_detected": 20
+    "total_pending_invoice_gross": "23176.10",
+    "emails_detected": 21
   },
   "reservations": [
     {
@@ -200,6 +200,29 @@
         "2027-01": {
           "nights": 5,
           "net": "313.49"
+        }
+      }
+    },
+    {
+      "apid": 22232,
+      "property_name": "Achada 5",
+      "rcode": "HMQAY8NKDK",
+      "guest_name": "Jacob M.",
+      "check_in": "2027-01-18",
+      "check_out": "2027-01-27",
+      "nights": 9,
+      "provider": "airbnb",
+      "net_amount": "467.20",
+      "host_commission": "85.70",
+      "gross_amount": "552.90",
+      "cleaning_fee": "0.00",
+      "invoiced": false,
+      "invoiced_value": null,
+      "archived": false,
+      "month_splits": {
+        "2027-01": {
+          "nights": 9,
+          "net": "467.20"
         }
       }
     },
@@ -10356,6 +10379,22 @@
   ],
   "emails": [
     {
+      "received_at_lisbon": "2026-12-14 20:56",
+      "event_type": "confirmed",
+      "rcode": "HMQAY8NKDK",
+      "property_name": "Achada 5",
+      "airbnb_name": "Blue Horizon Double Bed with Free Parking",
+      "guest_name": "Jacob M.",
+      "check_in": "2027-01-18",
+      "check_out": "2027-01-27",
+      "email_net_amount": "467.20",
+      "email_commission": "85.70",
+      "sync_status": "Na Hostkit",
+      "in_hostkit": true,
+      "invoiced": false,
+      "invoiced_value": null
+    },
+    {
       "received_at_lisbon": "2026-12-14 16:52",
       "event_type": "confirmed",
       "rcode": "HMDDZMEESZ",
@@ -10756,10 +10795,10 @@
     },
     {
       "month": "2027-01",
-      "nights": 154,
-      "reservation_touches": 24,
-      "net_amount": "8744.82",
-      "avg_net_per_night": "56.78"
+      "nights": 163,
+      "reservation_touches": 25,
+      "net_amount": "9212.02",
+      "avg_net_per_night": "56.52"
     },
     {
       "month": "2027-02",
@@ -10827,20 +10866,20 @@
       "avg_net_per_night": "52.55"
     },
     {
+      "apid": 22232,
+      "property_name": "Achada 5",
+      "nights": 148,
+      "reservation_count": 32,
+      "net_amount": "10276.63",
+      "avg_net_per_night": "69.44"
+    },
+    {
       "apid": 15439,
       "property_name": "Vizinho 1",
       "nights": 162,
       "reservation_count": 34,
       "net_amount": "10147.00",
       "avg_net_per_night": "62.64"
-    },
-    {
-      "apid": 22232,
-      "property_name": "Achada 5",
-      "nights": 139,
-      "reservation_count": 31,
-      "net_amount": "9809.43",
-      "avg_net_per_night": "70.57"
     },
     {
       "apid": 22236,
