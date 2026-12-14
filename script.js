@@ -8152,14 +8152,61 @@ function hkAutoSyncAwaitedIcalDates() {
     });
 }
 
+function hkInferAirbnbSplitFromPayout(payoutAmount) {
+    const payCents = Math.max(0, Math.round(Number(payoutAmount || 0) * 100));
+    if (payCents === 0) {
+        return { payout: 0, commission: 0, gross: 0 };
+    }
+    const exactFloatGross = payCents / 0.845;
+    const approxGrossCents = Math.round(exactFloatGross);
+    const candidates = [];
+    for (let g = Math.max(payCents, approxGrossCents - 3); g <= approxGrossCents + 3; g++) {
+        const comm = Math.floor(g * 0.155 + 0.5 + 1e-9);
+        if (g - comm === payCents) {
+            candidates.push(g);
+        }
+    }
+    let chosenGross = approxGrossCents;
+    if (candidates.length > 0) {
+        candidates.sort((a, b) => {
+            const rankA = a % 100 === 0 ? 0 : (a % 10 === 0 ? 1 : 2);
+            const rankB = b % 100 === 0 ? 0 : (b % 10 === 0 ? 1 : 2);
+            if (rankA !== rankB) return rankA - rankB;
+            return Math.abs(a - exactFloatGross) - Math.abs(b - exactFloatGross);
+        });
+        chosenGross = candidates[0];
+    }
+    const commCents = Math.max(0, chosenGross - payCents);
+    return {
+        payout: payCents / 100,
+        commission: commCents / 100,
+        gross: chosenGross / 100,
+    };
+}
+
+window.hkPreviewAlterationSplit = function(rcode) {
+    const code = String(rcode || "").trim().toUpperCase();
+    const inputEl = document.getElementById(`hk-fp-total-${code}`);
+    const previewEl = document.getElementById(`hk-fp-preview-${code}`);
+    if (!inputEl || !previewEl) return;
+    const raw = inputEl.value.trim().replace(",", ".");
+    const val = Number(raw);
+    if (!raw || Number.isNaN(val) || val < 0) {
+        previewEl.innerHTML = `<span style="opacity:0.75;">Valor que recebes (s/ comissão Airbnb) — a comissão (15,5%) é calculada automaticamente.</span>`;
+        return;
+    }
+    const split = hkInferAirbnbSplitFromPayout(val);
+    previewEl.innerHTML = `Hostkit: Recebes <strong>${hkFmtEur(split.payout)}</strong> · Comissão <strong>${hkFmtEur(split.commission)}</strong> <span style="opacity:0.75;">(Total ${hkFmtEur(split.gross)})</span>`;
+};
+
 function buildFirstPageAlterationsBannerHTML() {
     hkAutoSyncAwaitedIcalDates();
     const list = hkDetectPendingAlterations();
     if (!list.length) return "";
 
     const cardsHtml = list.map(item => {
-        const oldGross = (Number(item.old_net || 0) + Number(item.old_comm || 0));
-        const placeholderTotal = oldGross > 0 ? oldGross.toFixed(2) : "0.00";
+        const oldNet = Number(item.old_net || 0);
+        const placeholderNet = oldNet > 0 ? oldNet.toFixed(2) : "0.00";
         const datesHtml = item.icalChanged
             ? `Antigas: <strong>${hkEscapeHtml(item.hk_check_in)} → ${hkEscapeHtml(item.hk_check_out)}</strong> · <span style="color:#047857; font-weight:800;">Novas (iCal): ${hkEscapeHtml(item.ical_check_in)} → ${hkEscapeHtml(item.ical_check_out)}</span>`
             : `Antigas: <strong>${hkEscapeHtml(item.hk_check_in)} → ${hkEscapeHtml(item.hk_check_out)}</strong> · <span style="opacity:0.78;">Novas datas atualizam quando o iCal mudar</span>`;
@@ -8172,7 +8219,8 @@ function buildFirstPageAlterationsBannerHTML() {
                 <div style="font-size:12px; margin-bottom:8px;">${datesHtml}</div>
                 <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
                     <input id="hk-fp-total-${hkEscapeHtml(item.rcode)}" type="number" step="0.01" min="0"
-                        placeholder="Novo valor final c/ comissão (€ ex: ${hkEscapeHtml(placeholderTotal)})"
+                        oninput="window.hkPreviewAlterationSplit('${hkEscapeHtml(item.rcode)}')"
+                        placeholder="Valor que recebes (€ ex: ${hkEscapeHtml(placeholderNet)})"
                         style="flex:1 1 190px; max-width:260px; padding:7px 9px; border-radius:8px; border:1px solid rgba(0,0,0,0.25); font-size:13px;">
                     <button type="button" onclick="window.submitFirstPageAlteration('${hkEscapeHtml(item.rcode)}')"
                         style="padding:7px 13px; font-size:12.5px; font-weight:800; border-radius:8px; border:none; background:linear-gradient(135deg,#BD31A1,#F4335E); color:#fff; cursor:pointer;">
@@ -8183,7 +8231,10 @@ function buildFirstPageAlterationsBannerHTML() {
                         ✕
                     </button>
                 </div>
-                <div id="hk-fp-msg-${hkEscapeHtml(item.rcode)}" style="font-size:12px; font-weight:700; margin-top:5px;"></div>
+                <div id="hk-fp-preview-${hkEscapeHtml(item.rcode)}" style="font-size:11.5px; margin-top:5px;">
+                    <span style="opacity:0.75;">Valor que recebes (s/ comissão Airbnb) — a comissão (15,5%) é calculada automaticamente.</span>
+                </div>
+                <div id="hk-fp-msg-${hkEscapeHtml(item.rcode)}" style="font-size:12px; font-weight:700; margin-top:4px;"></div>
             </div>
         `;
     }).join("");
@@ -8191,7 +8242,7 @@ function buildFirstPageAlterationsBannerHTML() {
     return `
         <div class="hk-fp-alter-wrap" id="hk-firstpage-alter-banner" style="padding:10px 12px;">
             <div class="hk-fp-alter-title" style="font-size:14px; margin-bottom:4px;">
-                <span>✏️ Alteração detetada (${list.length}) — Qual é o novo valor final?</span>
+                <span>✏️ Alteração detetada (${list.length}) — Qual é o novo valor que recebes?</span>
             </div>
             ${cardsHtml}
         </div>
@@ -8203,15 +8254,17 @@ window.submitFirstPageAlteration = async function(rcode) {
     const totalEl = document.getElementById(`hk-fp-total-${code}`);
     const msgEl = document.getElementById(`hk-fp-msg-${code}`);
 
-    const rawTotal = totalEl ? totalEl.value.trim().replace(",", ".") : "";
-    const totalNum = Number(rawTotal);
-    if (!rawTotal || Number.isNaN(totalNum) || totalNum < 0) {
-        if (msgEl) { msgEl.style.color = "#dc2626"; msgEl.textContent = "⚠️ Introduz o novo valor final (€ c/ comissão)."; }
+    const rawPay = totalEl ? totalEl.value.trim().replace(",", ".") : "";
+    const payVal = Number(rawPay);
+    if (!rawPay || Number.isNaN(payVal) || payVal < 0) {
+        if (msgEl) { msgEl.style.color = "#dc2626"; msgEl.textContent = "⚠️ Introduz o novo valor que recebes (€ líquido)."; }
         return;
     }
 
-    const commNum = hkRound2(totalNum * 0.155);
-    const payNum = hkRound2(totalNum - commNum);
+    const split = hkInferAirbnbSplitFromPayout(payVal);
+    const payNum = split.payout;
+    const commNum = split.commission;
+    const grossNum = split.gross;
     const payStr = payNum.toFixed(2);
     const commStr = commNum.toFixed(2);
 
@@ -8270,7 +8323,7 @@ window.submitFirstPageAlteration = async function(rcode) {
                     if (applyCheckOut) r.check_out = applyCheckOut;
                     r.net_amount = payStr;
                     r.host_commission = commStr;
-                    r.gross_amount = totalNum.toFixed(2);
+                    r.gross_amount = grossNum.toFixed(2);
                 }
             });
         }
@@ -8279,8 +8332,8 @@ window.submitFirstPageAlteration = async function(rcode) {
         if (msgEl) {
             msgEl.style.color = "#047857";
             msgEl.textContent = hasNewIcalDates
-                ? "✅ Datas e valor enviados para o Hostkit!"
-                : "✅ Valor enviado! As novas datas seguem automaticamente quando o iCal mudar.";
+                ? `✅ Enviado para o Hostkit (Recebes ${payStr} € · Comissão ${commStr} €)!`
+                : `✅ Valores enviados (${payStr} € + ${commStr} €)! Novas datas atualizam automaticamente.`;
         }
         setTimeout(() => { fetchHostkitData(true); }, 50000);
         setTimeout(() => { if (currentView === "cleaning") showCleaningPlan(); }, 1800);
