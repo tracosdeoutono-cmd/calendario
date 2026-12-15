@@ -1,18 +1,18 @@
 {
-  "generated_at_lisbon": "2026-12-15 00:34",
+  "generated_at_lisbon": "2026-12-15 09:06",
   "lookback_start": "2025-12-20",
   "lookback_end": "2028-06-07",
   "email_window_days": 30,
   "min_email_age_minutes": 60,
   "summary": {
-    "total_reservations": 439,
+    "total_reservations": 440,
     "invoiced_count": 382,
-    "pending_invoice_count": 57,
-    "total_net_amount": "141950.33",
-    "total_host_commission": "20324.07",
+    "pending_invoice_count": 58,
+    "total_net_amount": "142082.15",
+    "total_host_commission": "20348.25",
     "total_invoiced_value": "139315.30",
-    "total_pending_invoice_gross": "23176.10",
-    "emails_detected": 21
+    "total_pending_invoice_gross": "23332.10",
+    "emails_detected": 22
   },
   "reservations": [
     {
@@ -984,6 +984,29 @@
         "2026-12": {
           "nights": 3,
           "net": "130.97"
+        }
+      }
+    },
+    {
+      "apid": 22236,
+      "property_name": "Achada 1",
+      "rcode": "HMJFBSB5YA",
+      "guest_name": "Fergus Y.",
+      "check_in": "2026-12-15",
+      "check_out": "2026-12-18",
+      "nights": 3,
+      "provider": "airbnb",
+      "net_amount": "131.82",
+      "host_commission": "24.18",
+      "gross_amount": "156.00",
+      "cleaning_fee": "0.00",
+      "invoiced": false,
+      "invoiced_value": null,
+      "archived": false,
+      "month_splits": {
+        "2026-12": {
+          "nights": 3,
+          "net": "131.82"
         }
       }
     },
@@ -5495,7 +5518,7 @@
       "cleaning_fee": "0.00",
       "invoiced": true,
       "invoiced_value": "248.00",
-      "archived": false,
+      "archived": true,
       "month_splits": {
         "2026-09": {
           "nights": 3,
@@ -5541,7 +5564,7 @@
       "cleaning_fee": "0.00",
       "invoiced": true,
       "invoiced_value": "260.00",
-      "archived": false,
+      "archived": true,
       "month_splits": {
         "2026-09": {
           "nights": 3,
@@ -5587,7 +5610,7 @@
       "cleaning_fee": "0.00",
       "invoiced": true,
       "invoiced_value": "320.00",
-      "archived": false,
+      "archived": true,
       "month_splits": {
         "2026-09": {
           "nights": 4,
@@ -10379,6 +10402,22 @@
   ],
   "emails": [
     {
+      "received_at_lisbon": "2026-12-15 09:04",
+      "event_type": "confirmed",
+      "rcode": "HMJFBSB5YA",
+      "property_name": "Achada 1",
+      "airbnb_name": "Blue Horizon Suite with Private Bathroom",
+      "guest_name": "Fergus Y.",
+      "check_in": "2026-12-15",
+      "check_out": "2026-12-18",
+      "email_net_amount": "131.82",
+      "email_commission": "24.18",
+      "sync_status": "Na Hostkit",
+      "in_hostkit": true,
+      "invoiced": false,
+      "invoiced_value": null
+    },
+    {
       "received_at_lisbon": "2026-12-14 20:56",
       "event_type": "confirmed",
       "rcode": "HMQAY8NKDK",
@@ -10788,10 +10827,10 @@
     },
     {
       "month": "2026-12",
-      "nights": 224,
-      "reservation_touches": 54,
-      "net_amount": "12538.02",
-      "avg_net_per_night": "55.97"
+      "nights": 227,
+      "reservation_touches": 55,
+      "net_amount": "12669.84",
+      "avg_net_per_night": "55.81"
     },
     {
       "month": "2027-01",
@@ -10884,10 +10923,10 @@
     {
       "apid": 22236,
       "property_name": "Achada 1",
-      "nights": 142,
-      "reservation_count": 27,
-      "net_amount": "9010.66",
-      "avg_net_per_night": "63.46"
+      "nights": 145,
+      "reservation_count": 28,
+      "net_amount": "9142.48",
+      "avg_net_per_night": "63.05"
     },
     {
       "apid": 22234,
