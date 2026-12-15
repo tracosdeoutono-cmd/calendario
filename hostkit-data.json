@@ -1,18 +1,18 @@
 {
-  "generated_at_lisbon": "2026-12-15 14:23",
+  "generated_at_lisbon": "2026-12-15 15:29",
   "lookback_start": "2025-12-20",
   "lookback_end": "2028-06-07",
   "email_window_days": 30,
   "min_email_age_minutes": 60,
   "summary": {
-    "total_reservations": 441,
+    "total_reservations": 442,
     "invoiced_count": 382,
-    "pending_invoice_count": 59,
-    "total_net_amount": "142305.23",
-    "total_host_commission": "20389.17",
+    "pending_invoice_count": 60,
+    "total_net_amount": "142551.12",
+    "total_host_commission": "20434.28",
     "total_invoiced_value": "139315.30",
-    "total_pending_invoice_gross": "23596.10",
-    "emails_detected": 25
+    "total_pending_invoice_gross": "23887.10",
+    "emails_detected": 26
   },
   "reservations": [
     {
@@ -269,6 +269,29 @@
         "2027-01": {
           "nights": 4,
           "net": "223.08"
+        }
+      }
+    },
+    {
+      "apid": 15491,
+      "property_name": "Impasse 3",
+      "rcode": "HMQP92WTET",
+      "guest_name": "Christina S.",
+      "check_in": "2027-01-12",
+      "check_out": "2027-01-17",
+      "nights": 5,
+      "provider": "airbnb",
+      "net_amount": "245.89",
+      "host_commission": "45.11",
+      "gross_amount": "291.00",
+      "cleaning_fee": "0.00",
+      "invoiced": false,
+      "invoiced_value": null,
+      "archived": false,
+      "month_splits": {
+        "2027-01": {
+          "nights": 5,
+          "net": "245.89"
         }
       }
     },
@@ -10425,6 +10448,22 @@
   ],
   "emails": [
     {
+      "received_at_lisbon": "2026-12-15 15:15",
+      "event_type": "confirmed",
+      "rcode": "HMQP92WTET",
+      "property_name": "Impasse 3",
+      "airbnb_name": "Skyline Two Single Beds, Rooftop and Gym",
+      "guest_name": "Christina S.",
+      "check_in": "2027-01-12",
+      "check_out": "2027-01-17",
+      "email_net_amount": "245.89",
+      "email_commission": "45.11",
+      "sync_status": "Na Hostkit",
+      "in_hostkit": true,
+      "invoiced": false,
+      "invoiced_value": null
+    },
+    {
       "received_at_lisbon": "2026-12-15 14:20",
       "event_type": "cancelled",
       "rcode": "HM2TYDTKRP",
@@ -10905,10 +10944,10 @@
     },
     {
       "month": "2027-01",
-      "nights": 167,
-      "reservation_touches": 26,
-      "net_amount": "9435.10",
-      "avg_net_per_night": "56.50"
+      "nights": 172,
+      "reservation_touches": 27,
+      "net_amount": "9680.99",
+      "avg_net_per_night": "56.28"
     },
     {
       "month": "2027-02",
@@ -10938,10 +10977,10 @@
     {
       "apid": 15491,
       "property_name": "Impasse 3",
-      "nights": 228,
-      "reservation_count": 49,
-      "net_amount": "14736.36",
-      "avg_net_per_night": "64.63"
+      "nights": 233,
+      "reservation_count": 50,
+      "net_amount": "14982.25",
+      "avg_net_per_night": "64.30"
     },
     {
       "apid": 22237,
