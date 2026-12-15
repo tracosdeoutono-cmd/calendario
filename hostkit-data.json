@@ -1,18 +1,18 @@
 {
-  "generated_at_lisbon": "2026-12-15 14:16",
+  "generated_at_lisbon": "2026-12-15 14:23",
   "lookback_start": "2025-12-20",
   "lookback_end": "2028-06-07",
   "email_window_days": 30,
   "min_email_age_minutes": 60,
   "summary": {
-    "total_reservations": 442,
+    "total_reservations": 441,
     "invoiced_count": 382,
-    "pending_invoice_count": 60,
-    "total_net_amount": "142543.52",
-    "total_host_commission": "20432.88",
+    "pending_invoice_count": 59,
+    "total_net_amount": "142305.23",
+    "total_host_commission": "20389.17",
     "total_invoiced_value": "139315.30",
-    "total_pending_invoice_gross": "23878.10",
-    "emails_detected": 24
+    "total_pending_invoice_gross": "23596.10",
+    "emails_detected": 25
   },
   "reservations": [
     {
@@ -269,29 +269,6 @@
         "2027-01": {
           "nights": 4,
           "net": "223.08"
-        }
-      }
-    },
-    {
-      "apid": 22236,
-      "property_name": "Achada 1",
-      "rcode": "HM2TYDTKRP",
-      "guest_name": "VOJTĚCh F.",
-      "check_in": "2027-01-12",
-      "check_out": "2027-01-16",
-      "nights": 4,
-      "provider": "airbnb",
-      "net_amount": "238.29",
-      "host_commission": "43.71",
-      "gross_amount": "282.00",
-      "cleaning_fee": "0.00",
-      "invoiced": false,
-      "invoiced_value": null,
-      "archived": false,
-      "month_splits": {
-        "2027-01": {
-          "nights": 4,
-          "net": "238.29"
         }
       }
     },
@@ -10448,6 +10425,22 @@
   ],
   "emails": [
     {
+      "received_at_lisbon": "2026-12-15 14:20",
+      "event_type": "cancelled",
+      "rcode": "HM2TYDTKRP",
+      "property_name": "Achada 1",
+      "airbnb_name": "Blue Horizon Suite with Private Bathroom",
+      "guest_name": "-",
+      "check_in": "-",
+      "check_out": "-",
+      "email_net_amount": "0.00",
+      "email_commission": "0.00",
+      "sync_status": "Cancelamento",
+      "in_hostkit": false,
+      "invoiced": false,
+      "invoiced_value": null
+    },
+    {
       "received_at_lisbon": "2026-12-15 14:13",
       "event_type": "confirmed",
       "rcode": "HMFQP2WX3K",
@@ -10474,8 +10467,8 @@
       "check_out": "2027-01-16",
       "email_net_amount": "238.29",
       "email_commission": "43.71",
-      "sync_status": "Na Hostkit",
-      "in_hostkit": true,
+      "sync_status": "Cancelada",
+      "in_hostkit": false,
       "invoiced": false,
       "invoiced_value": null
     },
@@ -10912,10 +10905,10 @@
     },
     {
       "month": "2027-01",
-      "nights": 171,
-      "reservation_touches": 27,
-      "net_amount": "9673.39",
-      "avg_net_per_night": "56.57"
+      "nights": 167,
+      "reservation_touches": 26,
+      "net_amount": "9435.10",
+      "avg_net_per_night": "56.50"
     },
     {
       "month": "2027-02",
@@ -11001,10 +10994,10 @@
     {
       "apid": 22236,
       "property_name": "Achada 1",
-      "nights": 149,
-      "reservation_count": 29,
-      "net_amount": "9380.77",
-      "avg_net_per_night": "62.96"
+      "nights": 145,
+      "reservation_count": 28,
+      "net_amount": "9142.48",
+      "avg_net_per_night": "63.05"
     },
     {
       "apid": 22234,
