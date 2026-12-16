@@ -1,5 +1,5 @@
 {
-  "generated_at_lisbon": "2026-12-16 13:45",
+  "generated_at_lisbon": "2026-12-16 14:04",
   "lookback_start": "2025-12-21",
   "lookback_end": "2028-06-08",
   "email_window_days": 30,
@@ -8,10 +8,10 @@
     "total_reservations": 442,
     "invoiced_count": 383,
     "pending_invoice_count": 59,
-    "total_net_amount": "142551.12",
-    "total_host_commission": "20434.28",
+    "total_net_amount": "142339.73",
+    "total_host_commission": "20395.50",
     "total_invoiced_value": "139767.02",
-    "total_pending_invoice_gross": "23435.38",
+    "total_pending_invoice_gross": "23185.21",
     "emails_detected": 28
   },
   "reservations": [
@@ -950,9 +950,9 @@
       "check_out": "2026-12-17",
       "nights": 2,
       "provider": "airbnb",
-      "net_amount": "295.89",
-      "host_commission": "54.28",
-      "gross_amount": "350.17",
+      "net_amount": "84.50",
+      "host_commission": "15.50",
+      "gross_amount": "100.00",
       "cleaning_fee": "0.00",
       "invoiced": false,
       "invoiced_value": null,
@@ -960,7 +960,7 @@
       "month_splits": {
         "2026-12": {
           "nights": 2,
-          "net": "295.89"
+          "net": "84.50"
         }
       }
     },
@@ -10971,8 +10971,8 @@
       "month": "2026-12",
       "nights": 222,
       "reservation_touches": 55,
-      "net_amount": "12669.84",
-      "avg_net_per_night": "57.07"
+      "net_amount": "12458.45",
+      "avg_net_per_night": "56.12"
     },
     {
       "month": "2027-01",
@@ -10995,8 +10995,8 @@
       "property_name": "Impasse 2",
       "nights": 289,
       "reservation_count": 52,
-      "net_amount": "19411.33",
-      "avg_net_per_night": "67.17"
+      "net_amount": "19199.94",
+      "avg_net_per_night": "66.44"
     },
     {
       "apid": 15493,
