@@ -947,6 +947,49 @@ function getBoltColorInfo(amount) {
     }
 }
 
+function normalizeWorkTimeHHMM(t) {
+    if (!t || typeof t !== 'string' || !t.includes(':')) return '';
+    const [h, m] = t.trim().split(':');
+    if (isNaN(parseInt(h, 10)) || isNaN(parseInt(m, 10))) return '';
+    return `${String(parseInt(h, 10)).padStart(2, '0')}:${String(parseInt(m, 10)).padStart(2, '0')}`;
+}
+
+function isWorkerWorkEntry(item) {
+    if (!item || typeof item !== 'object') return false;
+    return !!(item.byWorker || (item.note && /\b(?:ajudante|ayudante)\b/i.test(item.note)));
+}
+
+function extractWorkerNoteTimes(note) {
+    if (!note || typeof note !== 'string') return null;
+    const m = note.match(/\(\s*(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})\s*\)/);
+    if (!m) return null;
+    return {
+        inTime: normalizeWorkTimeHHMM(m[1]),
+        outTime: normalizeWorkTimeHHMM(m[2])
+    };
+}
+
+function isWorkEditedByHost(item) {
+    if (!item || typeof item !== 'object') return false;
+    if (item.editedByHost) return true;
+    if (!isWorkerWorkEntry(item)) return false;
+    const noteRange = extractWorkerNoteTimes(item.note);
+    if (!noteRange) return false;
+    const curIn = normalizeWorkTimeHHMM(item.checkInTime);
+    const curOut = normalizeWorkTimeHHMM(item.checkOutTime);
+    if (curIn && noteRange.inTime && curIn !== noteRange.inTime) return true;
+    if (curOut && noteRange.outTime && curOut !== noteRange.outTime) return true;
+    return false;
+}
+
+function formatWorkTimeRangeStr(item, isEs) {
+    if (!item) return '';
+    if (item.checkInTime && item.checkOutTime) return `(${item.checkInTime} - ${item.checkOutTime})`;
+    if (item.checkInTime) return `(${isEs ? 'Inicio' : 'Início'}: ${item.checkInTime})`;
+    if (item.checkOutTime) return `(${isEs ? 'Fin' : 'Fim'}: ${item.checkOutTime})`;
+    return '';
+}
+
 function formatWorkItemLabelPT(item) {
     const h = parseFloat(item.hours) || 0;
     const m = parseFloat(item.extraMoney) || 0;
@@ -1513,22 +1556,26 @@ function showWorkerView() {
             if (pItem.checkOutTime) currentShift.outTime = pItem.checkOutTime;
         }
 
+        const isTodayHostEdited = pItem ? (isWorkerWorkEntry(pItem) && isWorkEditedByHost(pItem)) : !!currentShift.editedByHost;
         const hoursFmt = (currentShift.hours || 0).toString().replace('.', ',');
         const amtVal = (currentShift.amount !== undefined && !isNaN(currentShift.amount)) ? currentShift.amount : ((currentShift.hours || 0) * 11);
         const amtFmt = amtVal.toLocaleString(isEs ? 'es-ES' : 'pt-PT', { style: 'currency', currency: 'EUR' });
 
         timeclockBodyHtml = `
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 14px 18px; background: rgba(16,185,129,0.1); border: 2px solid #10b981; border-radius: 12px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 14px 18px; background: ${isTodayHostEdited ? 'rgba(245,158,11,0.12)' : 'rgba(16,185,129,0.1)'}; border: 2px solid ${isTodayHostEdited ? '#f59e0b' : '#10b981'}; border-radius: 12px;">
                 <div style="display: flex; align-items: center; gap: 12px;">
-                    <span style="font-size: 26px;">✅</span>
+                    <span style="font-size: 26px;">${isTodayHostEdited ? '✏️' : '✅'}</span>
                     <div>
-                        <div style="font-size: 15px; font-weight: 800; color: #065f46;">
-                            ${isEs ? '¡Día de trabajo completado y registrado!' : 'Dia de trabalho concluído e registado!'}
+                        <div style="font-size: 15px; font-weight: 800; color: ${isTodayHostEdited ? '#9a3412' : '#065f46'}; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                            <span>${isTodayHostEdited
+                                ? (isEs ? 'Horario modificado por el host' : 'Horário alterado pelo host')
+                                : (isEs ? '¡Día de trabajo completado y registrado!' : 'Dia de trabalho concluído e registado!')}</span>
+                            ${isTodayHostEdited ? `<span style="background: linear-gradient(135deg, #c2410c, #b45309); color: #ffffff; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 800;">✏️ ${isEs ? 'Modificada por el host' : 'Mudada pelo host'}</span>` : ''}
                         </div>
-                        <div style="font-size: 13px; color: #047857; margin-top: 2px;">
+                        <div style="font-size: 13px; color: ${isTodayHostEdited ? '#b45309' : '#047857'}; margin-top: 2px;">
                             ${currentShift.inTime} – ${currentShift.outTime} • <strong>${hoursFmt} horas</strong> (${amtFmt})
                         </div>
-                        <div style="font-size: 12px; color: #059669; margin-top: 2px; font-weight: 600;">
+                        <div style="font-size: 12px; color: ${isTodayHostEdited ? '#b45309' : '#059669'}; margin-top: 2px; font-weight: 600;">
                             ${isEs ? '💰 Añadido a tus pagos pendientes abajo' : '💰 Adicionado aos teus pagamentos pendentes abaixo'}
                         </div>
                     </div>
@@ -1786,25 +1833,28 @@ function showWorkerView() {
                     : (((parseFloat(item.hours) || 0) * (item.rate || 11)) + (parseFloat(item.extraMoney) || 0));
                 const formattedItemAmount = itemAmount.toLocaleString(isEs ? 'es-ES' : 'pt-PT', { style: 'currency', currency: 'EUR' });
 
-                const isByWorker = item.byWorker || (item.note && /ajudante/i.test(item.note));
-                const timeRangeStr = (item.checkInTime && item.checkOutTime)
-                    ? `(${item.checkInTime} - ${item.checkOutTime})`
-                    : (item.checkInTime ? `(${isEs ? 'Inicio' : 'Início'}: ${item.checkInTime})` : (item.checkOutTime ? `(${isEs ? 'Fin' : 'Fim'}: ${item.checkOutTime})` : ''));
-                const cardBg = isByWorker ? '#f0fdf4' : 'rgba(255,255,255,0.7)';
-                const cardBorder = isByWorker ? '2px solid #10b981' : '1px solid rgba(0,0,0,0.08)';
-                const amountColor = isByWorker ? '#047857' : (itemAmount >= 0 ? '#111' : '#2563eb');
-                const badgeHtml = isByWorker
-                    ? `<span style="display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 6px; background: #10b981; color: white; margin-left: 6px; box-shadow: 0 2px 6px rgba(16,185,129,0.25);">⏱️ ${isEs ? 'Marcado por ti' : 'Marcado por ti'} ${timeRangeStr}</span>`
-                    : (timeRangeStr ? `<span style="display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 6px; background: rgba(16,185,129,0.15); color: #047857; margin-left: 6px;">⏱️ ${timeRangeStr}</span>` : '');
+                const isByWorker = isWorkerWorkEntry(item);
+                const isHostEdited = isByWorker && isWorkEditedByHost(item);
+                const timeRangeStr = formatWorkTimeRangeStr(item, isEs);
+                const cardBg = isHostEdited ? '#fffbeb' : (isByWorker ? '#f0fdf4' : 'rgba(255,255,255,0.7)');
+                const cardBorder = isHostEdited ? '2px solid #f59e0b' : (isByWorker ? '2px solid #10b981' : '1px solid rgba(0,0,0,0.08)');
+                const titleColor = isHostEdited ? '#9a3412' : (isByWorker ? '#065f46' : '#111');
+                const subColor = isHostEdited ? '#b45309' : (isByWorker ? '#047857' : '#555');
+                const amountColor = isHostEdited ? '#b45309' : (isByWorker ? '#047857' : (itemAmount >= 0 ? '#111' : '#2563eb'));
+                const badgeHtml = isHostEdited
+                    ? `<span style="display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 6px; background: linear-gradient(135deg, #c2410c, #b45309); color: #ffffff; margin-left: 6px; box-shadow: 0 2px 6px rgba(180,83,9,0.28);">✏️ ${isEs ? 'Modificada por el host' : 'Mudada pelo host'} ${timeRangeStr}</span>`
+                    : (isByWorker
+                        ? `<span style="display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 6px; background: #10b981; color: white; margin-left: 6px; box-shadow: 0 2px 6px rgba(16,185,129,0.25);">⏱️ ${isEs ? 'Marcado por ti' : 'Marcado por ti'} ${timeRangeStr}</span>`
+                        : (timeRangeStr ? `<span style="display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 6px; background: rgba(16,185,129,0.15); color: #047857; margin-left: 6px;">⏱️ ${timeRangeStr}</span>` : ''));
 
                 html += `
-                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: ${cardBg}; border: ${cardBorder}; border-radius: 12px; flex-wrap: wrap; gap: 8px; ${isByWorker ? 'box-shadow: 0 3px 10px rgba(16,185,129,0.12);' : ''}">
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: ${cardBg}; border: ${cardBorder}; border-radius: 12px; flex-wrap: wrap; gap: 8px; ${isHostEdited ? 'box-shadow: 0 3px 10px rgba(217,119,6,0.14);' : (isByWorker ? 'box-shadow: 0 3px 10px rgba(16,185,129,0.12);' : '')}">
                         <div>
                             <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 4px;">
-                                <strong style="font-size: 14px; color: ${isByWorker ? '#065f46' : '#111'};">📅 ${capitalizedDayItem}</strong>
+                                <strong style="font-size: 14px; color: ${titleColor};">📅 ${capitalizedDayItem}</strong>
                                 ${badgeHtml}
                             </div>
-                            <div style="font-size: 12px; opacity: 0.85; margin-top: 3px; color: ${isByWorker ? '#047857' : '#555'};">
+                            <div style="font-size: 12px; opacity: 0.85; margin-top: 3px; color: ${subColor};">
                                 ${detailStr}${item.note ? ` • <i>${item.note}</i>` : ''}
                             </div>
                         </div>
@@ -1962,10 +2012,13 @@ function showWorkerView() {
                         itDetailTag = `<span style="font-weight: 600; color: #0284c7;">Ajuste (${mStr})</span>`;
                     }
 
+                    const itHostEdited = isWorkerWorkEntry(it) && isWorkEditedByHost(it);
+                    const itRange = formatWorkTimeRangeStr(it, isEs);
                     itemsRowsHtml += `
-                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid rgba(0,0,0,0.05); font-size: 13px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid rgba(0,0,0,0.05); font-size: 13px; flex-wrap: wrap; gap: 6px;">
                             <div>
                                 <span>📅 ${itDateLabel}</span>
+                                ${itHostEdited ? `<span style="background: linear-gradient(135deg, #c2410c, #b45309); color: #fff; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 6px; margin-left: 6px;">✏️ ${isEs ? 'Modificada por el host' : 'Mudada pelo host'}${itRange ? ` ${itRange}` : ''}</span>` : ''}
                                 ${it.note ? `<span style="color: #666; font-size: 12px; margin-left: 8px;">(${it.note})</span>` : ''}
                             </div>
                             <div style="display: flex; gap: 14px; align-items: center;">
