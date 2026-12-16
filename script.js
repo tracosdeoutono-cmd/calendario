@@ -2452,6 +2452,7 @@ function syncPersistentStayHistory(liveReservations, prunableRooms = null) {
     const todayKey = formatDateKey(today);
 
     const activeKeys = new Set();
+    const liveCodes = new Map();
 
     if (Array.isArray(liveReservations)) {
         liveReservations.forEach(r => {
@@ -2459,7 +2460,9 @@ function syncPersistentStayHistory(liveReservations, prunableRooms = null) {
             const inKey = formatDateKey(r.checkIn);
             const outKey = formatDateKey(r.checkOut);
             const stayKey = `${r.room}_${inKey}_${outKey}`;
+            const codeU = String(r.code || '').trim().toUpperCase();
             activeKeys.add(stayKey);
+            if (codeU) liveCodes.set(codeU, stayKey);
 
             store[stayKey] = {
                 room: r.room,
@@ -2472,13 +2475,24 @@ function syncPersistentStayHistory(liveReservations, prunableRooms = null) {
         });
     }
 
-    // Só apaga reservas futuras se o feed ao vivo desse alojamento respondeu sem erro e sem apagão global!
+    // Remove imediatamente cópias antigas com o mesmo código Airbnb (ex: reserva alterada)
+    if (liveCodes.size > 0) {
+        Object.keys(store).forEach(k => {
+            const item = store[k];
+            const itemCode = String((item && item.code) || '').trim().toUpperCase();
+            if (itemCode && liveCodes.has(itemCode) && liveCodes.get(itemCode) !== k) {
+                delete store[k];
+            }
+        });
+    }
+
+    // Só apaga reservas ativas/futuras desaparecidas se o feed ao vivo desse alojamento respondeu sem apagão global!
     const minMajority = Math.ceil(calendars.length * 0.5);
     const canPruneAny = prunableRooms instanceof Set && prunableRooms.size >= minMajority && Array.isArray(liveReservations) && liveReservations.length > 0;
     if (canPruneAny) {
         Object.keys(store).forEach(k => {
             const item = store[k];
-            if (item && item.room && prunableRooms.has(item.room) && item.checkIn && item.checkIn >= todayKey) {
+            if (item && item.room && prunableRooms.has(item.room) && item.checkOut && item.checkOut >= todayKey) {
                 if (!activeKeys.has(k)) {
                     delete store[k];
                 }
@@ -2494,6 +2508,19 @@ function syncPersistentStayHistory(liveReservations, prunableRooms = null) {
 
 function getAllReservationsWithHistory() {
     const map = new Map();
+    const keyByCode = new Map();
+    const putUnique = (key, rec) => {
+        const codeU = String((rec && rec.code) || '').trim().toUpperCase();
+        if (codeU) {
+            const prevKey = keyByCode.get(codeU);
+            if (prevKey && prevKey !== key) {
+                map.delete(prevKey);
+            }
+            keyByCode.set(codeU, key);
+        }
+        map.set(key, rec);
+    };
+
     if (cloudHistory["_stay_history"] && typeof cloudHistory["_stay_history"] === 'object') {
         Object.values(cloudHistory["_stay_history"]).forEach(item => {
             if (item && item.room && item.checkIn && item.checkOut) {
@@ -2501,7 +2528,7 @@ function getAllReservationsWithHistory() {
                 const cOut = parseDateKey(item.checkOut);
                 if (cOut > cIn) {
                     const key = `${item.room}_${item.checkIn}_${item.checkOut}`;
-                    map.set(key, {
+                    putUnique(key, {
                         room: item.room,
                         checkIn: cIn,
                         checkOut: cOut,
@@ -2519,7 +2546,7 @@ function getAllReservationsWithHistory() {
                 const inKey = formatDateKey(r.checkIn);
                 const outKey = formatDateKey(r.checkOut);
                 const key = `${r.room}_${inKey}_${outKey}`;
-                map.set(key, r);
+                putUnique(key, r);
             }
         });
     }
@@ -2711,9 +2738,11 @@ function syncCleaningPlan(prunableRooms = hkLivePrunableRooms) {
                     const checkoutDate = existing.checkoutKey ? parseDateKey(existing.checkoutKey) : null;
 
                     // CRITÉRIO FUNDAMENTAL: Só gera revisão se a estadia estava ATIVAMENTE a decorrer
-                    // (ou seja: checkin já feito <= hoje E saída prevista para >= hoje)
-                    // Se o check-in era no futuro (checkinDate > today), os hóspedes nunca entraram no quarto!
-                    const wasActivelyOccurringStay = checkinDate && checkoutDate && (checkinDate <= today) && (checkoutDate >= today);
+                    // e NÃO foi apenas alterada (encurtada/prolongada) para outras datas no mesmo quarto
+                    const stillActiveOnRoom = globalReservations.some(r =>
+                        r.room === existing.room && (formatDateKey(r.checkIn) === existing.checkinKey || r.checkOut >= today)
+                    );
+                    const wasActivelyOccurringStay = !stillActiveOnRoom && checkinDate && checkoutDate && (checkinDate <= today) && (checkoutDate >= today);
 
                     if (wasActivelyOccurringStay) {
                         let reviewDate = addDays(today, 1);
