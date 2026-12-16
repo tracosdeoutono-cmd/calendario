@@ -1,15 +1,7 @@
 {
-  "updated_at": "2026-12-15T15:29:27.814777+00:00",
+  "updated_at": "2026-12-16T00:39:59.745511+00:00",
   "rooms": {
     "Achada 4": [
-      {
-        "room": "Achada 4",
-        "checkIn": "2026-12-11",
-        "checkOut": "2026-12-14",
-        "code": "HM5CWSRZWB",
-        "phone": "4",
-        "summary": "Reserved"
-      },
       {
         "room": "Achada 4",
         "checkIn": "2026-12-16",
@@ -36,14 +28,6 @@
       }
     ],
     "Achada 6": [
-      {
-        "room": "Achada 6",
-        "checkIn": "2026-12-11",
-        "checkOut": "2026-12-14",
-        "code": "HMZN38AXDC",
-        "phone": "4",
-        "summary": "Reserved"
-      },
       {
         "room": "Achada 6",
         "checkIn": "2026-12-15",
@@ -264,14 +248,6 @@
     "Achada 2": [
       {
         "room": "Achada 2",
-        "checkIn": "2026-12-09",
-        "checkOut": "2026-12-14",
-        "code": "HM2JSWB435",
-        "phone": "4",
-        "summary": "Reserved"
-      },
-      {
-        "room": "Achada 2",
         "checkIn": "2026-12-14",
         "checkOut": "2026-12-21",
         "code": "HMTPM4M3ET",
@@ -406,14 +382,6 @@
       }
     ],
     "Achada 1": [
-      {
-        "room": "Achada 1",
-        "checkIn": "2026-12-11",
-        "checkOut": "2026-12-14",
-        "code": "HMC3STBRST",
-        "phone": "4",
-        "summary": "Reserved"
-      },
       {
         "room": "Achada 1",
         "checkIn": "2026-12-15",
