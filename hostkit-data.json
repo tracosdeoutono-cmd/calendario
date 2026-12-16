@@ -1,5 +1,5 @@
 {
-  "generated_at_lisbon": "2026-12-16 13:07",
+  "generated_at_lisbon": "2026-12-16 13:45",
   "lookback_start": "2025-12-21",
   "lookback_end": "2028-06-08",
   "email_window_days": 30,
@@ -12,7 +12,7 @@
     "total_host_commission": "20434.28",
     "total_invoiced_value": "139767.02",
     "total_pending_invoice_gross": "23435.38",
-    "emails_detected": 27
+    "emails_detected": 28
   },
   "reservations": [
     {
@@ -947,8 +947,8 @@
       "rcode": "HM25DP4KEQ",
       "guest_name": "Hannes W.",
       "check_in": "2026-12-15",
-      "check_out": "2026-12-16",
-      "nights": 1,
+      "check_out": "2026-12-17",
+      "nights": 2,
       "provider": "airbnb",
       "net_amount": "295.89",
       "host_commission": "54.28",
@@ -959,7 +959,7 @@
       "archived": false,
       "month_splits": {
         "2026-12": {
-          "nights": 1,
+          "nights": 2,
           "net": "295.89"
         }
       }
@@ -10448,6 +10448,22 @@
   ],
   "emails": [
     {
+      "received_at_lisbon": "2026-12-16 13:43",
+      "event_type": "altered",
+      "rcode": "HM25DP4KEQ",
+      "property_name": "Impasse 2",
+      "airbnb_name": "Skyline Stay with Double Bed and Gym",
+      "guest_name": "Hannes",
+      "check_in": "-",
+      "check_out": "-",
+      "email_net_amount": "0.00",
+      "email_commission": "0.00",
+      "sync_status": "Alteração s/ valores no email",
+      "in_hostkit": true,
+      "invoiced": false,
+      "invoiced_value": null
+    },
+    {
       "received_at_lisbon": "2026-12-16 13:04",
       "event_type": "altered",
       "rcode": "HM25DP4KEQ",
@@ -10953,10 +10969,10 @@
     },
     {
       "month": "2026-12",
-      "nights": 221,
+      "nights": 222,
       "reservation_touches": 55,
       "net_amount": "12669.84",
-      "avg_net_per_night": "57.33"
+      "avg_net_per_night": "57.07"
     },
     {
       "month": "2027-01",
@@ -10977,10 +10993,10 @@
     {
       "apid": 15492,
       "property_name": "Impasse 2",
-      "nights": 288,
+      "nights": 289,
       "reservation_count": 52,
       "net_amount": "19411.33",
-      "avg_net_per_night": "67.40"
+      "avg_net_per_night": "67.17"
     },
     {
       "apid": 15493,
@@ -12262,6 +12278,7 @@
     }
   ],
   "warnings": [
+    "Alteração na reserva HM25DP4KEQ (Impasse 2): o email do Airbnb não traz as novas datas nem o novo valor.",
     "Alteração na reserva HM25DP4KEQ (Impasse 2): o email do Airbnb não traz as novas datas nem o novo valor."
   ]
 }
