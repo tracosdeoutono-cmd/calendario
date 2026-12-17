@@ -1,5 +1,5 @@
 {
-  "generated_at_lisbon": "2026-12-17 22:08",
+  "generated_at_lisbon": "2026-12-17 22:32",
   "lookback_start": "2025-12-22",
   "lookback_end": "2028-06-09",
   "email_window_days": 30,
@@ -12,7 +12,7 @@
     "total_host_commission": "20460.76",
     "total_invoiced_value": "141418.26",
     "total_pending_invoice_gross": "21954.97",
-    "emails_detected": 30
+    "emails_detected": 31
   },
   "reservations": [
     {
@@ -1062,8 +1062,8 @@
       "rcode": "HMDDZMEESZ",
       "guest_name": "Giovanni B.",
       "check_in": "2026-12-15",
-      "check_out": "2026-12-18",
-      "nights": 3,
+      "check_out": "2026-12-22",
+      "nights": 7,
       "provider": "airbnb",
       "net_amount": "130.97",
       "host_commission": "24.03",
@@ -1074,7 +1074,7 @@
       "archived": false,
       "month_splits": {
         "2026-12": {
-          "nights": 3,
+          "nights": 7,
           "net": "130.97"
         }
       }
@@ -10494,6 +10494,22 @@
   ],
   "emails": [
     {
+      "received_at_lisbon": "2026-12-17 22:29",
+      "event_type": "altered",
+      "rcode": "HMDDZMEESZ",
+      "property_name": "Achada 3",
+      "airbnb_name": "Blue Horizon Double Bed with Free Parking",
+      "guest_name": "Giovanni",
+      "check_in": "-",
+      "check_out": "-",
+      "email_net_amount": "0.00",
+      "email_commission": "0.00",
+      "sync_status": "Alteração s/ valores no email",
+      "in_hostkit": true,
+      "invoiced": true,
+      "invoiced_value": "155.00"
+    },
+    {
       "received_at_lisbon": "2026-12-17 22:05",
       "event_type": "confirmed",
       "rcode": "HMZP3F8M2F",
@@ -11047,10 +11063,10 @@
     },
     {
       "month": "2026-12",
-      "nights": 228,
+      "nights": 232,
       "reservation_touches": 57,
       "net_amount": "12814.19",
-      "avg_net_per_night": "56.20"
+      "avg_net_per_night": "55.23"
     },
     {
       "month": "2027-01",
@@ -11151,10 +11167,10 @@
     {
       "apid": 22234,
       "property_name": "Achada 3",
-      "nights": 125,
+      "nights": 129,
       "reservation_count": 29,
       "net_amount": "8970.30",
-      "avg_net_per_night": "71.76"
+      "avg_net_per_night": "69.54"
     },
     {
       "apid": 22235,
@@ -12355,5 +12371,7 @@
       }
     }
   ],
-  "warnings": []
+  "warnings": [
+    "Alteração na reserva HMDDZMEESZ (Achada 3): o email do Airbnb não traz as novas datas nem o novo valor."
+  ]
 }
