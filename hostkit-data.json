@@ -1,5 +1,5 @@
 {
-  "generated_at_lisbon": "2026-12-17 22:32",
+  "generated_at_lisbon": "2026-12-17 23:17",
   "lookback_start": "2025-12-22",
   "lookback_end": "2028-06-09",
   "email_window_days": 30,
@@ -8,8 +8,8 @@
     "total_reservations": 444,
     "invoiced_count": 390,
     "pending_invoice_count": 54,
-    "total_net_amount": "142695.47",
-    "total_host_commission": "20460.76",
+    "total_net_amount": "142874.33",
+    "total_host_commission": "20493.56",
     "total_invoiced_value": "141418.26",
     "total_pending_invoice_gross": "21954.97",
     "emails_detected": 31
@@ -1065,9 +1065,9 @@
       "check_out": "2026-12-22",
       "nights": 7,
       "provider": "airbnb",
-      "net_amount": "130.97",
-      "host_commission": "24.03",
-      "gross_amount": "155.00",
+      "net_amount": "309.83",
+      "host_commission": "56.83",
+      "gross_amount": "366.66",
       "cleaning_fee": "0.00",
       "invoiced": true,
       "invoiced_value": "155.00",
@@ -1075,7 +1075,7 @@
       "month_splits": {
         "2026-12": {
           "nights": 7,
-          "net": "130.97"
+          "net": "309.83"
         }
       }
     },
@@ -10504,7 +10504,7 @@
       "check_out": "-",
       "email_net_amount": "0.00",
       "email_commission": "0.00",
-      "sync_status": "Alteração s/ valores no email",
+      "sync_status": "Atualizada na Hostkit",
       "in_hostkit": true,
       "invoiced": true,
       "invoiced_value": "155.00"
@@ -11065,8 +11065,8 @@
       "month": "2026-12",
       "nights": 232,
       "reservation_touches": 57,
-      "net_amount": "12814.19",
-      "avg_net_per_night": "55.23"
+      "net_amount": "12993.05",
+      "avg_net_per_night": "56.00"
     },
     {
       "month": "2027-01",
@@ -11169,8 +11169,8 @@
       "property_name": "Achada 3",
       "nights": 129,
       "reservation_count": 29,
-      "net_amount": "8970.30",
-      "avg_net_per_night": "69.54"
+      "net_amount": "9149.16",
+      "avg_net_per_night": "70.92"
     },
     {
       "apid": 22235,
@@ -12371,7 +12371,5 @@
       }
     }
   ],
-  "warnings": [
-    "Alteração na reserva HMDDZMEESZ (Achada 3): o email do Airbnb não traz as novas datas nem o novo valor."
-  ]
+  "warnings": []
 }
