@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T13:41:32.518075+00:00",
+  "updated_at": "2026-12-18T18:48:38.319138+00:00",
   "rooms": {
     "Achada 4": [
       {
@@ -97,6 +97,14 @@
         "checkIn": "2027-02-22",
         "checkOut": "2027-02-26",
         "code": "HMDFYWQW9A",
+        "phone": "4",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Achada 6",
+        "checkIn": "2027-02-27",
+        "checkOut": "2027-03-06",
+        "code": "HMYREPMPWT",
         "phone": "4",
         "summary": "Reserved"
       }
