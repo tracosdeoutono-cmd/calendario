@@ -1,7 +1,7 @@
 {
-  "generated_at_lisbon": "2026-12-19 13:23",
-  "lookback_start": "2025-12-24",
-  "lookback_end": "2028-06-11",
+  "generated_at_lisbon": "2026-12-20 00:46",
+  "lookback_start": "2025-12-25",
+  "lookback_end": "2028-06-12",
   "email_window_days": 30,
   "min_email_age_minutes": 60,
   "summary": {
