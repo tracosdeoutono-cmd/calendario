@@ -1,18 +1,18 @@
 {
-  "generated_at_lisbon": "2026-12-20 11:38",
+  "generated_at_lisbon": "2026-12-20 15:24",
   "lookback_start": "2025-12-25",
   "lookback_end": "2028-06-12",
   "email_window_days": 30,
   "min_email_age_minutes": 60,
   "summary": {
-    "total_reservations": 450,
+    "total_reservations": 451,
     "invoiced_count": 393,
-    "pending_invoice_count": 57,
-    "total_net_amount": "144836.68",
-    "total_host_commission": "20886.28",
+    "pending_invoice_count": 58,
+    "total_net_amount": "145036.94",
+    "total_host_commission": "20923.02",
     "total_invoiced_value": "144399.61",
-    "total_pending_invoice_gross": "21328.69",
-    "emails_detected": 37
+    "total_pending_invoice_gross": "21565.69",
+    "emails_detected": 38
   },
   "reservations": [
     {
@@ -342,6 +342,29 @@
         "2027-01": {
           "nights": 7,
           "net": "282.20"
+        }
+      }
+    },
+    {
+      "apid": 15493,
+      "property_name": "Impasse 4",
+      "rcode": "HM9ENY3R4N",
+      "guest_name": "Zofia M.",
+      "check_in": "2027-01-14",
+      "check_out": "2027-01-17",
+      "nights": 3,
+      "provider": "airbnb",
+      "net_amount": "200.26",
+      "host_commission": "36.74",
+      "gross_amount": "237.00",
+      "cleaning_fee": "0.00",
+      "invoiced": false,
+      "invoiced_value": null,
+      "archived": false,
+      "month_splits": {
+        "2027-01": {
+          "nights": 3,
+          "net": "200.26"
         }
       }
     },
@@ -10636,6 +10659,22 @@
   ],
   "emails": [
     {
+      "received_at_lisbon": "2026-12-20 15:22",
+      "event_type": "confirmed",
+      "rcode": "HM9ENY3R4N",
+      "property_name": "Impasse 4",
+      "airbnb_name": "Skyline Private Bathroom, Gym and Free Parking",
+      "guest_name": "Zofia M.",
+      "check_in": "2027-01-14",
+      "check_out": "2027-01-17",
+      "email_net_amount": "200.26",
+      "email_commission": "36.74",
+      "sync_status": "Na Hostkit",
+      "in_hostkit": true,
+      "invoiced": false,
+      "invoiced_value": null
+    },
+    {
       "received_at_lisbon": "2026-12-20 11:36",
       "event_type": "confirmed",
       "rcode": "HM2H2B4JKB",
@@ -11308,10 +11347,10 @@
     },
     {
       "month": "2027-01",
-      "nights": 183,
-      "reservation_touches": 29,
-      "net_amount": "10301.21",
-      "avg_net_per_night": "56.29"
+      "nights": 186,
+      "reservation_touches": 30,
+      "net_amount": "10501.47",
+      "avg_net_per_night": "56.46"
     },
     {
       "month": "2027-02",
@@ -11340,10 +11379,10 @@
     {
       "apid": 15493,
       "property_name": "Impasse 4",
-      "nights": 217,
-      "reservation_count": 49,
-      "net_amount": "17122.47",
-      "avg_net_per_night": "78.91"
+      "nights": 220,
+      "reservation_count": 50,
+      "net_amount": "17322.73",
+      "avg_net_per_night": "78.74"
     },
     {
       "apid": 15491,
