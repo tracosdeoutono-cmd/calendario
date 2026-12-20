@@ -1,18 +1,18 @@
 {
-  "generated_at_lisbon": "2026-12-20 20:24",
+  "generated_at_lisbon": "2026-12-20 21:06",
   "lookback_start": "2025-12-25",
   "lookback_end": "2028-06-12",
   "email_window_days": 30,
   "min_email_age_minutes": 60,
   "summary": {
-    "total_reservations": 452,
+    "total_reservations": 453,
     "invoiced_count": 393,
-    "pending_invoice_count": 59,
-    "total_net_amount": "145209.32",
-    "total_host_commission": "20954.64",
+    "pending_invoice_count": 60,
+    "total_net_amount": "145519.15",
+    "total_host_commission": "21011.47",
     "total_invoiced_value": "144399.61",
-    "total_pending_invoice_gross": "21769.69",
-    "emails_detected": 39
+    "total_pending_invoice_gross": "22136.35",
+    "emails_detected": 40
   },
   "reservations": [
     {
@@ -108,6 +108,29 @@
         "2027-02": {
           "nights": 5,
           "net": "328.70"
+        }
+      }
+    },
+    {
+      "apid": 20736,
+      "property_name": "Vizinho 2",
+      "rcode": "HMK2YMKJQC",
+      "guest_name": "Dumitru L.",
+      "check_in": "2027-02-06",
+      "check_out": "2027-02-14",
+      "nights": 8,
+      "provider": "airbnb",
+      "net_amount": "309.83",
+      "host_commission": "56.83",
+      "gross_amount": "366.66",
+      "cleaning_fee": "0.00",
+      "invoiced": false,
+      "invoiced_value": null,
+      "archived": false,
+      "month_splits": {
+        "2027-02": {
+          "nights": 8,
+          "net": "309.83"
         }
       }
     },
@@ -10682,6 +10705,22 @@
   ],
   "emails": [
     {
+      "received_at_lisbon": "2026-12-20 21:01",
+      "event_type": "confirmed",
+      "rcode": "HMK2YMKJQC",
+      "property_name": "Vizinho 2",
+      "airbnb_name": "Horizon Single Room with Free Parking",
+      "guest_name": "Dumitru L.",
+      "check_in": "2027-02-06",
+      "check_out": "2027-02-14",
+      "email_net_amount": "309.83",
+      "email_commission": "56.83",
+      "sync_status": "Na Hostkit",
+      "in_hostkit": true,
+      "invoiced": false,
+      "invoiced_value": null
+    },
+    {
       "received_at_lisbon": "2026-12-20 20:18",
       "event_type": "confirmed",
       "rcode": "HMYREC2NZB",
@@ -11393,10 +11432,10 @@
     },
     {
       "month": "2027-02",
-      "nights": 36,
-      "reservation_touches": 8,
-      "net_amount": "2096.87",
-      "avg_net_per_night": "58.25"
+      "nights": 44,
+      "reservation_touches": 9,
+      "net_amount": "2406.70",
+      "avg_net_per_night": "54.70"
     },
     {
       "month": "2027-03",
@@ -11458,10 +11497,10 @@
     {
       "apid": 20736,
       "property_name": "Vizinho 2",
-      "nights": 199,
-      "reservation_count": 37,
-      "net_amount": "10456.62",
-      "avg_net_per_night": "52.55"
+      "nights": 207,
+      "reservation_count": 38,
+      "net_amount": "10766.45",
+      "avg_net_per_night": "52.01"
     },
     {
       "apid": 15439,
