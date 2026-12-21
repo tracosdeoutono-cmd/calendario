@@ -1,18 +1,18 @@
 {
-  "generated_at_lisbon": "2026-12-21 21:25",
+  "generated_at_lisbon": "2026-12-21 22:18",
   "lookback_start": "2025-12-26",
   "lookback_end": "2028-06-13",
   "email_window_days": 30,
   "min_email_age_minutes": 60,
   "summary": {
-    "total_reservations": 455,
+    "total_reservations": 456,
     "invoiced_count": 397,
-    "pending_invoice_count": 58,
-    "total_net_amount": "146138.31",
-    "total_host_commission": "21125.04",
+    "pending_invoice_count": 59,
+    "total_net_amount": "146428.47",
+    "total_host_commission": "21178.26",
     "total_invoiced_value": "145443.21",
-    "total_pending_invoice_gross": "21825.48",
-    "emails_detected": 42
+    "total_pending_invoice_gross": "22168.86",
+    "emails_detected": 43
   },
   "reservations": [
     {
@@ -177,6 +177,29 @@
         "2027-02": {
           "nights": 9,
           "net": "218.19"
+        }
+      }
+    },
+    {
+      "apid": 20737,
+      "property_name": "Vizinho 3",
+      "rcode": "HM8RK35XMA",
+      "guest_name": "Botond K.",
+      "check_in": "2027-02-03",
+      "check_out": "2027-02-10",
+      "nights": 7,
+      "provider": "airbnb",
+      "net_amount": "290.16",
+      "host_commission": "53.22",
+      "gross_amount": "343.38",
+      "cleaning_fee": "0.00",
+      "invoiced": false,
+      "invoiced_value": null,
+      "archived": false,
+      "month_splits": {
+        "2027-02": {
+          "nights": 7,
+          "net": "290.16"
         }
       }
     },
@@ -10751,6 +10774,22 @@
   ],
   "emails": [
     {
+      "received_at_lisbon": "2026-12-21 22:14",
+      "event_type": "confirmed",
+      "rcode": "HM8RK35XMA",
+      "property_name": "Vizinho 3",
+      "airbnb_name": "Horizon Room Funchal with Free Parking",
+      "guest_name": "Botond K.",
+      "check_in": "2027-02-03",
+      "check_out": "2027-02-10",
+      "email_net_amount": "290.16",
+      "email_commission": "53.22",
+      "sync_status": "Na Hostkit",
+      "in_hostkit": true,
+      "invoiced": false,
+      "invoiced_value": null
+    },
+    {
       "received_at_lisbon": "2026-12-21 21:21",
       "event_type": "confirmed",
       "rcode": "HMYXSFC8ET",
@@ -11510,10 +11549,10 @@
     },
     {
       "month": "2027-02",
-      "nights": 44,
-      "reservation_touches": 9,
-      "net_amount": "2406.70",
-      "avg_net_per_night": "54.70"
+      "nights": 51,
+      "reservation_touches": 10,
+      "net_amount": "2696.86",
+      "avg_net_per_night": "52.88"
     },
     {
       "month": "2027-03",
@@ -11559,10 +11598,10 @@
     {
       "apid": 20737,
       "property_name": "Vizinho 3",
-      "nights": 192,
-      "reservation_count": 36,
-      "net_amount": "11295.74",
-      "avg_net_per_night": "58.83"
+      "nights": 199,
+      "reservation_count": 37,
+      "net_amount": "11585.90",
+      "avg_net_per_night": "58.22"
     },
     {
       "apid": 22233,
