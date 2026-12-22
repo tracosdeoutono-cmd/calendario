@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T10:26:37.683315+00:00",
+  "updated_at": "2026-12-22T21:14:54.794180+00:00",
   "rooms": {
     "Achada 4": [
       {
@@ -215,6 +215,14 @@
         "checkIn": "2027-01-20",
         "checkOut": "2027-01-27",
         "code": "HM9S892HBR",
+        "phone": "4",
+        "summary": "Reserved"
+      },
+      {
+        "room": "Impasse 3",
+        "checkIn": "2027-02-04",
+        "checkOut": "2027-02-13",
+        "code": "HMPDDJF45N",
         "phone": "4",
         "summary": "Reserved"
       }
