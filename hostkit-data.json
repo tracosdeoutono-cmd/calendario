@@ -1,5 +1,5 @@
 {
-  "generated_at_lisbon": "2026-12-22 09:30",
+  "generated_at_lisbon": "2026-12-22 09:37",
   "lookback_start": "2025-12-27",
   "lookback_end": "2028-06-14",
   "email_window_days": 30,
@@ -11755,24 +11755,6 @@
       }
     },
     {
-      "rcode": "HMYYN29AFY",
-      "property_name": "Achada 6",
-      "check_in": "2026-12-31",
-      "check_out": "2027-01-04",
-      "total_nights": 4,
-      "net_amount": "527.28",
-      "parts": {
-        "2026-12": {
-          "nights": 1,
-          "net": "131.82"
-        },
-        "2027-01": {
-          "nights": 3,
-          "net": "395.46"
-        }
-      }
-    },
-    {
       "rcode": "HM5FEX4BBX",
       "property_name": "Vizinho 2",
       "check_in": "2026-12-31",
@@ -11787,6 +11769,24 @@
         "2027-01": {
           "nights": 8,
           "net": "415.99"
+        }
+      }
+    },
+    {
+      "rcode": "HMYYN29AFY",
+      "property_name": "Achada 6",
+      "check_in": "2026-12-31",
+      "check_out": "2027-01-04",
+      "total_nights": 4,
+      "net_amount": "527.28",
+      "parts": {
+        "2026-12": {
+          "nights": 1,
+          "net": "131.82"
+        },
+        "2027-01": {
+          "nights": 3,
+          "net": "395.46"
         }
       }
     },
@@ -12439,24 +12439,6 @@
       }
     },
     {
-      "rcode": "HMR423K35J",
-      "property_name": "Achada 6",
-      "check_in": "2026-08-29",
-      "check_out": "2026-09-03",
-      "total_nights": 5,
-      "net_amount": "422.50",
-      "parts": {
-        "2026-08": {
-          "nights": 3,
-          "net": "253.50"
-        },
-        "2026-09": {
-          "nights": 2,
-          "net": "169.00"
-        }
-      }
-    },
-    {
       "rcode": "HM5Y2FWWZC",
       "property_name": "Vizinho 3",
       "check_in": "2026-08-29",
@@ -12489,6 +12471,24 @@
         "2026-09": {
           "nights": 2,
           "net": "118.64"
+        }
+      }
+    },
+    {
+      "rcode": "HMR423K35J",
+      "property_name": "Achada 6",
+      "check_in": "2026-08-29",
+      "check_out": "2026-09-03",
+      "total_nights": 5,
+      "net_amount": "422.50",
+      "parts": {
+        "2026-08": {
+          "nights": 3,
+          "net": "253.50"
+        },
+        "2026-09": {
+          "nights": 2,
+          "net": "169.00"
         }
       }
     },
@@ -12907,7 +12907,5 @@
       }
     }
   ],
-  "warnings": [
-    "apid=22237 archived=False: HTTP 522 [api_error]: {\"type\":\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-522/\",\"title\":\"Err"
-  ]
+  "warnings": []
 }
