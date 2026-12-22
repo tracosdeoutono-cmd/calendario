@@ -1,5 +1,5 @@
 {
-  "generated_at_lisbon": "2026-12-22 10:26",
+  "generated_at_lisbon": "2026-12-22 10:29",
   "lookback_start": "2025-12-27",
   "lookback_end": "2028-06-14",
   "email_window_days": 30,
@@ -8,10 +8,10 @@
     "total_reservations": 458,
     "invoiced_count": 398,
     "pending_invoice_count": 60,
-    "total_net_amount": "146946.45",
-    "total_host_commission": "21273.28",
+    "total_net_amount": "147018.28",
+    "total_host_commission": "21286.45",
     "total_invoiced_value": "145875.61",
-    "total_pending_invoice_gross": "22349.46",
+    "total_pending_invoice_gross": "22434.46",
     "emails_detected": 45
   },
   "reservations": [
@@ -1039,20 +1039,20 @@
       "rcode": "HMZP3F8M2F",
       "guest_name": "Mateusz Usz K.",
       "check_in": "2026-12-24",
-      "check_out": "2026-12-27",
-      "nights": 3,
+      "check_out": "2026-12-28",
+      "nights": 4,
       "provider": "airbnb",
-      "net_amount": "179.98",
-      "host_commission": "33.02",
-      "gross_amount": "213.00",
+      "net_amount": "251.81",
+      "host_commission": "46.19",
+      "gross_amount": "298.00",
       "cleaning_fee": "0.00",
       "invoiced": false,
       "invoiced_value": null,
       "archived": false,
       "month_splits": {
         "2026-12": {
-          "nights": 3,
-          "net": "179.98"
+          "nights": 4,
+          "net": "251.81"
         }
       }
     },
@@ -11613,10 +11613,10 @@
     },
     {
       "month": "2026-12",
-      "nights": 239,
+      "nights": 240,
       "reservation_touches": 59,
-      "net_amount": "13291.33",
-      "avg_net_per_night": "55.61"
+      "net_amount": "13363.16",
+      "avg_net_per_night": "55.68"
     },
     {
       "month": "2027-01",
@@ -11644,10 +11644,10 @@
     {
       "apid": 15492,
       "property_name": "Impasse 2",
-      "nights": 296,
+      "nights": 297,
       "reservation_count": 54,
-      "net_amount": "19558.21",
-      "avg_net_per_night": "66.08"
+      "net_amount": "19630.04",
+      "avg_net_per_night": "66.09"
     },
     {
       "apid": 15493,
