@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T21:37:10.448501+00:00",
+  "updated_at": "2026-12-24T00:15:22.295105+00:00",
   "rooms": {
     "Achada 4": [
       {
@@ -52,14 +52,6 @@
       }
     ],
     "Achada 6": [
-      {
-        "room": "Achada 6",
-        "checkIn": "2026-12-19",
-        "checkOut": "2026-12-22",
-        "code": "HMSZF334N8",
-        "phone": "4",
-        "summary": "Reserved"
-      },
       {
         "room": "Achada 6",
         "checkIn": "2026-12-31",
@@ -238,14 +230,6 @@
     "Achada 5": [
       {
         "room": "Achada 5",
-        "checkIn": "2026-12-15",
-        "checkOut": "2026-12-22",
-        "code": "HMBM32ZKTH",
-        "phone": "4",
-        "summary": "Reserved"
-      },
-      {
-        "room": "Achada 5",
         "checkIn": "2026-12-29",
         "checkOut": "2027-01-01",
         "code": "HMPKCR5QYW",
@@ -322,14 +306,6 @@
     "Vizinho 2": [
       {
         "room": "Vizinho 2",
-        "checkIn": "2026-12-18",
-        "checkOut": "2026-12-22",
-        "code": "HMZ98ZNH9B",
-        "phone": "4",
-        "summary": "Reserved"
-      },
-      {
-        "room": "Vizinho 2",
         "checkIn": "2026-12-22",
         "checkOut": "2026-12-25",
         "code": "HMR388ZHXZ",
@@ -364,14 +340,6 @@
     "Vizinho 3": [
       {
         "room": "Vizinho 3",
-        "checkIn": "2026-12-15",
-        "checkOut": "2026-12-22",
-        "code": "HMMCJKBJZF",
-        "phone": "4",
-        "summary": "Reserved"
-      },
-      {
-        "room": "Vizinho 3",
         "checkIn": "2026-12-30",
         "checkOut": "2027-01-11",
         "code": "HMP2F252D5",
@@ -398,14 +366,6 @@
     "Achada 3": [
       {
         "room": "Achada 3",
-        "checkIn": "2026-12-15",
-        "checkOut": "2026-12-22",
-        "code": "HMDDZMEESZ",
-        "phone": "4",
-        "summary": "Reserved"
-      },
-      {
-        "room": "Achada 3",
         "checkIn": "2026-12-29",
         "checkOut": "2027-01-02",
         "code": "HMW4Z5RQC4",
@@ -422,14 +382,6 @@
       }
     ],
     "Achada 1": [
-      {
-        "room": "Achada 1",
-        "checkIn": "2026-12-19",
-        "checkOut": "2026-12-22",
-        "code": "HM9HF4PQS8",
-        "phone": "4",
-        "summary": "Reserved"
-      },
       {
         "room": "Achada 1",
         "checkIn": "2026-12-22",
