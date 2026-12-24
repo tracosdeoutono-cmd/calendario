@@ -1,17 +1,17 @@
 {
-  "generated_at_lisbon": "2026-12-24 00:15",
+  "generated_at_lisbon": "2026-12-24 03:37",
   "lookback_start": "2025-12-29",
   "lookback_end": "2028-06-16",
   "email_window_days": 30,
   "min_email_age_minutes": 60,
   "summary": {
     "total_reservations": 461,
-    "invoiced_count": 399,
-    "pending_invoice_count": 62,
+    "invoiced_count": 402,
+    "pending_invoice_count": 59,
     "total_net_amount": "148039.19",
     "total_host_commission": "21473.72",
-    "total_invoiced_value": "146210.81",
-    "total_pending_invoice_gross": "23307.44",
+    "total_invoiced_value": "147038.13",
+    "total_pending_invoice_gross": "22480.12",
     "emails_detected": 48
   },
   "reservations": [
@@ -1161,8 +1161,8 @@
       "host_commission": "42.16",
       "gross_amount": "272.00",
       "cleaning_fee": "0.00",
-      "invoiced": false,
-      "invoiced_value": null,
+      "invoiced": true,
+      "invoiced_value": "272.00",
       "archived": false,
       "month_splits": {
         "2026-12": {
@@ -1276,8 +1276,8 @@
       "host_commission": "29.61",
       "gross_amount": "191.00",
       "cleaning_fee": "0.00",
-      "invoiced": false,
-      "invoiced_value": null,
+      "invoiced": true,
+      "invoiced_value": "191.00",
       "archived": false,
       "month_splits": {
         "2026-12": {
@@ -1349,8 +1349,8 @@
       "host_commission": "56.47",
       "gross_amount": "364.32",
       "cleaning_fee": "0.00",
-      "invoiced": false,
-      "invoiced_value": null,
+      "invoiced": true,
+      "invoiced_value": "364.32",
       "archived": false,
       "month_splits": {
         "2026-12": {
@@ -11397,8 +11397,8 @@
       "email_commission": "42.16",
       "sync_status": "Na Hostkit",
       "in_hostkit": true,
-      "invoiced": false,
-      "invoiced_value": null
+      "invoiced": true,
+      "invoiced_value": "272.00"
     },
     {
       "received_at_lisbon": "2026-12-13 16:03",
