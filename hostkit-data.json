@@ -1,5 +1,5 @@
 {
-  "generated_at_lisbon": "2026-12-25 17:59",
+  "generated_at_lisbon": "2026-12-25 22:29",
   "lookback_start": "2025-12-30",
   "lookback_end": "2028-06-17",
   "email_window_days": 30,
@@ -8,10 +8,10 @@
     "total_reservations": 463,
     "invoiced_count": 403,
     "pending_invoice_count": 60,
-    "total_net_amount": "148690.58",
-    "total_host_commission": "21593.21",
+    "total_net_amount": "148624.67",
+    "total_host_commission": "21581.12",
     "total_invoiced_value": "147249.13",
-    "total_pending_invoice_gross": "23040.00",
+    "total_pending_invoice_gross": "22962.00",
     "emails_detected": 50
   },
   "reservations": [
@@ -351,20 +351,20 @@
       "rcode": "HMQ45QWNRT",
       "guest_name": "Marina Van R.",
       "check_in": "2027-01-25",
-      "check_out": "2027-01-30",
-      "nights": 5,
+      "check_out": "2027-01-29",
+      "nights": 4,
       "provider": "airbnb",
-      "net_amount": "320.25",
-      "host_commission": "58.75",
-      "gross_amount": "379.00",
+      "net_amount": "254.34",
+      "host_commission": "46.66",
+      "gross_amount": "301.00",
       "cleaning_fee": "0.00",
       "invoiced": false,
       "invoiced_value": null,
       "archived": false,
       "month_splits": {
         "2027-01": {
-          "nights": 5,
-          "net": "320.25"
+          "nights": 4,
+          "net": "254.34"
         }
       }
     },
@@ -11815,10 +11815,10 @@
     },
     {
       "month": "2027-01",
-      "nights": 220,
+      "nights": 219,
       "reservation_touches": 36,
-      "net_amount": "12355.91",
-      "avg_net_per_night": "56.16"
+      "net_amount": "12290.00",
+      "avg_net_per_night": "56.12"
     },
     {
       "month": "2027-02",
@@ -11911,10 +11911,10 @@
     {
       "apid": 22236,
       "property_name": "Achada 1",
-      "nights": 165,
+      "nights": 164,
       "reservation_count": 32,
-      "net_amount": "10401.52",
-      "avg_net_per_night": "63.04"
+      "net_amount": "10335.61",
+      "avg_net_per_night": "63.02"
     },
     {
       "apid": 22234,
