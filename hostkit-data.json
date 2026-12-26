@@ -1,18 +1,18 @@
 {
-  "generated_at_lisbon": "2026-12-26 07:46",
+  "generated_at_lisbon": "2026-12-26 16:22",
   "lookback_start": "2025-12-31",
   "lookback_end": "2028-06-18",
   "email_window_days": 30,
   "min_email_age_minutes": 60,
   "summary": {
-    "total_reservations": 463,
+    "total_reservations": 464,
     "invoiced_count": 403,
-    "pending_invoice_count": 60,
-    "total_net_amount": "148624.67",
-    "total_host_commission": "21581.12",
+    "pending_invoice_count": 61,
+    "total_net_amount": "149018.44",
+    "total_host_commission": "21653.35",
     "total_invoiced_value": "147249.13",
-    "total_pending_invoice_gross": "22962.00",
-    "emails_detected": 50
+    "total_pending_invoice_gross": "23428.00",
+    "emails_detected": 51
   },
   "reservations": [
     {
@@ -1145,6 +1145,29 @@
         "2027-01": {
           "nights": 1,
           "net": "71.41"
+        }
+      }
+    },
+    {
+      "apid": 22237,
+      "property_name": "Achada 6",
+      "rcode": "HMH3MF4CSK",
+      "guest_name": "Joana P.",
+      "check_in": "2026-12-26",
+      "check_out": "2026-12-31",
+      "nights": 5,
+      "provider": "airbnb",
+      "net_amount": "393.77",
+      "host_commission": "72.23",
+      "gross_amount": "466.00",
+      "cleaning_fee": "0.00",
+      "invoiced": false,
+      "invoiced_value": null,
+      "archived": false,
+      "month_splits": {
+        "2026-12": {
+          "nights": 5,
+          "net": "393.77"
         }
       }
     },
@@ -10935,6 +10958,22 @@
   ],
   "emails": [
     {
+      "received_at_lisbon": "2026-12-26 16:17",
+      "event_type": "confirmed",
+      "rcode": "HMH3MF4CSK",
+      "property_name": "Achada 6",
+      "airbnb_name": "Blue Horizon Three Single Beds with Free Parking",
+      "guest_name": "Joana P.",
+      "check_in": "2026-12-26",
+      "check_out": "2026-12-31",
+      "email_net_amount": "393.77",
+      "email_commission": "72.23",
+      "sync_status": "Na Hostkit",
+      "in_hostkit": true,
+      "invoiced": false,
+      "invoiced_value": null
+    },
+    {
       "received_at_lisbon": "2026-12-25 17:55",
       "event_type": "confirmed",
       "rcode": "HMQ45QWNRT",
@@ -11808,10 +11847,10 @@
     },
     {
       "month": "2026-12",
-      "nights": 240,
-      "reservation_touches": 59,
-      "net_amount": "13363.16",
-      "avg_net_per_night": "55.68"
+      "nights": 245,
+      "reservation_touches": 60,
+      "net_amount": "13756.93",
+      "avg_net_per_night": "56.15"
     },
     {
       "month": "2027-01",
@@ -11863,10 +11902,10 @@
     {
       "apid": 22237,
       "property_name": "Achada 6",
-      "nights": 166,
-      "reservation_count": 39,
-      "net_amount": "12495.76",
-      "avg_net_per_night": "75.28"
+      "nights": 171,
+      "reservation_count": 40,
+      "net_amount": "12889.53",
+      "avg_net_per_night": "75.38"
     },
     {
       "apid": 20737,
