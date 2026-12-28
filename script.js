@@ -1212,9 +1212,11 @@ const calendars = [
     { name: "Achada 4", url: `${WORKER_BASE_URL}?room=achada4` },
     { name: "Achada 5", url: `${WORKER_BASE_URL}?room=achada5` },
     { name: "Achada 6", url: `${WORKER_BASE_URL}?room=achada6` },
+    { name: "Impasse 1", url: `${WORKER_BASE_URL}?room=impasse1` },
     { name: "Impasse 2", url: `${WORKER_BASE_URL}?room=impasse2` },
     { name: "Impasse 3", url: `${WORKER_BASE_URL}?room=impasse3` },
     { name: "Impasse 4", url: `${WORKER_BASE_URL}?room=impasse4` },
+    { name: "Impasse 5", url: `${WORKER_BASE_URL}?room=impasse5` },
     { name: "Impasse Villa", url: `${WORKER_BASE_URL}?room=impassevilla` },
     { name: "Vizinho 1", url: `${WORKER_BASE_URL}?room=vizinho1` },
     { name: "Vizinho 2", url: `${WORKER_BASE_URL}?room=vizinho2` },
@@ -1234,9 +1236,11 @@ const ROOM_LINEN = {
     "Achada 4":      { edredonCasal: 1, edredonSolteiro: 0, lencolCasal: 1, lencolSolteiro: 0, capaAlmofada: 2, toalhaGrande: 2, toalhaPequena: 2 },
     "Achada 5":      { edredonCasal: 1, edredonSolteiro: 0, lencolCasal: 1, lencolSolteiro: 0, capaAlmofada: 2, toalhaGrande: 2, toalhaPequena: 2 },
     "Achada 6":      { edredonCasal: 0, edredonSolteiro: 3, lencolCasal: 0, lencolSolteiro: 3, capaAlmofada: 3, toalhaGrande: 3, toalhaPequena: 3 },
+    "Impasse 1":     { edredonCasal: 1, edredonSolteiro: 0, lencolCasal: 1, lencolSolteiro: 0, capaAlmofada: 2, toalhaGrande: 2, toalhaPequena: 2 },
     "Impasse 2":     { edredonCasal: 1, edredonSolteiro: 0, lencolCasal: 1, lencolSolteiro: 0, capaAlmofada: 2, toalhaGrande: 2, toalhaPequena: 2 },
     "Impasse 3":     { edredonCasal: 0, edredonSolteiro: 2, lencolCasal: 0, lencolSolteiro: 2, capaAlmofada: 2, toalhaGrande: 2, toalhaPequena: 2 },
-    "Impasse 4":     { edredonCasal: 0, edredonSolteiro: 2, lencolCasal: 0, lencolSolteiro: 2, capaAlmofada: 2, toalhaGrande: 2, toalhaPequena: 3 }
+    "Impasse 4":     { edredonCasal: 0, edredonSolteiro: 2, lencolCasal: 0, lencolSolteiro: 2, capaAlmofada: 2, toalhaGrande: 2, toalhaPequena: 3 },
+    "Impasse 5":     { edredonCasal: 1, edredonSolteiro: 0, lencolCasal: 1, lencolSolteiro: 0, capaAlmofada: 2, toalhaGrande: 2, toalhaPequena: 2 }
 };
 
 const ROOM_BEDS_INFO = {
@@ -1249,9 +1253,11 @@ const ROOM_BEDS_INFO = {
     "Achada 4":  { pt: "1 cama de casal", es: "1 cama de matrimonio" },
     "Achada 5":  { pt: "1 cama de casal", es: "1 cama de matrimonio" },
     "Achada 6":  { pt: "3 camas de solteiro", es: "3 camas individuales" },
+    "Impasse 1": { pt: "1 cama de casal", es: "1 cama de matrimonio" },
     "Impasse 2": { pt: "1 cama de casal", es: "1 cama de matrimonio" },
     "Impasse 3": { pt: "2 camas de solteiro", es: "2 camas individuales" },
-    "Impasse 4": { pt: "2 camas de solteiro", es: "2 camas individuales" }
+    "Impasse 4": { pt: "2 camas de solteiro", es: "2 camas individuales" },
+    "Impasse 5": { pt: "1 cama de casal", es: "1 cama de matrimonio" }
 };
 
 const LINEN_ITEMS_DEF = [
@@ -2947,7 +2953,7 @@ function buildCustomCleaningsPanelHTML() {
     const houseTabs = [
         { key: "vizinho", label: "🏡 Vizinho (3)" },
         { key: "achada",  label: "🏘️ Achada (6)" },
-        { key: "impasse", label: "🏠 Impasse (3)" }
+        { key: "impasse", label: "🏠 Impasse (5)" }
     ];
 
     const currentHouseRooms = getHouseRooms(customSelectedHouse);
@@ -3516,11 +3522,11 @@ function showCleaningPlan() {
 
         if (settings.includeAddresses) {
             cPt.push("");
-            cPt.push("Endereço da minha casa: Impasse Romeiras 6");
+            cPt.push("Endereço da minha casa: Impasse Romeiras 6 (Impasse 1 e 5: nº 8)");
             cPt.push("Endereço da casa Funchal: Beco da Achada 3");
 
             cEs.push("");
-            cEs.push("Dirección de mi casa: Impasse Romeiras 6");
+            cEs.push("Dirección de mi casa: Impasse Romeiras 6 (Impasse 1 y 5: nº 8)");
             cEs.push("Dirección de la casa Funchal: Beco da Achada 3");
         }
 
@@ -3537,7 +3543,7 @@ function showCleaningPlan() {
 
 function getHouseRooms(h) {
     if(h==="achada") return ["Achada 1","Achada 2","Achada 3","Achada 4","Achada 5","Achada 6"];
-    if(h==="impasse") return ["Impasse 2","Impasse 3","Impasse 4"];
+    if(h==="impasse") return ["Impasse 1","Impasse 2","Impasse 3","Impasse 4","Impasse 5"];
     if(h==="vizinho") return ["Vizinho 1","Vizinho 2","Vizinho 3"]; return [];
 }
 
@@ -3566,7 +3572,7 @@ function calculateHouseStats(houseKey) {
 
 function showOccupancyPlan() {
     const houseRooms = getHouseRooms(selectedHouse), totalRooms = houseRooms.length;
-    const houseLabels = { achada: "Achada (6 Quartos)", impasse: "Impasse (3 Quartos)", vizinho: "Vizinho (3 Quartos)" };
+    const houseLabels = { achada: "Achada (6 Quartos)", impasse: "Impasse (5 Quartos)", vizinho: "Vizinho (3 Quartos)" };
     let html = renderNavigation();
     
     html += `<div style="margin-bottom: 25px; display: flex; gap: 6px; flex-wrap: nowrap; justify-content: space-between;">
@@ -6633,7 +6639,8 @@ function hkVerifyTimelineReservation(r, hkIndex) {
         const hkNights = hk.nights != null ? Number(hk.nights) : (!Number.isNaN(hkDateNights) ? Math.max(1, Math.round(hkDateNights)) : calNights);
 
         const hasValidValue = (netVal != null && netVal > 0) || (grossVal != null && grossVal > 0);
-        const sameRoom = !hk.property_name || hk.property_name === r.room;
+        const isSharedImpasseRoom = (r.room === "Impasse 1" || r.room === "Impasse 5") && hk.property_name === "Impasse 2";
+        const sameRoom = !hk.property_name || hk.property_name === r.room || isSharedImpasseRoom;
         const sameCheckIn = !hk.check_in || hk.check_in === ciStr;
         const sameCheckOut = !hk.check_out || hk.check_out === coStr;
         const sameDates = sameCheckIn && sameCheckOut;
@@ -6710,7 +6717,9 @@ function hkVerifyTimelineReservation(r, hkIndex) {
             invoiced: Boolean(hk.invoiced),
             invoicedValue: hk.invoiced_value,
             hkDetail: isExact
-                ? "Confirmado no Hostkit com o mesmo quarto, datas e valor."
+                ? (isSharedImpasseRoom
+                    ? "Confirmado no Hostkit (registado em Impasse 2) com as mesmas datas e valor."
+                    : "Confirmado no Hostkit com o mesmo quarto, datas e valor.")
                 : diffs.join(" · "),
             hkDiffs,
             hkSnapshotAt: hkIndex.generatedAt
@@ -6978,9 +6987,11 @@ function showTimelineCalendarView() {
         { house: "achada", label: "Achada", color: "#0284c7", name: "Achada 4" },
         { house: "achada", label: "Achada", color: "#0284c7", name: "Achada 5" },
         { house: "achada", label: "Achada", color: "#0284c7", name: "Achada 6" },
+        { house: "impasse", label: "Impasse", color: "#10b981", name: "Impasse 1" },
         { house: "impasse", label: "Impasse", color: "#10b981", name: "Impasse 2" },
         { house: "impasse", label: "Impasse", color: "#10b981", name: "Impasse 3" },
         { house: "impasse", label: "Impasse", color: "#10b981", name: "Impasse 4" },
+        { house: "impasse", label: "Impasse", color: "#10b981", name: "Impasse 5" },
         { house: "vizinho", label: "Vizinho", color: "#8b5cf6", name: "Vizinho 1" },
         { house: "vizinho", label: "Vizinho", color: "#8b5cf6", name: "Vizinho 2" },
         { house: "vizinho", label: "Vizinho", color: "#8b5cf6", name: "Vizinho 3" }
@@ -7512,7 +7523,7 @@ function showWorkerView() {
         if (settings.includeAddresses) {
             todayBodyHtml += `
                 <div style="margin-top: 14px; padding-top: 10px; border-top: 1px dashed rgba(0,0,0,0.1); font-size: 12px; color: #666; line-height: 1.5;">
-                    <div>📍 <b>${isEs ? 'Dirección Impasse:' : 'Morada Impasse:'}</b> Impasse Romeiras 6</div>
+                    <div>📍 <b>${isEs ? 'Dirección Impasse:' : 'Morada Impasse:'}</b> Impasse Romeiras 6 ${isEs ? '(Impasse 1 y 5: nº 8)' : '(Impasse 1 e 5: nº 8)'}</div>
                     <div>📍 <b>${isEs ? 'Dirección Funchal (Achada):' : 'Morada Funchal (Achada):'}</b> Beco da Achada 3</div>
                 </div>
             `;
@@ -7616,7 +7627,7 @@ function showWorkerView() {
         if (settings.includeAddresses) {
             tomorrowBodyHtml += `
                 <div style="margin-top: 14px; padding-top: 10px; border-top: 1px dashed rgba(0,0,0,0.1); font-size: 12px; color: #666; line-height: 1.5;">
-                    <div>📍 <b>${isEs ? 'Dirección Impasse:' : 'Morada Impasse:'}</b> Impasse Romeiras 6</div>
+                    <div>📍 <b>${isEs ? 'Dirección Impasse:' : 'Morada Impasse:'}</b> Impasse Romeiras 6 ${isEs ? '(Impasse 1 y 5: nº 8)' : '(Impasse 1 e 5: nº 8)'}</div>
                     <div>📍 <b>${isEs ? 'Dirección Funchal (Achada):' : 'Morada Funchal (Achada):'}</b> Beco da Achada 3</div>
                 </div>
             `;

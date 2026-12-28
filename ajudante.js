@@ -333,9 +333,11 @@ const calendars = [
     { name: "Achada 4", url: `${WORKER_BASE_URL}?room=achada4` },
     { name: "Achada 5", url: `${WORKER_BASE_URL}?room=achada5` },
     { name: "Achada 6", url: `${WORKER_BASE_URL}?room=achada6` },
+    { name: "Impasse 1", url: `${WORKER_BASE_URL}?room=impasse1` },
     { name: "Impasse 2", url: `${WORKER_BASE_URL}?room=impasse2` },
     { name: "Impasse 3", url: `${WORKER_BASE_URL}?room=impasse3` },
     { name: "Impasse 4", url: `${WORKER_BASE_URL}?room=impasse4` },
+    { name: "Impasse 5", url: `${WORKER_BASE_URL}?room=impasse5` },
     { name: "Impasse Villa", url: `${WORKER_BASE_URL}?room=impassevilla` },
     { name: "Vizinho 1", url: `${WORKER_BASE_URL}?room=vizinho1` },
     { name: "Vizinho 2", url: `${WORKER_BASE_URL}?room=vizinho2` },
@@ -352,9 +354,11 @@ const ROOM_BEDS_INFO = {
     "Achada 4":  { pt: "1 cama de casal", es: "1 cama de matrimonio" },
     "Achada 5":  { pt: "1 cama de casal", es: "1 cama de matrimonio" },
     "Achada 6":  { pt: "3 camas de solteiro", es: "3 camas individuales" },
+    "Impasse 1": { pt: "1 cama de casal", es: "1 cama de matrimonio" },
     "Impasse 2": { pt: "1 cama de casal", es: "1 cama de matrimonio" },
     "Impasse 3": { pt: "2 camas de solteiro", es: "2 camas individuales" },
-    "Impasse 4": { pt: "2 camas de solteiro", es: "2 camas individuales" }
+    "Impasse 4": { pt: "2 camas de solteiro", es: "2 camas individuales" },
+    "Impasse 5": { pt: "1 cama de casal", es: "1 cama de matrimonio" }
 };
 
 const result = document.getElementById("result");
@@ -1303,7 +1307,7 @@ function showWorkerView() {
         if (settings.includeAddresses) {
             todayBodyHtml += `
                 <div style="margin-top: 14px; padding-top: 10px; border-top: 1px dashed rgba(0,0,0,0.1); font-size: 12px; color: #666; line-height: 1.5;">
-                    <div>📍 <b>${isEs ? 'Dirección Impasse:' : 'Morada Impasse:'}</b> Impasse Romeiras 6</div>
+                    <div>📍 <b>${isEs ? 'Dirección Impasse:' : 'Morada Impasse:'}</b> Impasse Romeiras 6 ${isEs ? '(Impasse 1 y 5: nº 8)' : '(Impasse 1 e 5: nº 8)'}</div>
                     <div>📍 <b>${isEs ? 'Dirección Funchal (Achada):' : 'Morada Funchal (Achada):'}</b> Beco da Achada 3</div>
                 </div>
             `;
@@ -1419,7 +1423,7 @@ function showWorkerView() {
         if (settings.includeAddresses) {
             tomorrowBodyHtml += `
                 <div style="margin-top: 14px; padding-top: 10px; border-top: 1px dashed rgba(0,0,0,0.1); font-size: 12px; color: #666; line-height: 1.5;">
-                    <div>📍 <b>${isEs ? 'Dirección Impasse:' : 'Morada Impasse:'}</b> Impasse Romeiras 6</div>
+                    <div>📍 <b>${isEs ? 'Dirección Impasse:' : 'Morada Impasse:'}</b> Impasse Romeiras 6 ${isEs ? '(Impasse 1 y 5: nº 8)' : '(Impasse 1 e 5: nº 8)'}</div>
                     <div>📍 <b>${isEs ? 'Dirección Funchal (Achada):' : 'Morada Funchal (Achada):'}</b> Beco da Achada 3</div>
                 </div>
             `;
