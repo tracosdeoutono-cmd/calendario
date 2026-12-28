@@ -1116,6 +1116,7 @@
             background: linear-gradient(135deg, rgba(214, 37, 142, 0.08), rgba(248, 74, 78, 0.07));
             border: 1.5px solid rgba(214, 37, 142, 0.38);
             box-shadow: 0 4px 14px rgba(214, 37, 142, 0.08);
+            box-sizing: border-box;
         }
         .hk-fp-alter-title { font-size: 15px; font-weight: 800; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
         .hk-fp-alter-card {
@@ -1140,6 +1141,12 @@
             border: 1.5px solid rgba(220, 38, 38, 0.45);
             box-shadow: 0 4px 14px rgba(220, 38, 38, 0.1);
             color: #111827;
+            box-sizing: border-box;
+        }
+        /* Keep first top-of-page banner clear of floating 📅 toggle button */
+        #al-collapsible-header.header-collapsed + .hk-fp-sysalert-wrap,
+        #al-collapsible-header.header-collapsed + .hk-fp-alter-wrap {
+            margin-right: 58px;
         }
         .hk-fp-sysalert-wrap.warn-only {
             background: linear-gradient(135deg, rgba(245, 158, 11, 0.11), rgba(234, 88, 12, 0.06));
