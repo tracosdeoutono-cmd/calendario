@@ -1,5 +1,5 @@
 {
-  "generated_at_lisbon": "2026-12-28 18:57",
+  "generated_at_lisbon": "2026-12-28 22:26",
   "lookback_start": "2026-01-02",
   "lookback_end": "2028-06-20",
   "email_window_days": 30,
@@ -40,7 +40,8 @@
           "nights": 5,
           "net": "388.16"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22233,
@@ -63,7 +64,8 @@
           "nights": 4,
           "net": "285.61"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22237,
@@ -86,7 +88,8 @@
           "nights": 4,
           "net": "327.86"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15493,
@@ -109,7 +112,8 @@
           "nights": 5,
           "net": "327.86"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15492,
@@ -132,7 +136,8 @@
           "nights": 5,
           "net": "328.70"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22233,
@@ -155,7 +160,8 @@
           "nights": 5,
           "net": "294.06"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20736,
@@ -178,7 +184,8 @@
           "nights": 8,
           "net": "309.83"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22236,
@@ -201,7 +208,8 @@
           "nights": 6,
           "net": "402.22"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15439,
@@ -224,7 +232,8 @@
           "nights": 9,
           "net": "396.71"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15491,
@@ -247,7 +256,8 @@
           "nights": 9,
           "net": "486.87"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20737,
@@ -270,7 +280,8 @@
           "nights": 7,
           "net": "290.16"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20736,
@@ -293,7 +304,8 @@
           "nights": 4,
           "net": "162.24"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22233,
@@ -316,7 +328,8 @@
           "nights": 4,
           "net": "226.46"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22237,
@@ -343,7 +356,8 @@
           "nights": 4,
           "net": "266.97"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15439,
@@ -366,7 +380,8 @@
           "nights": 4,
           "net": "169.00"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22233,
@@ -389,7 +404,8 @@
           "nights": 5,
           "net": "259.41"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22236,
@@ -412,7 +428,8 @@
           "nights": 4,
           "net": "254.34"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20737,
@@ -435,7 +452,8 @@
           "nights": 8,
           "net": "331.14"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15493,
@@ -458,7 +476,8 @@
           "nights": 5,
           "net": "307.58"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15491,
@@ -481,7 +500,8 @@
           "nights": 7,
           "net": "322.12"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22233,
@@ -504,7 +524,8 @@
           "nights": 6,
           "net": "292.37"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22237,
@@ -527,7 +548,8 @@
           "nights": 5,
           "net": "313.49"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22232,
@@ -550,7 +572,8 @@
           "nights": 9,
           "net": "467.20"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22235,
@@ -573,7 +596,8 @@
           "nights": 7,
           "net": "282.20"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15493,
@@ -596,7 +620,8 @@
           "nights": 3,
           "net": "200.26"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20737,
@@ -619,7 +644,8 @@
           "nights": 4,
           "net": "172.38"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15439,
@@ -642,7 +668,8 @@
           "nights": 5,
           "net": "223.92"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22234,
@@ -665,7 +692,8 @@
           "nights": 4,
           "net": "223.08"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15491,
@@ -688,7 +716,8 @@
           "nights": 5,
           "net": "245.89"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22237,
@@ -711,7 +740,8 @@
           "nights": 7,
           "net": "354.49"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22232,
@@ -734,7 +764,8 @@
           "nights": 6,
           "net": "320.25"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22236,
@@ -757,7 +788,8 @@
           "nights": 6,
           "net": "360.81"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20736,
@@ -780,7 +812,8 @@
           "nights": 14,
           "net": "600.15"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22237,
@@ -803,7 +836,8 @@
           "nights": 3,
           "net": "189.28"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22235,
@@ -826,7 +860,8 @@
           "nights": 4,
           "net": "135.20"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15492,
@@ -853,7 +888,8 @@
           "nights": 2,
           "net": "112.05"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15439,
@@ -876,7 +912,8 @@
           "nights": 8,
           "net": "336.88"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22232,
@@ -899,7 +936,8 @@
           "nights": 7,
           "net": "499.17"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20736,
@@ -926,7 +964,8 @@
           "nights": 8,
           "net": "415.99"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22237,
@@ -953,7 +992,8 @@
           "nights": 3,
           "net": "395.46"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20737,
@@ -980,7 +1020,8 @@
           "nights": 10,
           "net": "536.41"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15491,
@@ -1007,7 +1048,8 @@
           "nights": 1,
           "net": "97.46"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22235,
@@ -1034,7 +1076,8 @@
           "nights": 10,
           "net": "613.50"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22232,
@@ -1057,7 +1100,8 @@
           "nights": 3,
           "net": "365.04"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22234,
@@ -1084,7 +1128,8 @@
           "nights": 1,
           "net": "131.40"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22236,
@@ -1111,7 +1156,8 @@
           "nights": 2,
           "net": "162.24"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15492,
@@ -1138,7 +1184,8 @@
           "nights": 1,
           "net": "98.02"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22235,
@@ -1165,7 +1212,8 @@
           "nights": 2,
           "net": "127.76"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15439,
@@ -1192,7 +1240,8 @@
           "nights": 1,
           "net": "71.41"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22237,
@@ -1215,7 +1264,8 @@
           "nights": 5,
           "net": "393.77"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15492,
@@ -1238,7 +1288,8 @@
           "nights": 4,
           "net": "251.81"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20736,
@@ -1260,6 +1311,18 @@
         "2026-12": {
           "nights": 3,
           "net": "119.99"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "63.90",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "78.10",
+          "pct": 55
         }
       }
     },
@@ -1284,7 +1347,8 @@
           "nights": 3,
           "net": "229.84"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22235,
@@ -1307,7 +1371,8 @@
           "nights": 7,
           "net": "283.24"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15492,
@@ -1330,7 +1395,8 @@
           "nights": 4,
           "net": "178.29"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22237,
@@ -1353,7 +1419,8 @@
           "nights": 3,
           "net": "186.74"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22236,
@@ -1376,7 +1443,8 @@
           "nights": 3,
           "net": "175.76"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20736,
@@ -1398,6 +1466,18 @@
         "2026-12": {
           "nights": 4,
           "net": "161.39"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "85.95",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "105.05",
+          "pct": 55
         }
       }
     },
@@ -1421,6 +1501,18 @@
         "2026-12": {
           "nights": 3,
           "net": "126.75"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "67.50",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "82.50",
+          "pct": 55
         }
       }
     },
@@ -1449,7 +1541,8 @@
           "nights": 15,
           "net": "1122.90"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20737,
@@ -1471,6 +1564,18 @@
         "2026-12": {
           "nights": 7,
           "net": "307.85"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "163.94",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "200.38",
+          "pct": 55
         }
       }
     },
@@ -1495,6 +1600,18 @@
           "nights": 3,
           "net": "114.07"
         }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "60.75",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "74.25",
+          "pct": 55
+        }
       }
     },
     {
@@ -1518,7 +1635,8 @@
           "nights": 2,
           "net": "84.50"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22237,
@@ -1541,7 +1659,8 @@
           "nights": 4,
           "net": "219.70"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22232,
@@ -1564,7 +1683,8 @@
           "nights": 7,
           "net": "366.93"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22234,
@@ -1587,7 +1707,8 @@
           "nights": 7,
           "net": "309.83"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22236,
@@ -1610,7 +1731,8 @@
           "nights": 3,
           "net": "131.82"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22235,
@@ -1633,7 +1755,8 @@
           "nights": 7,
           "net": "381.70"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15493,
@@ -1656,7 +1779,8 @@
           "nights": 7,
           "net": "392.59"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15491,
@@ -1679,7 +1803,8 @@
           "nights": 8,
           "net": "365.38"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20737,
@@ -1701,6 +1826,18 @@
         "2026-12": {
           "nights": 4,
           "net": "185.90"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "99.00",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "121.00",
+          "pct": 55
         }
       }
     },
@@ -1725,6 +1862,18 @@
           "nights": 4,
           "net": "163.08"
         }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "86.85",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "106.15",
+          "pct": 55
+        }
       }
     },
     {
@@ -1748,7 +1897,8 @@
           "nights": 1,
           "net": "54.92"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15492,
@@ -1771,7 +1921,8 @@
           "nights": 4,
           "net": "196.88"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22237,
@@ -1794,7 +1945,8 @@
           "nights": 3,
           "net": "207.87"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22233,
@@ -1817,7 +1969,8 @@
           "nights": 3,
           "net": "167.31"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22234,
@@ -1840,7 +1993,8 @@
           "nights": 1,
           "net": "42.25"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22236,
@@ -1863,7 +2017,8 @@
           "nights": 3,
           "net": "141.11"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22232,
@@ -1886,7 +2041,8 @@
           "nights": 3,
           "net": "169.84"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22235,
@@ -1909,7 +2065,8 @@
           "nights": 5,
           "net": "228.15"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20736,
@@ -1931,6 +2088,18 @@
         "2026-12": {
           "nights": 4,
           "net": "152.10"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "81.00",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "99.00",
+          "pct": 55
         }
       }
     },
@@ -1955,7 +2124,8 @@
           "nights": 4,
           "net": "220.54"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22233,
@@ -1978,7 +2148,8 @@
           "nights": 4,
           "net": "205.33"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22232,
@@ -2001,7 +2172,8 @@
           "nights": 3,
           "net": "129.28"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22233,
@@ -2024,7 +2196,8 @@
           "nights": 2,
           "net": "96.33"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22234,
@@ -2047,7 +2220,8 @@
           "nights": 7,
           "net": "354.49"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22237,
@@ -2070,7 +2244,8 @@
           "nights": 4,
           "net": "219.70"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22233,
@@ -2093,7 +2268,8 @@
           "nights": 3,
           "net": "177.45"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15493,
@@ -2116,7 +2292,8 @@
           "nights": 3,
           "net": "162.24"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22232,
@@ -2139,7 +2316,8 @@
           "nights": 4,
           "net": "221.39"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22234,
@@ -2162,7 +2340,8 @@
           "nights": 3,
           "net": "126.75"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20737,
@@ -2188,6 +2367,18 @@
         "2026-12": {
           "nights": 6,
           "net": "256.54"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "159.39",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "194.81",
+          "pct": 55
         }
       }
     },
@@ -2216,7 +2407,8 @@
           "nights": 3,
           "net": "138.16"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22235,
@@ -2243,7 +2435,8 @@
           "nights": 5,
           "net": "211.25"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15493,
@@ -2266,7 +2459,8 @@
           "nights": 3,
           "net": "147.03"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15492,
@@ -2293,7 +2487,8 @@
           "nights": 4,
           "net": "186.13"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22236,
@@ -2320,7 +2515,8 @@
           "nights": 9,
           "net": "489.76"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22237,
@@ -2343,7 +2539,8 @@
           "nights": 3,
           "net": "190.12"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22233,
@@ -2366,7 +2563,8 @@
           "nights": 3,
           "net": "167.31"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15493,
@@ -2389,7 +2587,8 @@
           "nights": 3,
           "net": "187.59"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15439,
@@ -2416,6 +2615,18 @@
           "nights": 2,
           "net": "74.63"
         }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "178.85",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "218.59",
+          "pct": 55
+        }
       }
     },
     {
@@ -2439,7 +2650,8 @@
           "nights": 4,
           "net": "237.44"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20736,
@@ -2466,6 +2678,18 @@
           "nights": 3,
           "net": "110.46"
         }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "215.69",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "263.63",
+          "pct": 55
+        }
       }
     },
     {
@@ -2489,7 +2713,8 @@
           "nights": 4,
           "net": "231.53"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22233,
@@ -2512,7 +2737,8 @@
           "nights": 3,
           "net": "158.86"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15491,
@@ -2535,7 +2761,8 @@
           "nights": 5,
           "net": "260.26"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22237,
@@ -2558,7 +2785,8 @@
           "nights": 3,
           "net": "185.90"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22232,
@@ -2581,7 +2809,8 @@
           "nights": 2,
           "net": "101.40"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22233,
@@ -2604,7 +2833,8 @@
           "nights": 3,
           "net": "160.55"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22234,
@@ -2627,7 +2857,8 @@
           "nights": 5,
           "net": "269.55"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22235,
@@ -2650,7 +2881,8 @@
           "nights": 7,
           "net": "324.18"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22236,
@@ -2673,7 +2905,8 @@
           "nights": 7,
           "net": "402.69"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15491,
@@ -2696,7 +2929,8 @@
           "nights": 2,
           "net": "84.50"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22237,
@@ -2719,7 +2953,8 @@
           "nights": 2,
           "net": "113.23"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22234,
@@ -2742,7 +2977,8 @@
           "nights": 3,
           "net": "151.25"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22232,
@@ -2765,7 +3001,8 @@
           "nights": 4,
           "net": "262.79"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20736,
@@ -2787,6 +3024,18 @@
         "2026-11": {
           "nights": 5,
           "net": "109.21"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "65.54",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "80.10",
+          "pct": 55
         }
       }
     },
@@ -2811,7 +3060,8 @@
           "nights": 7,
           "net": "359.16"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22237,
@@ -2834,7 +3084,8 @@
           "nights": 3,
           "net": "190.97"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15491,
@@ -2857,7 +3108,8 @@
           "nights": 4,
           "net": "201.95"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15492,
@@ -2880,7 +3132,8 @@
           "nights": 7,
           "net": "398.81"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22233,
@@ -2903,7 +3156,8 @@
           "nights": 5,
           "net": "269.55"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22234,
@@ -2926,7 +3180,8 @@
           "nights": 3,
           "net": "174.91"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22236,
@@ -2949,7 +3204,8 @@
           "nights": 5,
           "net": "327.86"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20737,
@@ -2971,6 +3227,18 @@
         "2026-11": {
           "nights": 14,
           "net": "635.14"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "338.24",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "413.40",
+          "pct": 55
         }
       }
     },
@@ -2995,6 +3263,18 @@
           "nights": 4,
           "net": "180.83"
         }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "96.30",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "117.70",
+          "pct": 55
+        }
       }
     },
     {
@@ -3018,7 +3298,8 @@
           "nights": 3,
           "net": "159.70"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22237,
@@ -3041,7 +3322,8 @@
           "nights": 3,
           "net": "201.95"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22235,
@@ -3064,7 +3346,8 @@
           "nights": 3,
           "net": "138.58"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22236,
@@ -3087,7 +3370,8 @@
           "nights": 2,
           "net": "87.88"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15439,
@@ -3109,6 +3393,18 @@
         "2026-11": {
           "nights": 5,
           "net": "250.12"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "133.20",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "162.80",
+          "pct": 55
         }
       }
     },
@@ -3133,7 +3429,8 @@
           "nights": 3,
           "net": "164.77"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22237,
@@ -3156,7 +3453,8 @@
           "nights": 2,
           "net": "109.00"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22232,
@@ -3179,7 +3477,8 @@
           "nights": 6,
           "net": "356.59"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22233,
@@ -3202,7 +3501,8 @@
           "nights": 5,
           "net": "325.32"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22234,
@@ -3225,7 +3525,8 @@
           "nights": 4,
           "net": "316.87"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22236,
@@ -3248,7 +3549,8 @@
           "nights": 3,
           "net": "149.56"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15492,
@@ -3271,7 +3573,8 @@
           "nights": 6,
           "net": "369.26"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22233,
@@ -3294,7 +3597,8 @@
           "nights": 2,
           "net": "96.33"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20736,
@@ -3316,6 +3620,18 @@
         "2026-11": {
           "nights": 4,
           "net": "207.87"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "110.70",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "135.30",
+          "pct": 55
         }
       }
     },
@@ -3340,7 +3656,8 @@
           "nights": 4,
           "net": "266.17"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20737,
@@ -3362,6 +3679,18 @@
         "2026-11": {
           "nights": 7,
           "net": "320.29"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "170.57",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "208.47",
+          "pct": 55
         }
       }
     },
@@ -3386,7 +3715,8 @@
           "nights": 3,
           "net": "162.24"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15492,
@@ -3409,7 +3739,8 @@
           "nights": 2,
           "net": "92.10"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22232,
@@ -3432,7 +3763,8 @@
           "nights": 5,
           "net": "328.70"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22233,
@@ -3455,7 +3787,8 @@
           "nights": 2,
           "net": "88.73"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22234,
@@ -3478,7 +3811,8 @@
           "nights": 3,
           "net": "194.35"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22237,
@@ -3501,7 +3835,8 @@
           "nights": 7,
           "net": "461.78"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15493,
@@ -3524,7 +3859,8 @@
           "nights": 3,
           "net": "178.29"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15491,
@@ -3547,7 +3883,8 @@
           "nights": 3,
           "net": "205.33"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22233,
@@ -3570,7 +3907,8 @@
           "nights": 3,
           "net": "194.35"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22236,
@@ -3593,7 +3931,8 @@
           "nights": 7,
           "net": "455.56"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20737,
@@ -3619,6 +3958,18 @@
         "2026-11": {
           "nights": 6,
           "net": "253.21"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "157.32",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "192.28",
+          "pct": 55
         }
       }
     },
@@ -3647,6 +3998,18 @@
           "nights": 8,
           "net": "400.79"
         }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "240.12",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "293.48",
+          "pct": 55
+        }
       }
     },
     {
@@ -3674,7 +4037,8 @@
           "nights": 1,
           "net": "54.08"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15493,
@@ -3701,7 +4065,8 @@
           "nights": 1,
           "net": "66.19"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15492,
@@ -3728,7 +4093,8 @@
           "nights": 3,
           "net": "153.11"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22233,
@@ -3755,7 +4121,8 @@
           "nights": 1,
           "net": "58.87"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22237,
@@ -3782,7 +4149,8 @@
           "nights": 1,
           "net": "69.71"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15439,
@@ -3804,6 +4172,18 @@
         "2026-10": {
           "nights": 3,
           "net": "152.10"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "81.00",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "99.00",
+          "pct": 55
         }
       }
     },
@@ -3832,7 +4212,8 @@
           "nights": 3,
           "net": "170.25"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22236,
@@ -3859,7 +4240,8 @@
           "nights": 1,
           "net": "52.22"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20737,
@@ -3881,6 +4263,18 @@
         "2026-10": {
           "nights": 4,
           "net": "214.63"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "114.30",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "139.70",
+          "pct": 55
         }
       }
     },
@@ -3909,6 +4303,18 @@
           "nights": 3,
           "net": "116.90"
         }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "166.01",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "202.91",
+          "pct": 55
+        }
       }
     },
     {
@@ -3936,7 +4342,8 @@
           "nights": 2,
           "net": "121.27"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22232,
@@ -3959,7 +4366,8 @@
           "nights": 2,
           "net": "124.21"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22235,
@@ -3982,7 +4390,8 @@
           "nights": 6,
           "net": "289.83"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15491,
@@ -4005,7 +4414,8 @@
           "nights": 7,
           "net": "384.04"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15492,
@@ -4028,7 +4438,8 @@
           "nights": 3,
           "net": "133.51"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22237,
@@ -4051,7 +4462,8 @@
           "nights": 4,
           "net": "285.61"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22233,
@@ -4074,7 +4486,8 @@
           "nights": 6,
           "net": "329.55"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22234,
@@ -4097,7 +4510,8 @@
           "nights": 3,
           "net": "210.40"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20736,
@@ -4119,6 +4533,18 @@
         "2026-10": {
           "nights": 3,
           "net": "149.56"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "79.65",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "97.35",
+          "pct": 55
         }
       }
     },
@@ -4143,7 +4569,8 @@
           "nights": 3,
           "net": "214.63"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22237,
@@ -4166,7 +4593,8 @@
           "nights": 2,
           "net": "104.78"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15439,
@@ -4188,6 +4616,18 @@
         "2026-10": {
           "nights": 5,
           "net": "259.41"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "138.15",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "168.85",
+          "pct": 55
         }
       }
     },
@@ -4212,7 +4652,8 @@
           "nights": 3,
           "net": "193.50"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22236,
@@ -4235,7 +4676,8 @@
           "nights": 7,
           "net": "437.68"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15493,
@@ -4258,7 +4700,8 @@
           "nights": 3,
           "net": "170.69"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15491,
@@ -4281,7 +4724,8 @@
           "nights": 4,
           "net": "212.09"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15492,
@@ -4304,7 +4748,8 @@
           "nights": 4,
           "net": "236.60"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15439,
@@ -4326,6 +4771,18 @@
         "2026-10": {
           "nights": 2,
           "net": "37.64"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "22.59",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "27.61",
+          "pct": 55
         }
       }
     },
@@ -4350,7 +4807,8 @@
           "nights": 7,
           "net": "426.79"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22234,
@@ -4373,7 +4831,8 @@
           "nights": 4,
           "net": "252.65"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22235,
@@ -4396,7 +4855,8 @@
           "nights": 7,
           "net": "345.94"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20737,
@@ -4418,6 +4878,18 @@
         "2026-10": {
           "nights": 7,
           "net": "315.62"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "168.08",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "205.44",
+          "pct": 55
         }
       }
     },
@@ -4442,6 +4914,18 @@
           "nights": 5,
           "net": "175.76"
         }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "93.60",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "114.40",
+          "pct": 55
+        }
       }
     },
     {
@@ -4465,7 +4949,8 @@
           "nights": 3,
           "net": "253.50"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22237,
@@ -4488,7 +4973,8 @@
           "nights": 7,
           "net": "544.18"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22234,
@@ -4511,7 +4997,8 @@
           "nights": 3,
           "net": "223.08"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22232,
@@ -4534,7 +5021,8 @@
           "nights": 5,
           "net": "361.66"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22236,
@@ -4557,7 +5045,8 @@
           "nights": 6,
           "net": "477.42"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20736,
@@ -4579,6 +5068,18 @@
         "2026-10": {
           "nights": 4,
           "net": "207.02"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "110.25",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "134.75",
+          "pct": 55
         }
       }
     },
@@ -4603,7 +5104,8 @@
           "nights": 7,
           "net": "474.21"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22233,
@@ -4626,7 +5128,8 @@
           "nights": 8,
           "net": "468.77"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22234,
@@ -4649,7 +5152,8 @@
           "nights": 2,
           "net": "121.68"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20737,
@@ -4671,6 +5175,18 @@
         "2026-10": {
           "nights": 4,
           "net": "234.06"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "124.65",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "152.35",
+          "pct": 55
         }
       }
     },
@@ -4695,6 +5211,18 @@
           "nights": 5,
           "net": "317.72"
         }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "169.20",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "206.80",
+          "pct": 55
+        }
       }
     },
     {
@@ -4718,7 +5246,8 @@
           "nights": 3,
           "net": "253.50"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22237,
@@ -4741,7 +5270,8 @@
           "nights": 3,
           "net": "179.98"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22235,
@@ -4764,7 +5294,8 @@
           "nights": 7,
           "net": "395.70"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15491,
@@ -4787,7 +5318,8 @@
           "nights": 3,
           "net": "141.96"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15492,
@@ -4810,7 +5342,8 @@
           "nights": 8,
           "net": "562.06"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22232,
@@ -4833,7 +5366,8 @@
           "nights": 5,
           "net": "375.18"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15493,
@@ -4856,7 +5390,8 @@
           "nights": 4,
           "net": "288.99"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22233,
@@ -4879,7 +5414,8 @@
           "nights": 3,
           "net": "181.67"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22236,
@@ -4902,7 +5438,8 @@
           "nights": 4,
           "net": "322.79"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15439,
@@ -4924,6 +5461,18 @@
         "2026-10": {
           "nights": 3,
           "net": "169.84"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "90.45",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "110.55",
+          "pct": 55
         }
       }
     },
@@ -4948,7 +5497,8 @@
           "nights": 3,
           "net": "267.02"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22234,
@@ -4971,7 +5521,8 @@
           "nights": 5,
           "net": "347.29"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15491,
@@ -4994,7 +5545,8 @@
           "nights": 4,
           "net": "281.38"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15492,
@@ -5017,7 +5569,8 @@
           "nights": 4,
           "net": "290.68"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22235,
@@ -5040,7 +5593,8 @@
           "nights": 6,
           "net": "321.94"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22236,
@@ -5063,7 +5617,8 @@
           "nights": 2,
           "net": "136.04"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22232,
@@ -5086,7 +5641,8 @@
           "nights": 4,
           "net": "253.50"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20737,
@@ -5108,6 +5664,18 @@
         "2026-10": {
           "nights": 8,
           "net": "411.24"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "219.01",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "267.67",
+          "pct": 55
         }
       }
     },
@@ -5132,6 +5700,18 @@
           "nights": 7,
           "net": "330.39"
         }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "175.95",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "215.05",
+          "pct": 55
+        }
       }
     },
     {
@@ -5155,7 +5735,8 @@
           "nights": 3,
           "net": "155.48"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22237,
@@ -5178,7 +5759,8 @@
           "nights": 4,
           "net": "375.18"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22234,
@@ -5201,7 +5783,8 @@
           "nights": 4,
           "net": "324.48"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15493,
@@ -5224,7 +5807,8 @@
           "nights": 4,
           "net": "338.00"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22235,
@@ -5247,7 +5831,8 @@
           "nights": 4,
           "net": "229.84"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15492,
@@ -5270,7 +5855,8 @@
           "nights": 5,
           "net": "398.84"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22232,
@@ -5293,7 +5879,8 @@
           "nights": 3,
           "net": "245.89"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15439,
@@ -5319,6 +5906,18 @@
         "2026-10": {
           "nights": 5,
           "net": "304.90"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "194.85",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "238.15",
+          "pct": 55
         }
       }
     },
@@ -5347,7 +5946,8 @@
           "nights": 1,
           "net": "82.53"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22232,
@@ -5370,7 +5970,8 @@
           "nights": 3,
           "net": "167.31"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22236,
@@ -5397,7 +5998,8 @@
           "nights": 5,
           "net": "369.75"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20737,
@@ -5423,6 +6025,18 @@
         "2026-10": {
           "nights": 2,
           "net": "109.50"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "204.10",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "249.46",
+          "pct": 55
         }
       }
     },
@@ -5451,7 +6065,8 @@
           "nights": 2,
           "net": "144.37"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22237,
@@ -5474,7 +6089,8 @@
           "nights": 4,
           "net": "371.80"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20736,
@@ -5496,6 +6112,18 @@
         "2026-09": {
           "nights": 5,
           "net": "324.48"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "172.80",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "211.20",
+          "pct": 55
         }
       }
     },
@@ -5520,7 +6148,8 @@
           "nights": 3,
           "net": "244.20"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22234,
@@ -5547,7 +6176,8 @@
           "nights": 1,
           "net": "70.85"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15439,
@@ -5569,6 +6199,18 @@
         "2026-09": {
           "nights": 3,
           "net": "202.80"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "108.00",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "132.00",
+          "pct": 55
         }
       }
     },
@@ -5593,7 +6235,8 @@
           "nights": 3,
           "net": "243.36"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20737,
@@ -5615,6 +6258,18 @@
         "2026-09": {
           "nights": 3,
           "net": "158.01"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "84.15",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "102.85",
+          "pct": 55
         }
       }
     },
@@ -5639,7 +6294,8 @@
           "nights": 2,
           "net": "0.00"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15492,
@@ -5662,7 +6318,8 @@
           "nights": 5,
           "net": "350.67"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22233,
@@ -5689,7 +6346,8 @@
           "nights": 3,
           "net": "202.48"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22237,
@@ -5712,7 +6370,8 @@
           "nights": 4,
           "net": "340.53"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22235,
@@ -5735,7 +6394,8 @@
           "nights": 8,
           "net": "415.13"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20736,
@@ -5757,6 +6417,18 @@
         "2026-09": {
           "nights": 4,
           "net": "287.30"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "153.00",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "187.00",
+          "pct": 55
         }
       }
     },
@@ -5781,7 +6453,8 @@
           "nights": 4,
           "net": "395.46"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15493,
@@ -5804,7 +6477,8 @@
           "nights": 5,
           "net": "485.87"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15491,
@@ -5827,7 +6501,8 @@
           "nights": 4,
           "net": "354.90"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22237,
@@ -5850,7 +6525,8 @@
           "nights": 4,
           "net": "425.88"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22233,
@@ -5873,7 +6549,8 @@
           "nights": 5,
           "net": "363.35"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22236,
@@ -5896,7 +6573,8 @@
           "nights": 9,
           "net": "748.64"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22235,
@@ -5919,7 +6597,8 @@
           "nights": 4,
           "net": "270.40"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15439,
@@ -5941,6 +6620,18 @@
         "2026-09": {
           "nights": 7,
           "net": "544.18"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "289.80",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "354.20",
+          "pct": 55
         }
       }
     },
@@ -5965,7 +6656,8 @@
           "nights": 5,
           "net": "365.04"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20737,
@@ -5987,6 +6679,18 @@
         "2026-09": {
           "nights": 4,
           "net": "270.40"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "144.00",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "176.00",
+          "pct": 55
         }
       }
     },
@@ -6011,7 +6715,8 @@
           "nights": 3,
           "net": "266.17"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15492,
@@ -6034,7 +6739,8 @@
           "nights": 7,
           "net": "598.60"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22235,
@@ -6057,7 +6763,8 @@
           "nights": 5,
           "net": "346.45"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20736,
@@ -6079,6 +6786,18 @@
         "2026-09": {
           "nights": 7,
           "net": "384.04"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "204.52",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "249.96",
+          "pct": 55
         }
       }
     },
@@ -6103,7 +6822,8 @@
           "nights": 4,
           "net": "324.48"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20737,
@@ -6125,6 +6845,18 @@
         "2026-09": {
           "nights": 3,
           "net": "209.56"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "111.60",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "136.40",
+          "pct": 55
         }
       }
     },
@@ -6149,6 +6881,18 @@
           "nights": 2,
           "net": "107.31"
         }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "57.15",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "69.85",
+          "pct": 55
+        }
       }
     },
     {
@@ -6172,7 +6916,8 @@
           "nights": 3,
           "net": "219.70"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22232,
@@ -6195,7 +6940,8 @@
           "nights": 11,
           "net": "892.32"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15439,
@@ -6217,6 +6963,18 @@
         "2026-09": {
           "nights": 4,
           "net": "270.40"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": true,
+          "value": "144.00",
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "176.00",
+          "pct": 55
         }
       }
     },
@@ -6241,7 +6999,8 @@
           "nights": 3,
           "net": "255.19"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22237,
@@ -6264,7 +7023,8 @@
           "nights": 6,
           "net": "507.00"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22233,
@@ -6287,7 +7047,8 @@
           "nights": 7,
           "net": "544.18"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22235,
@@ -6310,7 +7071,8 @@
           "nights": 4,
           "net": "270.40"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20737,
@@ -6332,6 +7094,18 @@
         "2026-09": {
           "nights": 2,
           "net": "160.55"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": false,
+          "value": null,
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "104.50",
+          "pct": 55
         }
       }
     },
@@ -6356,7 +7130,8 @@
           "nights": 4,
           "net": "392.08"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15492,
@@ -6379,7 +7154,8 @@
           "nights": 3,
           "net": "278.85"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22233,
@@ -6402,7 +7178,8 @@
           "nights": 2,
           "net": "152.10"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22236,
@@ -6425,7 +7202,8 @@
           "nights": 4,
           "net": "0.00"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22236,
@@ -6448,7 +7226,8 @@
           "nights": 4,
           "net": "402.22"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22234,
@@ -6471,7 +7250,8 @@
           "nights": 5,
           "net": "439.40"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20736,
@@ -6493,6 +7273,18 @@
         "2026-09": {
           "nights": 5,
           "net": "359.12"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": false,
+          "value": null,
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "233.75",
+          "pct": 55
         }
       }
     },
@@ -6517,6 +7309,18 @@
           "nights": 3,
           "net": "185.05"
         }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": false,
+          "value": null,
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "120.45",
+          "pct": 55
+        }
       }
     },
     {
@@ -6540,7 +7344,8 @@
           "nights": 3,
           "net": "203.64"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15493,
@@ -6563,7 +7368,8 @@
           "nights": 3,
           "net": "316.87"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22232,
@@ -6586,7 +7392,8 @@
           "nights": 6,
           "net": "507.00"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22233,
@@ -6609,7 +7416,8 @@
           "nights": 4,
           "net": "338.00"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22234,
@@ -6632,7 +7440,8 @@
           "nights": 3,
           "net": "220.54"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22235,
@@ -6655,7 +7464,8 @@
           "nights": 3,
           "net": "202.80"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20736,
@@ -6677,6 +7487,18 @@
         "2026-09": {
           "nights": 4,
           "net": "234.06"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": false,
+          "value": null,
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "152.35",
+          "pct": 55
         }
       }
     },
@@ -6701,7 +7523,8 @@
           "nights": 8,
           "net": "730.08"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22236,
@@ -6724,7 +7547,8 @@
           "nights": 3,
           "net": "278.85"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15439,
@@ -6746,6 +7570,18 @@
         "2026-09": {
           "nights": 4,
           "net": "338.00"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": false,
+          "value": null,
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "220.00",
+          "pct": 55
         }
       }
     },
@@ -6770,7 +7606,8 @@
           "nights": 8,
           "net": "653.02"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15492,
@@ -6793,7 +7630,8 @@
           "nights": 7,
           "net": "641.33"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22233,
@@ -6816,7 +7654,8 @@
           "nights": 3,
           "net": "253.50"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22232,
@@ -6839,7 +7678,8 @@
           "nights": 4,
           "net": "324.48"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20736,
@@ -6865,6 +7705,18 @@
         "2026-09": {
           "nights": 2,
           "net": "124.49"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": false,
+          "value": null,
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "121.55",
+          "pct": 55
         }
       }
     },
@@ -6893,7 +7745,8 @@
           "nights": 2,
           "net": "177.45"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20737,
@@ -6920,6 +7773,18 @@
           "nights": 5,
           "net": "388.70"
         }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": false,
+          "value": null,
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "404.80",
+          "pct": 55
+        }
       }
     },
     {
@@ -6942,6 +7807,18 @@
         "2026-08": {
           "nights": 3,
           "net": "228.15"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": false,
+          "value": null,
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "148.50",
+          "pct": 55
         }
       }
     },
@@ -6966,7 +7843,8 @@
           "nights": 3,
           "net": "278.85"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22237,
@@ -6993,7 +7871,8 @@
           "nights": 2,
           "net": "169.00"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22232,
@@ -7016,7 +7895,8 @@
           "nights": 3,
           "net": "253.50"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22235,
@@ -7043,7 +7923,8 @@
           "nights": 2,
           "net": "118.64"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15491,
@@ -7066,7 +7947,8 @@
           "nights": 4,
           "net": "256.88"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15492,
@@ -7089,7 +7971,8 @@
           "nights": 2,
           "net": "131.82"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20737,
@@ -7111,6 +7994,18 @@
         "2026-08": {
           "nights": 3,
           "net": "143.65"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": false,
+          "value": null,
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "93.50",
+          "pct": 55
         }
       }
     },
@@ -7134,6 +8029,18 @@
         "2026-08": {
           "nights": 3,
           "net": "202.80"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": false,
+          "value": null,
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "132.00",
+          "pct": 55
         }
       }
     },
@@ -7162,7 +8069,8 @@
           "nights": 1,
           "net": "77.74"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22234,
@@ -7189,7 +8097,8 @@
           "nights": 1,
           "net": "81.12"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20736,
@@ -7211,6 +8120,18 @@
         "2026-08": {
           "nights": 6,
           "net": "430.95"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": false,
+          "value": null,
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "280.50",
+          "pct": 55
         }
       }
     },
@@ -7235,7 +8156,8 @@
           "nights": 4,
           "net": "324.48"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22235,
@@ -7258,7 +8180,8 @@
           "nights": 7,
           "net": "473.20"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20736,
@@ -7280,6 +8203,18 @@
         "2026-08": {
           "nights": 3,
           "net": "215.47"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": false,
+          "value": null,
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "140.25",
+          "pct": 55
         }
       }
     },
@@ -7304,7 +8239,8 @@
           "nights": 9,
           "net": "734.64"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22237,
@@ -7327,7 +8263,8 @@
           "nights": 3,
           "net": "283.92"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22232,
@@ -7350,7 +8287,8 @@
           "nights": 7,
           "net": "598.60"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15491,
@@ -7373,7 +8311,8 @@
           "nights": 4,
           "net": "278.85"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15492,
@@ -7396,7 +8335,8 @@
           "nights": 8,
           "net": "749.41"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22236,
@@ -7423,7 +8363,8 @@
           "nights": 1,
           "net": "0.00"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20736,
@@ -7445,6 +8386,18 @@
         "2026-08": {
           "nights": 3,
           "net": "240.82"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": false,
+          "value": null,
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "156.75",
+          "pct": 55
         }
       }
     },
@@ -7469,7 +8422,8 @@
           "nights": 7,
           "net": "598.60"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22237,
@@ -7492,7 +8446,8 @@
           "nights": 3,
           "net": "253.50"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22232,
@@ -7515,7 +8470,8 @@
           "nights": 3,
           "net": "283.92"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20737,
@@ -7537,6 +8493,18 @@
         "2026-08": {
           "nights": 6,
           "net": "582.00"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": false,
+          "value": null,
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "330.00",
+          "pct": 55
         }
       }
     },
@@ -7561,7 +8529,8 @@
           "nights": 3,
           "net": "291.52"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22234,
@@ -7584,7 +8553,8 @@
           "nights": 7,
           "net": "591.50"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15493,
@@ -7607,7 +8577,8 @@
           "nights": 7,
           "net": "680.22"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22235,
@@ -7630,7 +8601,8 @@
           "nights": 3,
           "net": "192.66"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22237,
@@ -7653,7 +8625,8 @@
           "nights": 4,
           "net": "326.10"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15439,
@@ -7675,6 +8648,18 @@
         "2026-08": {
           "nights": 5,
           "net": "514.20"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": false,
+          "value": null,
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "291.88",
+          "pct": 55
         }
       }
     },
@@ -7699,7 +8684,8 @@
           "nights": 3,
           "net": "304.20"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22233,
@@ -7722,7 +8708,8 @@
           "nights": 7,
           "net": "544.18"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20737,
@@ -7744,6 +8731,18 @@
         "2026-08": {
           "nights": 5,
           "net": "380.25"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": false,
+          "value": null,
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "247.50",
+          "pct": 55
         }
       }
     },
@@ -7768,6 +8767,18 @@
           "nights": 7,
           "net": "380.93"
         }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": false,
+          "value": null,
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "247.94",
+          "pct": 55
+        }
       }
     },
     {
@@ -7791,7 +8802,8 @@
           "nights": 7,
           "net": "642.91"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22236,
@@ -7814,7 +8826,8 @@
           "nights": 10,
           "net": "1000.48"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15493,
@@ -7837,7 +8850,8 @@
           "nights": 4,
           "net": "422.50"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15491,
@@ -7860,7 +8874,8 @@
           "nights": 9,
           "net": "611.04"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22237,
@@ -7883,7 +8898,8 @@
           "nights": 6,
           "net": "567.84"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22232,
@@ -7906,7 +8922,8 @@
           "nights": 4,
           "net": "324.48"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22235,
@@ -7929,7 +8946,8 @@
           "nights": 6,
           "net": "432.64"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20737,
@@ -7951,6 +8969,18 @@
         "2026-08": {
           "nights": 5,
           "net": "380.25"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": false,
+          "value": null,
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "247.50",
+          "pct": 55
         }
       }
     },
@@ -7975,6 +9005,18 @@
           "nights": 3,
           "net": "278.85"
         }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": false,
+          "value": null,
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "181.50",
+          "pct": 55
+        }
       }
     },
     {
@@ -7998,7 +9040,8 @@
           "nights": 6,
           "net": "500.24"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22236,
@@ -8021,7 +9064,8 @@
           "nights": 3,
           "net": "243.36"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15492,
@@ -8044,7 +9088,8 @@
           "nights": 3,
           "net": "291.52"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22232,
@@ -8071,7 +9116,8 @@
           "nights": 2,
           "net": "162.24"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22233,
@@ -8098,7 +9144,8 @@
           "nights": 8,
           "net": "0.00"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15439,
@@ -8120,6 +9167,18 @@
         "2026-07": {
           "nights": 3,
           "net": "202.80"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": false,
+          "value": null,
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "132.00",
+          "pct": 55
         }
       }
     },
@@ -8148,7 +9207,8 @@
           "nights": 1,
           "net": "69.59"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22236,
@@ -8171,7 +9231,8 @@
           "nights": 4,
           "net": "297.44"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15492,
@@ -8194,7 +9255,8 @@
           "nights": 4,
           "net": "349.20"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22232,
@@ -8217,7 +9279,8 @@
           "nights": 4,
           "net": "324.48"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22234,
@@ -8244,7 +9307,8 @@
           "nights": 2,
           "net": "152.58"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22236,
@@ -8267,7 +9331,8 @@
           "nights": 1,
           "net": "108.16"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20737,
@@ -8289,6 +9354,18 @@
         "2026-07": {
           "nights": 6,
           "net": "421.89"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": false,
+          "value": null,
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "239.46",
+          "pct": 55
         }
       }
     },
@@ -8317,6 +9394,18 @@
           "nights": 8,
           "net": "512.05"
         }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": false,
+          "value": null,
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "624.91",
+          "pct": 55
+        }
       }
     },
     {
@@ -8340,7 +9429,8 @@
           "nights": 2,
           "net": "175.76"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22235,
@@ -8363,7 +9453,8 @@
           "nights": 4,
           "net": "216.32"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15439,
@@ -8385,6 +9476,18 @@
         "2026-07": {
           "nights": 4,
           "net": "263.06"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": false,
+          "value": null,
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "149.30",
+          "pct": 55
         }
       }
     },
@@ -8409,7 +9512,8 @@
           "nights": 7,
           "net": "297.44"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22236,
@@ -8432,7 +9536,8 @@
           "nights": 3,
           "net": "202.80"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15493,
@@ -8459,7 +9564,8 @@
           "nights": 1,
           "net": "118.69"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22237,
@@ -8482,7 +9588,8 @@
           "nights": 7,
           "net": "473.20"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15491,
@@ -8505,7 +9612,8 @@
           "nights": 6,
           "net": "407.40"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22232,
@@ -8528,7 +9636,8 @@
           "nights": 5,
           "net": "304.20"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22235,
@@ -8551,7 +9660,8 @@
           "nights": 3,
           "net": "182.52"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22234,
@@ -8574,7 +9684,8 @@
           "nights": 4,
           "net": "270.40"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15439,
@@ -8596,6 +9707,18 @@
         "2026-07": {
           "nights": 3,
           "net": "197.28"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": false,
+          "value": null,
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "111.97",
+          "pct": 55
         }
       }
     },
@@ -8620,7 +9743,8 @@
           "nights": 4,
           "net": "324.48"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20737,
@@ -8642,6 +9766,18 @@
         "2026-07": {
           "nights": 7,
           "net": "468.51"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": false,
+          "value": null,
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "265.65",
+          "pct": 55
         }
       }
     },
@@ -8666,7 +9802,8 @@
           "nights": 5,
           "net": "338.00"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 22237,
@@ -8689,7 +9826,8 @@
           "nights": 3,
           "net": "202.80"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15493,
@@ -8712,7 +9850,8 @@
           "nights": 7,
           "net": "606.50"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20736,
@@ -8734,6 +9873,18 @@
         "2026-07": {
           "nights": 6,
           "net": "330.11"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": false,
+          "value": null,
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "187.34",
+          "pct": 55
         }
       }
     },
@@ -8758,6 +9909,18 @@
           "nights": 7,
           "net": "562.21"
         }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": false,
+          "value": null,
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "318.78",
+          "pct": 55
+        }
       }
     },
     {
@@ -8780,6 +9943,18 @@
         "2026-07": {
           "nights": 7,
           "net": "468.51"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": false,
+          "value": null,
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "265.65",
+          "pct": 55
         }
       }
     },
@@ -8804,7 +9979,8 @@
           "nights": 3,
           "net": "226.36"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15491,
@@ -8827,7 +10003,8 @@
           "nights": 6,
           "net": "461.46"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15492,
@@ -8850,7 +10027,8 @@
           "nights": 14,
           "net": "975.91"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15493,
@@ -8873,7 +10051,8 @@
           "nights": 3,
           "net": "240.15"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20736,
@@ -8895,6 +10074,18 @@
         "2026-07": {
           "nights": 7,
           "net": "312.34"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": false,
+          "value": null,
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "177.10",
+          "pct": 55
         }
       }
     },
@@ -8919,7 +10110,8 @@
           "nights": 3,
           "net": "195.69"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20737,
@@ -8941,6 +10133,18 @@
         "2026-07": {
           "nights": 3,
           "net": "203.70"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": false,
+          "value": null,
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "115.50",
+          "pct": 55
         }
       }
     },
@@ -8965,7 +10169,8 @@
           "nights": 4,
           "net": "291.00"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15439,
@@ -8987,6 +10192,18 @@
         "2026-07": {
           "nights": 8,
           "net": "642.53"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": false,
+          "value": null,
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "364.32",
+          "pct": 55
         }
       }
     },
@@ -9011,6 +10228,18 @@
           "nights": 3,
           "net": "196.88"
         }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": false,
+          "value": null,
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "111.75",
+          "pct": 55
+        }
       }
     },
     {
@@ -9034,7 +10263,8 @@
           "nights": 4,
           "net": "293.12"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20736,
@@ -9060,6 +10290,18 @@
         "2026-07": {
           "nights": 6,
           "net": "313.61"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": false,
+          "value": null,
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "207.46",
+          "pct": 55
         }
       }
     },
@@ -9088,6 +10330,18 @@
           "nights": 1,
           "net": "58.20"
         }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": false,
+          "value": null,
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "99.00",
+          "pct": 55
+        }
       }
     },
     {
@@ -9115,7 +10369,8 @@
           "nights": 3,
           "net": "202.70"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15491,
@@ -9142,7 +10397,8 @@
           "nights": 4,
           "net": "242.24"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20736,
@@ -9164,6 +10420,18 @@
         "2026-06": {
           "nights": 4,
           "net": "245.63"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": false,
+          "value": null,
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "139.42",
+          "pct": 55
         }
       }
     },
@@ -9192,6 +10460,18 @@
           "nights": 3,
           "net": "205.25"
         }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": false,
+          "value": null,
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "349.14",
+          "pct": 55
+        }
       }
     },
     {
@@ -9215,7 +10495,8 @@
           "nights": 5,
           "net": "372.79"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15492,
@@ -9238,7 +10519,8 @@
           "nights": 3,
           "net": "232.80"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15493,
@@ -9261,7 +10543,8 @@
           "nights": 1,
           "net": "106.70"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20737,
@@ -9283,6 +10566,18 @@
         "2026-06": {
           "nights": 7,
           "net": "476.53"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": false,
+          "value": null,
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "270.44",
+          "pct": 55
         }
       }
     },
@@ -9307,6 +10602,18 @@
           "nights": 3,
           "net": "203.70"
         }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": false,
+          "value": null,
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "115.50",
+          "pct": 55
+        }
       }
     },
     {
@@ -9330,7 +10637,8 @@
           "nights": 4,
           "net": "271.60"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20736,
@@ -9352,6 +10660,18 @@
         "2026-06": {
           "nights": 4,
           "net": "203.70"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": false,
+          "value": null,
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "101.85",
+          "pct": 55
         }
       }
     },
@@ -9376,6 +10696,18 @@
           "nights": 3,
           "net": "203.70"
         }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": false,
+          "value": null,
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "105.00",
+          "pct": 55
+        }
       }
     },
     {
@@ -9399,7 +10731,8 @@
           "nights": 4,
           "net": "263.69"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15493,
@@ -9422,7 +10755,8 @@
           "nights": 9,
           "net": "803.16"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20736,
@@ -9444,6 +10778,18 @@
         "2026-06": {
           "nights": 3,
           "net": "145.50"
+        }
+      },
+      "invoice_splits": {
+        "martim": {
+          "invoiced": false,
+          "value": null,
+          "pct": 45
+        },
+        "vizinho": {
+          "invoiced": true,
+          "value": "75.00",
+          "pct": 55
         }
       }
     },
@@ -9468,7 +10814,8 @@
           "nights": 3,
           "net": "247.35"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20737,
@@ -9491,7 +10838,8 @@
           "nights": 3,
           "net": "67.90"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15439,
@@ -9514,7 +10862,8 @@
           "nights": 4,
           "net": "232.80"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15493,
@@ -9541,7 +10890,8 @@
           "nights": 1,
           "net": "50.92"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15491,
@@ -9568,7 +10918,8 @@
           "nights": 9,
           "net": "546.15"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20737,
@@ -9595,7 +10946,8 @@
           "nights": 3,
           "net": "186.24"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15439,
@@ -9618,7 +10970,8 @@
           "nights": 3,
           "net": "198.85"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20737,
@@ -9641,7 +10994,8 @@
           "nights": 3,
           "net": "194.00"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20736,
@@ -9668,7 +11022,8 @@
           "nights": 1,
           "net": "63.74"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15492,
@@ -9695,7 +11050,8 @@
           "nights": 3,
           "net": "31.10"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20736,
@@ -9718,7 +11074,8 @@
           "nights": 4,
           "net": "252.20"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15491,
@@ -9741,7 +11098,8 @@
           "nights": 3,
           "net": "232.80"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20737,
@@ -9764,7 +11122,8 @@
           "nights": 4,
           "net": "279.36"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15439,
@@ -9787,7 +11146,8 @@
           "nights": 3,
           "net": "62.08"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20736,
@@ -9810,7 +11170,8 @@
           "nights": 2,
           "net": "126.10"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15491,
@@ -9833,7 +11194,8 @@
           "nights": 5,
           "net": "485.00"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20737,
@@ -9856,7 +11218,8 @@
           "nights": 4,
           "net": "294.88"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20736,
@@ -9879,7 +11242,8 @@
           "nights": 3,
           "net": "186.24"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15493,
@@ -9902,7 +11266,8 @@
           "nights": 10,
           "net": "892.40"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15492,
@@ -9925,7 +11290,8 @@
           "nights": 7,
           "net": "626.44"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20737,
@@ -9948,7 +11314,8 @@
           "nights": 3,
           "net": "209.52"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 20736,
@@ -9971,7 +11338,8 @@
           "nights": 3,
           "net": "158.30"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15439,
@@ -9994,7 +11362,8 @@
           "nights": 7,
           "net": "566.48"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15491,
@@ -10017,7 +11386,8 @@
           "nights": 4,
           "net": "385.24"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15492,
@@ -10040,7 +11410,8 @@
           "nights": 3,
           "net": "232.80"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15493,
@@ -10063,7 +11434,8 @@
           "nights": 6,
           "net": "582.00"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15491,
@@ -10086,7 +11458,8 @@
           "nights": 3,
           "net": "320.10"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15493,
@@ -10109,7 +11482,8 @@
           "nights": 3,
           "net": "291.00"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15492,
@@ -10132,7 +11506,8 @@
           "nights": 7,
           "net": "630.93"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15491,
@@ -10155,7 +11530,8 @@
           "nights": 3,
           "net": "247.35"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15493,
@@ -10178,7 +11554,8 @@
           "nights": 3,
           "net": "317.82"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15492,
@@ -10205,7 +11582,8 @@
           "nights": 4,
           "net": "377.54"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15491,
@@ -10232,7 +11610,8 @@
           "nights": 2,
           "net": "158.22"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15493,
@@ -10255,7 +11634,8 @@
           "nights": 6,
           "net": "560.52"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15492,
@@ -10278,7 +11658,8 @@
           "nights": 5,
           "net": "339.50"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15493,
@@ -10301,7 +11682,8 @@
           "nights": 7,
           "net": "620.24"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15491,
@@ -10324,7 +11706,8 @@
           "nights": 6,
           "net": "491.18"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15492,
@@ -10347,7 +11730,8 @@
           "nights": 7,
           "net": "558.23"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15491,
@@ -10370,7 +11754,8 @@
           "nights": 5,
           "net": "315.25"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15493,
@@ -10393,7 +11778,8 @@
           "nights": 5,
           "net": "363.75"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15492,
@@ -10416,7 +11802,8 @@
           "nights": 7,
           "net": "465.18"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15491,
@@ -10439,7 +11826,8 @@
           "nights": 4,
           "net": "211.88"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15493,
@@ -10462,7 +11850,8 @@
           "nights": 4,
           "net": "231.14"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15492,
@@ -10485,7 +11874,8 @@
           "nights": 6,
           "net": "346.72"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15493,
@@ -10508,7 +11898,8 @@
           "nights": 4,
           "net": "231.14"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15491,
@@ -10531,7 +11922,8 @@
           "nights": 3,
           "net": "144.47"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15492,
@@ -10554,7 +11946,8 @@
           "nights": 4,
           "net": "231.14"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15493,
@@ -10577,7 +11970,8 @@
           "nights": 3,
           "net": "202.25"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15491,
@@ -10600,7 +11994,8 @@
           "nights": 3,
           "net": "130.02"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15491,
@@ -10623,7 +12018,8 @@
           "nights": 5,
           "net": "303.38"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15493,
@@ -10646,7 +12042,8 @@
           "nights": 7,
           "net": "434.17"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15492,
@@ -10669,7 +12066,8 @@
           "nights": 11,
           "net": "682.26"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15493,
@@ -10692,7 +12090,8 @@
           "nights": 3,
           "net": "173.36"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15491,
@@ -10715,7 +12114,8 @@
           "nights": 3,
           "net": "182.99"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15492,
@@ -10742,7 +12142,8 @@
           "nights": 2,
           "net": "105.94"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15491,
@@ -10765,7 +12166,8 @@
           "nights": 3,
           "net": "144.46"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15493,
@@ -10788,7 +12190,8 @@
           "nights": 4,
           "net": "231.14"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15491,
@@ -10811,7 +12214,8 @@
           "nights": 3,
           "net": "144.46"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15492,
@@ -10838,7 +12242,8 @@
           "nights": 1,
           "net": "62.15"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15491,
@@ -10861,7 +12266,8 @@
           "nights": 2,
           "net": "96.31"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15492,
@@ -10884,7 +12290,8 @@
           "nights": 3,
           "net": "150.24"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15493,
@@ -10907,7 +12314,8 @@
           "nights": 7,
           "net": "372.15"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15491,
@@ -10930,7 +12338,8 @@
           "nights": 5,
           "net": "240.78"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15492,
@@ -10953,7 +12362,8 @@
           "nights": 3,
           "net": "144.47"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15491,
@@ -10976,7 +12386,8 @@
           "nights": 6,
           "net": "288.93"
         }
-      }
+      },
+      "invoice_splits": null
     },
     {
       "apid": 15492,
@@ -10999,7 +12410,8 @@
           "nights": 3,
           "net": "0.00"
         }
-      }
+      },
+      "invoice_splits": null
     }
   ],
   "emails": [
