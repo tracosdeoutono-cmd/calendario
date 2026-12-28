@@ -1445,6 +1445,12 @@ try {
     if (!Array.isArray(suppressedCleanings)) suppressedCleanings = [];
 } catch(e) { suppressedCleanings = []; }
 
+let dismissedSysAlerts = [];
+try {
+    dismissedSysAlerts = JSON.parse(localStorage.getItem("al_dismissed_sysalerts") || "[]");
+    if (!Array.isArray(dismissedSysAlerts)) dismissedSysAlerts = [];
+} catch(e) { dismissedSysAlerts = []; }
+
 let showBlockedDatesPanel = false;
 let showCustomCleaningsPanel = false;
 let showNext10DaysCalendar = false;
@@ -2264,6 +2270,17 @@ async function fetchCloudHistory() {
         cloudHistory["_suppressedCleanings"] = suppressedCleanings;
         try { localStorage.setItem("al_suppressed_cleanings", JSON.stringify(suppressedCleanings)); } catch(e) {}
 
+        // Sincroniza avisos dispensados/apagados da primeira página
+        const mergedDismissedAlerts = new Set(dismissedSysAlerts.map(x => String(x || "")).filter(Boolean));
+        if (Array.isArray(cloudHistory["_dismissedSysAlerts"])) {
+            cloudHistory["_dismissedSysAlerts"].forEach(k => {
+                if (k) mergedDismissedAlerts.add(String(k));
+            });
+        }
+        dismissedSysAlerts = Array.from(mergedDismissedAlerts).slice(-150);
+        cloudHistory["_dismissedSysAlerts"] = dismissedSysAlerts;
+        try { localStorage.setItem("al_dismissed_sysalerts", JSON.stringify(dismissedSysAlerts)); } catch(e) {}
+
         // Regista o acesso do dispositivo atual e envia para a Cloud imediatamente
         logDeviceAccess();
         saveToCloudHistory(cloudHistory);
@@ -2316,6 +2333,13 @@ async function fetchCloudHistory() {
                     }
                 });
                 suppressedCleanings = Array.from(mergedSuppressed.values()).sort((a,b) => a.dateKey.localeCompare(b.dateKey));
+            }
+            if (Array.isArray(cloudHistory["_dismissedSysAlerts"])) {
+                const mergedDismissedAlerts = new Set(dismissedSysAlerts.map(x => String(x || "")).filter(Boolean));
+                cloudHistory["_dismissedSysAlerts"].forEach(k => {
+                    if (k) mergedDismissedAlerts.add(String(k));
+                });
+                dismissedSysAlerts = Array.from(mergedDismissedAlerts).slice(-150);
             }
         } catch(err) { cloudHistory = {}; }
         historyLoadedOk = false;
@@ -6619,6 +6643,7 @@ function hkVerifyTimelineReservation(r, hkIndex) {
             commission: null,
             invoiced: null,
             invoicedValue: null,
+            invoiceSplits: null,
             hkDetail: "Snapshot do Hostkit ainda a carregar ou indisponível.",
             hkDiffs: [],
             hkSnapshotAt: ""
@@ -6777,6 +6802,7 @@ function hkVerifyTimelineReservation(r, hkIndex) {
             commission: commVal,
             invoiced: Boolean(hk.invoiced),
             invoicedValue: hk.invoiced_value,
+            invoiceSplits: (hk.invoice_splits && typeof hk.invoice_splits === "object") ? hk.invoice_splits : null,
             hkDetail: isExact
                 ? (isSharedImpasseRoom
                     ? "Confirmado no Hostkit (registado em Impasse 2) com as mesmas datas e valor."
@@ -6821,6 +6847,7 @@ function hkVerifyTimelineReservation(r, hkIndex) {
             commission: emailComm,
             invoiced: Boolean(email.invoiced),
             invoicedValue: email.invoiced_value,
+            invoiceSplits: null,
             hkDetail: isCancelled
                 ? "Email de cancelamento detetado; não está ativa no Hostkit."
                 : `Email detetado (${email.sync_status || "pendente"}), mas ainda não consta nas reservas do Hostkit.`,
@@ -6867,6 +6894,7 @@ function hkVerifyTimelineReservation(r, hkIndex) {
         commission: null,
         invoiced: null,
         invoicedValue: null,
+        invoiceSplits: null,
         hkDetail: overlapping.length > 0
             ? "Não aparece marcada com esta reserva no Hostkit, mas há outra reserva sobreposta nesse quarto."
             : "Esta reserva não aparece marcada no Hostkit.",
@@ -6891,6 +6919,7 @@ window.openTimelineResModal = function(encodedData) {
         const netEl = document.getElementById('modal-res-net');
         const grossEl = document.getElementById('modal-res-gross');
         const invEl = document.getElementById('modal-res-invoiced');
+        const invSplitsEl = document.getElementById('modal-res-inv-splits');
         const bannerEl = document.getElementById('modal-res-hk-banner');
         const diffsEl = document.getElementById('modal-res-hk-diffs');
         const snapEl = document.getElementById('modal-res-hk-snapshot');
@@ -6916,6 +6945,57 @@ window.openTimelineResModal = function(encodedData) {
             } else {
                 invEl.textContent = '—';
                 invEl.style.color = '#64748b';
+            }
+        }
+        if (invSplitsEl) {
+            const isVizinho = /^vizinho\s/i.test(String(data.room || '').trim());
+            if (!isVizinho) {
+                invSplitsEl.innerHTML = '';
+                invSplitsEl.style.display = 'none';
+            } else {
+                const sp = (data.invoiceSplits && typeof data.invoiceSplits === 'object') ? data.invoiceSplits : null;
+                const mSide = sp && sp.martim ? sp.martim : null;
+                const vSide = sp && sp.vizinho ? sp.vizinho : null;
+                const mDone = Boolean(mSide && mSide.invoiced);
+                const vDone = Boolean(vSide && vSide.invoiced);
+                const renderSplitSide = (label, done, sideVal) => {
+                    let statusText = '⏳ Por faturar';
+                    let statusColor = '#b45309';
+                    if (done) {
+                        statusText = sideVal != null && sideVal !== '' ? `✅ Faturada (${hkFormatEur(Number(sideVal))})` : '✅ Faturada';
+                        statusColor = '#059669';
+                    } else if (data.invoiced === true) {
+                        statusText = '❌ Sem fatura confirmada';
+                        statusColor = '#dc2626';
+                    }
+                    return `
+                        <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:12.5px;">
+                            <span style="color:#475569;">${label}:</span>
+                            <strong style="color:${statusColor}; text-align:right;">${hkEscapeHtml(statusText)}</strong>
+                        </div>
+                    `;
+                };
+                const bothOk = mDone && vDone;
+                const boxBg = bothOk ? '#ecfdf5' : (data.invoiced === true ? '#fffbeb' : '#f8fafc');
+                const boxBorder = bothOk ? '#a7f3d0' : (data.invoiced === true ? '#fde68a' : '#cbd5e1');
+                const titleColor = bothOk ? '#065f46' : (data.invoiced === true ? '#92400e' : '#475569');
+                const titleText = bothOk
+                    ? '✅ Faturas divididas confirmadas no Hostkit'
+                    : (data.invoiced === true
+                        ? '⚠️ Confirmação da divisão 45% / 55% no Hostkit'
+                        : '🧾 Divisão automática prevista (45% / 55%)');
+                invSplitsEl.style.background = boxBg;
+                invSplitsEl.style.border = `1px solid ${boxBorder}`;
+                invSplitsEl.innerHTML = `
+                    <div style="font-size:11.5px; font-weight:800; color:${titleColor}; margin-bottom:6px;">
+                        ${hkEscapeHtml(titleText)}
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:4px;">
+                        ${renderSplitSide('Martim Freitas (45%)', mDone, mSide ? mSide.value : null)}
+                        ${renderSplitSide('Vizinho (55%)', vDone, vSide ? vSide.value : null)}
+                    </div>
+                `;
+                invSplitsEl.style.display = 'block';
             }
         }
         const st = data.hkStatus || 'unavailable';
@@ -7270,6 +7350,7 @@ function showTimelineCalendarView() {
                                                 commission: hk.commission,
                                                 invoiced: hk.invoiced,
                                                 invoicedValue: hk.invoicedValue,
+                                                invoiceSplits: hk.invoiceSplits || null,
                                                 hkStatus: hk.status,
                                                 hkDetail: hk.hkDetail,
                                                 hkDiffs: hk.hkDiffs,
@@ -7359,6 +7440,7 @@ function showTimelineCalendarView() {
                             <span style="color: #64748b;">Faturação Hostkit:</span>
                             <strong id="modal-res-invoiced" style="color: #64748b; text-align: right;">—</strong>
                         </div>
+                        <div id="modal-res-inv-splits" style="display: none; border-radius: 8px; padding: 8px 10px;"></div>
                         <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding-top: 6px; border-top: 1px solid #e2e8f0;">
                             <span style="color: #64748b;">Código Airbnb:</span>
                             <strong id="modal-res-code" style="color: #0284c7; font-family: monospace; text-align: right;">—</strong>
@@ -8506,10 +8588,15 @@ window.hkPreviewAlterationSplit = function(rcode) {
 function collectFirstPageSystemAlerts() {
     const alerts = [];
     const seenKeys = new Set();
+    const dismissedSet = new Set(Array.isArray(dismissedSysAlerts) ? dismissedSysAlerts : []);
     const pushAlert = (key, alertObj) => {
         if (key && seenKeys.has(key)) return;
+        const dKey = String(
+            alertObj.dismissKey || `${key || ""}|${alertObj.title || ""}|${alertObj.detail || ""}`
+        );
+        if (dismissedSet.has(dKey)) return;
         if (key) seenKeys.add(key);
-        alerts.push(alertObj);
+        alerts.push({ ...alertObj, dismissKey: dKey });
     };
 
     // 1. Falha ao carregar hostkit-data.json
@@ -8523,7 +8610,7 @@ function collectFirstPageSystemAlerts() {
         });
     }
 
-    // 2. Saúde dos workflows GitHub (via Worker)
+    // 2. Saúde dos workflows GitHub (via Worker — atraso só acima de 24h)
     if (hkWorkflowHealth && Array.isArray(hkWorkflowHealth.workflows)) {
         hkWorkflowHealth.workflows.forEach(wf => {
             if (!wf) return;
@@ -8534,6 +8621,7 @@ function collectFirstPageSystemAlerts() {
                     title: `Automação "${wf.name}" falhou (${wf.conclusion || "erro"})`,
                     detail: wf.updated_at ? `Último registo: ${wf.updated_at.replace("T", " ").slice(0, 16)} UTC` : "Verificar GitHub Actions.",
                     action: "hostkit",
+                    dismissKey: `wf|${wf.name}|${wf.updated_at || ""}|fail`,
                 });
             } else if (wf.stale) {
                 const hrs = wf.age_minutes != null ? Math.round(wf.age_minutes / 60) : "?";
@@ -8541,8 +8629,9 @@ function collectFirstPageSystemAlerts() {
                     severity: "warn",
                     badge: "Atraso Sync",
                     title: `Automação "${wf.name}" sem correr há ${hrs}h`,
-                    detail: "O agendamento automático pode estar parado.",
+                    detail: "Passaram mais de 24h desde a última execução automática.",
                     action: "hostkit",
+                    dismissKey: `wf|${wf.name}|${wf.updated_at || ""}|stale`,
                 });
             }
         });
@@ -8625,7 +8714,7 @@ function collectFirstPageSystemAlerts() {
             let badge = "Discrepância";
             if (kindSet.has("email_sync_stuck")) badge = "Email Preso";
             else if (kindSet.has("ratio_anomaly") || kindSet.has("email_hk_value_mismatch")) badge = "Valor Hostkit";
-            else if (kindSet.has("invoice_value_mismatch")) badge = "Faturação";
+            else if (kindSet.has("invoice_value_mismatch") || kindSet.has("split_invoice_incomplete")) badge = "Faturação";
             else if (kindSet.has("zero_value") || kindSet.has("zero_commission")) badge = "Sem Valor";
             const headLabel = g.rcode
                 ? `${g.rcode}${g.property_name ? ` (${g.property_name}${g.guest_name ? ` · ${g.guest_name}` : ""})` : ""}${g.check_in ? ` · ${g.check_in} → ${g.check_out}` : ""}`
@@ -8636,6 +8725,7 @@ function collectFirstPageSystemAlerts() {
                 title: headLabel,
                 detail: g.messages.join(" · "),
                 action: "hostkit",
+                dismissKey: `disc|${key}|${g.messages.join("||")}`,
             });
         });
 
@@ -8690,6 +8780,22 @@ window.toggleFirstPageSysAlerts = function() {
     renderCurrentView();
 };
 
+window.dismissFirstPageSysAlert = function(encodedKey) {
+    try {
+        const dKey = decodeURIComponent(encodedKey || "");
+        if (!dKey) return;
+        const set = new Set(Array.isArray(dismissedSysAlerts) ? dismissedSysAlerts : []);
+        set.add(dKey);
+        dismissedSysAlerts = Array.from(set).slice(-150);
+        cloudHistory["_dismissedSysAlerts"] = dismissedSysAlerts;
+        try { localStorage.setItem("al_dismissed_sysalerts", JSON.stringify(dismissedSysAlerts)); } catch(e) {}
+        if (historyLoadedOk) saveToCloudHistory(cloudHistory);
+        renderCurrentView();
+    } catch (e) {
+        console.error(e);
+    }
+};
+
 function buildFirstPageSystemAlertsHTML() {
     const alerts = collectFirstPageSystemAlerts();
     if (!alerts.length) return "";
@@ -8702,13 +8808,23 @@ function buildFirstPageSystemAlertsHTML() {
 
     const itemsHtml = hkSysAlertsCollapsed ? "" : alerts.map(a => {
         const badgeCls = a.severity === "warn" ? "hk-fp-sysalert-badge warn" : "hk-fp-sysalert-badge";
+        const encDismiss = encodeURIComponent(a.dismissKey || "").replace(/'/g, "%27");
         return `
             <div class="hk-fp-sysalert-item">
-                <div>
-                    <span class="${badgeCls}">${hkEscapeHtml(a.badge)}</span>
-                    <strong>${hkEscapeHtml(a.title)}</strong>
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                    <div style="min-width:0; flex:1;">
+                        <div>
+                            <span class="${badgeCls}">${hkEscapeHtml(a.badge)}</span>
+                            <strong>${hkEscapeHtml(a.title)}</strong>
+                        </div>
+                        ${a.detail ? `<div style="margin-top:3px; opacity:0.86; font-size:12px;">${hkEscapeHtml(a.detail)}</div>` : ""}
+                    </div>
+                    <button type="button" onclick="window.dismissFirstPageSysAlert('${encDismiss}')"
+                        title="Apagar este aviso" aria-label="Apagar aviso"
+                        style="flex-shrink:0; padding:2px 7px; font-size:11px; font-weight:700; border-radius:6px; border:1px solid currentColor; opacity:0.76; background:transparent; color:inherit; cursor:pointer; line-height:1.25;">
+                        ✕ Apagar
+                    </button>
                 </div>
-                ${a.detail ? `<div style="margin-top:3px; opacity:0.86; font-size:12px;">${hkEscapeHtml(a.detail)}</div>` : ""}
             </div>
         `;
     }).join("");
