@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T05:35:59.109402+00:00",
+  "updated_at": "2026-12-28T16:45:14.030729+00:00",
   "rooms": {
     "Achada 4": [
       {
@@ -449,6 +449,8 @@
         "summary": "Reserved"
       }
     ],
-    "Impasse Villa": []
+    "Impasse Villa": [],
+    "Impasse 1": [],
+    "Impasse 5": []
   }
 }
