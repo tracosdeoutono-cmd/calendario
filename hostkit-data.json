@@ -1,20 +1,44 @@
 {
-  "generated_at_lisbon": "2026-12-28 22:26",
+  "generated_at_lisbon": "2026-12-28 22:36",
   "lookback_start": "2026-01-02",
   "lookback_end": "2028-06-20",
   "email_window_days": 30,
   "min_email_age_minutes": 60,
   "summary": {
-    "total_reservations": 466,
+    "total_reservations": 467,
     "invoiced_count": 405,
-    "pending_invoice_count": 61,
-    "total_net_amount": "149687.06",
-    "total_host_commission": "21743.25",
+    "pending_invoice_count": 62,
+    "total_net_amount": "149999.71",
+    "total_host_commission": "21800.60",
     "total_invoiced_value": "147857.13",
-    "total_pending_invoice_gross": "23578.52",
-    "emails_detected": 53
+    "total_pending_invoice_gross": "23948.52",
+    "emails_detected": 54
   },
   "reservations": [
+    {
+      "apid": 15439,
+      "property_name": "Vizinho 1",
+      "rcode": "HMDYPQ4MCH",
+      "guest_name": "Alfonso S.",
+      "check_in": "2027-03-11",
+      "check_out": "2027-03-16",
+      "nights": 5,
+      "provider": "airbnb",
+      "net_amount": "312.65",
+      "host_commission": "57.35",
+      "gross_amount": "370.00",
+      "cleaning_fee": "0.00",
+      "invoiced": false,
+      "invoiced_value": null,
+      "archived": false,
+      "month_splits": {
+        "2027-03": {
+          "nights": 5,
+          "net": "312.65"
+        }
+      },
+      "invoice_splits": null
+    },
     {
       "apid": 22237,
       "property_name": "Achada 6",
@@ -12416,6 +12440,22 @@
   ],
   "emails": [
     {
+      "received_at_lisbon": "2026-12-28 22:29",
+      "event_type": "confirmed",
+      "rcode": "HMDYPQ4MCH",
+      "property_name": "Vizinho 1",
+      "airbnb_name": "Horizon Room Funchal with Free Parking",
+      "guest_name": "Alfonso S.",
+      "check_in": "2027-03-11",
+      "check_out": "2027-03-16",
+      "email_net_amount": "312.65",
+      "email_commission": "57.35",
+      "sync_status": "Na Hostkit",
+      "in_hostkit": true,
+      "invoiced": false,
+      "invoiced_value": null
+    },
+    {
       "received_at_lisbon": "2026-12-26 17:10",
       "event_type": "confirmed",
       "rcode": "HMMDAW4TPS",
@@ -13358,10 +13398,10 @@
     },
     {
       "month": "2027-03",
-      "nights": 5,
-      "reservation_touches": 1,
-      "net_amount": "388.16",
-      "avg_net_per_night": "77.63"
+      "nights": 10,
+      "reservation_touches": 2,
+      "net_amount": "700.81",
+      "avg_net_per_night": "70.08"
     }
   ],
   "property_stats": [
@@ -13414,6 +13454,14 @@
       "avg_net_per_night": "62.24"
     },
     {
+      "apid": 15439,
+      "property_name": "Vizinho 1",
+      "nights": 181,
+      "reservation_count": 37,
+      "net_amount": "11080.28",
+      "avg_net_per_night": "61.22"
+    },
+    {
       "apid": 20736,
       "property_name": "Vizinho 2",
       "nights": 214,
@@ -13428,14 +13476,6 @@
       "reservation_count": 33,
       "net_amount": "10775.80",
       "avg_net_per_night": "69.52"
-    },
-    {
-      "apid": 15439,
-      "property_name": "Vizinho 1",
-      "nights": 176,
-      "reservation_count": 36,
-      "net_amount": "10767.63",
-      "avg_net_per_night": "61.18"
     },
     {
       "apid": 22236,
