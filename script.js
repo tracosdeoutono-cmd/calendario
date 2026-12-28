@@ -1134,6 +1134,31 @@
         body[data-theme="outono"] .hk-fp-alter-field input { background: rgba(12, 10, 8, 0.9); border-color: rgba(245, 158, 11, 0.35); color: #fff8f0; }
         body[data-theme="cyber"] .hk-fp-alter-wrap, body[data-theme="cyber"] .hk-fp-alter-card { background: #001400; border: 1px solid #00ff41; border-radius: 0; color: #00ff41; }
         body[data-theme="cyber"] .hk-fp-alter-field input { background: #000; border: 1px solid #00ff41; color: #00ff41; border-radius: 0; }
+        .hk-fp-sysalert-wrap {
+            margin: 0 0 16px 0; padding: 13px 15px; border-radius: 14px;
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.09), rgba(245, 158, 11, 0.07));
+            border: 1.5px solid rgba(220, 38, 38, 0.45);
+            box-shadow: 0 4px 14px rgba(220, 38, 38, 0.1);
+            color: #111827;
+        }
+        .hk-fp-sysalert-wrap.warn-only {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.11), rgba(234, 88, 12, 0.06));
+            border-color: rgba(217, 119, 6, 0.48);
+            box-shadow: 0 4px 14px rgba(217, 119, 6, 0.1);
+        }
+        .hk-fp-sysalert-item {
+            margin-top: 8px; padding: 9px 11px; border-radius: 10px;
+            background: rgba(255, 255, 255, 0.88); border: 1px solid rgba(0, 0, 0, 0.1);
+            font-size: 13px; line-height: 1.42; color: #111827;
+        }
+        .hk-fp-sysalert-badge {
+            display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 11px;
+            font-weight: 800; color: #ffffff; background: #b91c1c; margin-right: 6px; vertical-align: baseline;
+        }
+        .hk-fp-sysalert-badge.warn { background: #b45309; }
+        body[data-theme="outono"] .hk-fp-sysalert-wrap { background: rgba(153, 27, 27, 0.28); border-color: rgba(248, 113, 113, 0.5); color: #fff8f0; }
+        body[data-theme="outono"] .hk-fp-sysalert-item { background: rgba(24, 20, 17, 0.88); border-color: rgba(248, 113, 113, 0.28); color: #fff8f0; }
+        body[data-theme="cyber"] .hk-fp-sysalert-wrap, body[data-theme="cyber"] .hk-fp-sysalert-item { background: #140000; border: 1px solid #ef4444; border-radius: 0; color: #fecaca; }
         body[data-theme="outono"] .hk-legend-badge { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
         body[data-theme="outono"] .hk-legend-dot { background: #38bdf8; }
         body[data-theme="cyber"] .hk-legend-badge { background: rgba(250, 204, 21, 0.16); color: #facc15; border: 1px solid #facc15; }
@@ -1337,6 +1362,9 @@ let hkLivePrunableRooms = new Set();
 let cloudHistory = {};
 let hostkitSnapshot = null;
 let hostkitLoadError = null;
+let hkWorkflowHealth = null;
+let hkFailedCalendarRooms = [];
+let hkSysAlertsCollapsed = false;
 let hostkitSubTab = "invoicing"; // "invoicing" | "stats"
 let hostkitSearchQuery = "";
 let hostkitPropFilter = "";
@@ -2314,6 +2342,7 @@ async function loadCalendars() {
     try {
         const historyPromise = fetchCloudHistory();
         const hostkitPromise = fetchHostkitData(false);
+        const healthPromise = fetchWorkflowHealth(false);
         const icalCachePromise = fetchWithTimeout(`ical-cache.json?_t=${Date.now()}`, {}, 6000)
             .then(r => (r.ok ? r.json() : null))
             .catch(() => null);
@@ -2340,12 +2369,15 @@ async function loadCalendars() {
                 return { room: calendar.name, items: [], resolved: false, liveFresh: false };
             }
         });
-        const [_, __, icalCacheData, perRoomResults] = await Promise.all([
+        const [_, __, ___, icalCacheData, perRoomResults] = await Promise.all([
             historyPromise,
             hostkitPromise,
+            healthPromise,
             icalCachePromise,
             Promise.all(calendarPromises),
         ]);
+
+        hkFailedCalendarRooms = perRoomResults.filter(e => !e.resolved).map(e => e.room);
 
         const prunableRooms = new Set();
         const combined = [];
@@ -3333,6 +3365,7 @@ function showCleaningPlan() {
     let sortedKeys=Object.keys(grouped).sort(); if (showHistoryMode) sortedKeys.reverse();
     let html=renderNavigation();
     if (!showHistoryMode) {
+        html += buildFirstPageSystemAlertsHTML();
         html += buildFirstPageAlterationsBannerHTML();
     }
 
@@ -6696,6 +6729,27 @@ function hkVerifyTimelineReservation(r, hkIndex) {
             addDiff("Email indica cancelamento", "Estado (Email)", "Cancelada no email", "Ainda ativa no Hostkit");
         }
 
+        const isAirbnbHk = String(hk.provider || "").trim().toLowerCase() === "airbnb";
+        const isOpenOrRecentHk = !hk.invoiced || (hk.check_out && hk.check_out >= hkAddDaysYmd(hkCurrentLisbonDate(), -14));
+        if (isAirbnbHk && hasValidValue && isOpenOrRecentHk) {
+            if (commVal == null || commVal <= 0) {
+                addDiff("Comissão Airbnb a 0,00 € no Hostkit", "Comissão", "~15,5% esperado", "0,00 €");
+            } else if (grossVal > 0) {
+                const ratio = commVal / grossVal;
+                if (ratio < 0.12 || ratio > 0.19) {
+                    const pctStr = (ratio * 100).toFixed(1).replace(".", ",");
+                    const expGross = Math.round((commVal / 0.155) * 100) / 100;
+                    const expNet = Math.max(0, Math.round((expGross - commVal) * 100) / 100);
+                    addDiff(
+                        `Valores incoerentes (${hkFormatEur(netVal)} + ${hkFormatEur(commVal)} = ${pctStr}% com. em vez de ~15,5% — esperado ~${hkFormatEur(expNet)})`,
+                        "Valores / Comissão",
+                        `~15,5% (~${hkFormatEur(expNet)} líq.)`,
+                        `${hkFormatEur(netVal)} + ${hkFormatEur(commVal)} (${pctStr}%)`
+                    );
+                }
+            }
+        }
+
         const isExact = diffs.length === 0;
         let barBadgeText = "";
         if (!isExact) {
@@ -8442,6 +8496,240 @@ window.hkPreviewAlterationSplit = function(rcode) {
     }
 };
 
+function collectFirstPageSystemAlerts() {
+    const alerts = [];
+    const seenKeys = new Set();
+    const pushAlert = (key, alertObj) => {
+        if (key && seenKeys.has(key)) return;
+        if (key) seenKeys.add(key);
+        alerts.push(alertObj);
+    };
+
+    // 1. Falha ao carregar hostkit-data.json
+    if (hostkitLoadError) {
+        pushAlert("load_err", {
+            severity: "error",
+            badge: "Snapshot",
+            title: "Erro ao carregar dados do Hostkit",
+            detail: hostkitLoadError,
+            action: "hostkit",
+        });
+    }
+
+    // 2. Saúde dos workflows GitHub (via Worker)
+    if (hkWorkflowHealth && Array.isArray(hkWorkflowHealth.workflows)) {
+        hkWorkflowHealth.workflows.forEach(wf => {
+            if (!wf) return;
+            if (wf.failed) {
+                pushAlert(`wf_fail_${wf.name}`, {
+                    severity: "error",
+                    badge: "GitHub Falhou",
+                    title: `Automação "${wf.name}" falhou (${wf.conclusion || "erro"})`,
+                    detail: wf.updated_at ? `Último registo: ${wf.updated_at.replace("T", " ").slice(0, 16)} UTC` : "Verificar GitHub Actions.",
+                    action: "hostkit",
+                });
+            } else if (wf.stale) {
+                const hrs = wf.age_minutes != null ? Math.round(wf.age_minutes / 60) : "?";
+                pushAlert(`wf_stale_${wf.name}`, {
+                    severity: "warn",
+                    badge: "Atraso Sync",
+                    title: `Automação "${wf.name}" sem correr há ${hrs}h`,
+                    detail: "O agendamento automático pode estar parado.",
+                    action: "hostkit",
+                });
+            }
+        });
+    }
+
+    // 3. Falha ao ler iCals do Airbnb (fallback ativo)
+    if (Array.isArray(hkFailedCalendarRooms) && hkFailedCalendarRooms.length > 0) {
+        pushAlert("ical_fallback", {
+            severity: "warn",
+            badge: "iCal Fallback",
+            title: `Falha temporária a ler ${hkFailedCalendarRooms.length} calendário(s) Airbnb`,
+            detail: `A usar cópia de reserva em: ${hkFailedCalendarRooms.join(", ")}`,
+            action: "calendar",
+        });
+    }
+
+    const snap = hostkitSnapshot;
+    if (snap && typeof snap === "object") {
+        // 4. Snapshot demasiado antigo (> 27h sem atualização nem rollover diário)
+        if (snap.generated_at_lisbon && /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}/.test(snap.generated_at_lisbon)) {
+            const isoApprox = snap.generated_at_lisbon.replace(" ", "T") + ":00";
+            const snapMs = Date.parse(isoApprox);
+            if (Number.isFinite(snapMs)) {
+                const ageHrs = (Date.now() - snapMs) / 3600000;
+                if (ageHrs > 27) {
+                    pushAlert("snap_stale", {
+                        severity: "warn",
+                        badge: "Dados Antigos",
+                        title: `Snapshot Hostkit sem atualizar desde ${snap.generated_at_lisbon}`,
+                        detail: "Clica em Atualizar na aba Hostkit ou verifica os workflows.",
+                        action: "hostkit",
+                    });
+                }
+            }
+        }
+
+        // 5. Avisos gerais do backend (excluindo alteração sem valores que já tem banner próprio)
+        if (Array.isArray(snap.warnings)) {
+            snap.warnings.forEach((w, idx) => {
+                const txt = String(w || "").trim();
+                if (!txt || /não traz as novas datas nem o novo valor/i.test(txt)) return;
+                pushAlert(`warn_${idx}_${txt.slice(0, 32)}`, {
+                    severity: "error",
+                    badge: "Erro Backend",
+                    title: txt,
+                    detail: "",
+                    action: "hostkit",
+                });
+            });
+        }
+
+        // 6. Discrepâncias do backend (agrupadas por código de reserva quando repetidas)
+        const pendingAlterCodes = new Set(hkDetectPendingAlterations().map(x => x.rcode));
+        const byRcode = {};
+        const fallbackDiscrepancies = Array.isArray(snap.discrepancies) ? snap.discrepancies : [];
+        fallbackDiscrepancies.forEach(d => {
+            if (!d || !d.message) return;
+            const rc = String(d.rcode || "").trim().toUpperCase();
+            const key = rc || String(d.message).slice(0, 40);
+            if (!byRcode[key]) {
+                byRcode[key] = {
+                    rcode: rc,
+                    severity: d.severity === "error" ? "error" : "warn",
+                    kinds: [],
+                    messages: [],
+                    property_name: d.property_name || "",
+                    guest_name: d.guest_name || "",
+                    check_in: d.check_in || "",
+                    check_out: d.check_out || "",
+                };
+            }
+            if (d.severity === "error") byRcode[key].severity = "error";
+            if (d.kind) byRcode[key].kinds.push(d.kind);
+            byRcode[key].messages.push(d.message);
+        });
+
+        Object.keys(byRcode).forEach(key => {
+            const g = byRcode[key];
+            const kindSet = new Set(g.kinds);
+            let badge = "Discrepância";
+            if (kindSet.has("email_sync_stuck")) badge = "Email Preso";
+            else if (kindSet.has("ratio_anomaly") || kindSet.has("email_hk_value_mismatch")) badge = "Valor Hostkit";
+            else if (kindSet.has("invoice_value_mismatch")) badge = "Faturação";
+            else if (kindSet.has("zero_value") || kindSet.has("zero_commission")) badge = "Sem Valor";
+            const headLabel = g.rcode
+                ? `${g.rcode}${g.property_name ? ` (${g.property_name}${g.guest_name ? ` · ${g.guest_name}` : ""})` : ""}${g.check_in ? ` · ${g.check_in} → ${g.check_out}` : ""}`
+                : (g.messages[0] || "Aviso Hostkit");
+            pushAlert(`disc_${key}`, {
+                severity: g.severity,
+                badge,
+                title: headLabel,
+                detail: g.messages.join(" · "),
+                action: "hostkit",
+            });
+        });
+
+        // 7. Defesa adicional: reservas ativas/futuras do iCal em falta ou desalinhadas no Hostkit
+        const hkIndex = hkBuildTimelineIndex();
+        if (hkIndex && Array.isArray(globalReservations) && globalReservations.length > 0) {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const todayTs = today.getTime();
+            const seenTimeline = new Set();
+
+            globalReservations.forEach(r => {
+                if (!r || !r.checkIn || !r.checkOut || r.checkOut.getTime() < todayTs) return;
+                const code = String(r.code || "").trim().toUpperCase();
+                if (code && (pendingAlterCodes.has(code) || byRcode[code])) return;
+                const ciStr = formatDateKey(r.checkIn);
+                const coStr = formatDateKey(r.checkOut);
+                const dedupKey = code ? `C:${code}` : `R:${r.room}_${ciStr}_${coStr}`;
+                if (seenTimeline.has(dedupKey)) return;
+                seenTimeline.add(dedupKey);
+
+                const v = hkVerifyTimelineReservation(r, hkIndex);
+                if (v.status === "missing") {
+                    const em = code ? hkIndex.emailByCode[code] : null;
+                    if (em && /aguardar/i.test(String(em.sync_status || ""))) return;
+                    if (em && (em.event_type === "cancelled" || /cancelad/i.test(String(em.sync_status || "")))) return;
+                    pushAlert(`cal_miss_${dedupKey}`, {
+                        severity: "error",
+                        badge: "Falta no Hostkit",
+                        title: `${r.room} · ${v.displayName}${code ? ` (${code})` : ""}`,
+                        detail: `Reserva no calendário (${ciStr} → ${coStr}) não encontrada na Hostkit.`,
+                        action: "calendar",
+                    });
+                } else if (v.status === "mismatch") {
+                    pushAlert(`cal_diff_${dedupKey}`, {
+                        severity: "warn",
+                        badge: v.barBadgeText || "Dif. HK",
+                        title: `${r.room} · ${v.displayName}${code ? ` (${code})` : ""}`,
+                        detail: v.hkDetail || `Diferença entre calendário (${ciStr} → ${coStr}) e Hostkit.`,
+                        action: "calendar",
+                    });
+                }
+            });
+        }
+    }
+
+    return alerts;
+}
+
+window.toggleFirstPageSysAlerts = function() {
+    hkSysAlertsCollapsed = !hkSysAlertsCollapsed;
+    renderCurrentView();
+};
+
+function buildFirstPageSystemAlertsHTML() {
+    const alerts = collectFirstPageSystemAlerts();
+    if (!alerts.length) return "";
+    const hasError = alerts.some(a => a.severity === "error");
+    const errCount = alerts.filter(a => a.severity === "error").length;
+    const warnCount = alerts.length - errCount;
+    const summaryParts = [];
+    if (errCount > 0) summaryParts.push(`${errCount} erro(s)`);
+    if (warnCount > 0) summaryParts.push(`${warnCount} aviso(s)`);
+
+    const itemsHtml = hkSysAlertsCollapsed ? "" : alerts.map(a => {
+        const badgeCls = a.severity === "warn" ? "hk-fp-sysalert-badge warn" : "hk-fp-sysalert-badge";
+        return `
+            <div class="hk-fp-sysalert-item">
+                <div>
+                    <span class="${badgeCls}">${hkEscapeHtml(a.badge)}</span>
+                    <strong>${hkEscapeHtml(a.title)}</strong>
+                </div>
+                ${a.detail ? `<div style="margin-top:3px; opacity:0.86; font-size:12px;">${hkEscapeHtml(a.detail)}</div>` : ""}
+            </div>
+        `;
+    }).join("");
+
+    return `
+        <div class="hk-fp-sysalert-wrap${hasError ? "" : " warn-only"}" id="hk-firstpage-sysalert-banner">
+            <div class="hk-fp-alter-title" style="margin-bottom:${hkSysAlertsCollapsed ? "0" : "4px"};">
+                <span>${hasError ? "🚨" : "⚠️"} Discrepâncias / Alertas Hostkit (${summaryParts.join(" · ")})</span>
+                <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                    <button type="button" onclick="window.switchMainView('hostkit')"
+                        style="padding:5px 10px; font-size:12px; font-weight:700; border-radius:8px; border:1px solid rgba(0,0,0,0.2); background:rgba(255,255,255,0.92); color:#111827; cursor:pointer;">
+                        🧾 Abrir Hostkit
+                    </button>
+                    <button type="button" onclick="window.switchMainView('calendar')"
+                        style="padding:5px 10px; font-size:12px; font-weight:700; border-radius:8px; border:1px solid rgba(0,0,0,0.2); background:rgba(255,255,255,0.92); color:#111827; cursor:pointer;">
+                        📅 Calendário
+                    </button>
+                    <button type="button" onclick="window.toggleFirstPageSysAlerts()"
+                        style="padding:5px 9px; font-size:12px; font-weight:700; border-radius:8px; border:1px solid rgba(0,0,0,0.2); background:transparent; color:inherit; cursor:pointer;">
+                        ${hkSysAlertsCollapsed ? "▾ Mostrar" : "▴ Ocultar"}
+                    </button>
+                </div>
+            </div>
+            ${itemsHtml}
+        </div>
+    `;
+}
+
 function buildFirstPageAlterationsBannerHTML() {
     hkAutoSyncAwaitedIcalDates();
     const list = hkDetectPendingAlterations();
@@ -8860,6 +9148,22 @@ function computeHostkitActiveMetrics(data) {
     };
 }
 
+async function fetchWorkflowHealth(rerender = false) {
+    try {
+        const res = await fetchWithTimeout(`${WORKER_BASE_URL}?action=workflowHealth`, {}, 6000);
+        if (!res.ok) return;
+        const payload = await res.json();
+        if (payload && typeof payload === "object") {
+            hkWorkflowHealth = payload;
+        }
+    } catch (err) {
+        // Falha pontual no health check não bloqueia a vista
+    }
+    if (rerender && (currentView === "cleaning" || currentView === "hostkit" || currentView === "calendar")) {
+        renderCurrentView();
+    }
+}
+
 async function fetchHostkitData(rerender = false) {
     try {
         const res = await fetchWithTimeout("./hostkit-data.json", {}, 8000);
@@ -8889,6 +9193,7 @@ window.refreshHostkitSnapshot = function() {
             btn.textContent = "⏳ A atualizar...";
         }
     }
+    fetchWorkflowHealth(true);
     fetchHostkitData(true);
 };
 
