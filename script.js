@@ -1856,8 +1856,22 @@ function logDeviceAccess() {
         }
 
         const now = new Date();
+        const nowMs = now.getTime();
         const todayStr = formatDateKey(now);
         const existing = cloudHistory["_devices"][devId] || {};
+        const prevLastSeenMs = existing.lastSeen ? Date.parse(existing.lastSeen) : NaN;
+        const prevDay = existing.lastSeen ? formatDateKey(new Date(existing.lastSeen)) : "";
+        const metaChanged = !existing.id
+            || existing.name !== detected.name
+            || existing.platform !== (navigator.platform || "")
+            || existing.screen !== `${window.innerWidth}x${window.innerHeight}`;
+        const cooldownElapsed = !Number.isFinite(prevLastSeenMs)
+            || (nowMs - prevLastSeenMs) >= 6 * 3600 * 1000
+            || prevDay !== todayStr;
+
+        if (!metaChanged && !cooldownElapsed) {
+            return false;
+        }
 
         cloudHistory["_devices"][devId] = {
             id: devId,
@@ -1875,7 +1889,7 @@ function logDeviceAccess() {
         }
 
         const lastLog = cloudHistory["_access_logs"][cloudHistory["_access_logs"].length - 1];
-        const isRecent = lastLog && lastLog.deviceId === devId && (now.getTime() - new Date(lastLog.timestamp).getTime()) < 5 * 60 * 1000;
+        const isRecent = lastLog && lastLog.deviceId === devId && (nowMs - new Date(lastLog.timestamp).getTime()) < 6 * 3600 * 1000;
 
         if (!isRecent) {
             cloudHistory["_access_logs"].push({
@@ -1903,15 +1917,17 @@ function logDeviceAccess() {
                     else if (/^Redmi|^POCO/i.test(m)) brand = "Xiaomi ";
 
                     const exactName = `${brand}${m}`;
-                    if (cloudHistory["_devices"] && cloudHistory["_devices"][devId]) {
+                    if (cloudHistory["_devices"] && cloudHistory["_devices"][devId] && cloudHistory["_devices"][devId].name !== exactName) {
                         cloudHistory["_devices"][devId].name = exactName;
                         if (historyLoadedOk) saveToCloudHistory(cloudHistory);
                     }
                 }
             }).catch(() => {});
         }
+        return true;
     } catch(e) {
         console.warn("Erro ao registar dispositivo:", e);
+        return false;
     }
 }
 
@@ -2200,6 +2216,7 @@ async function fetchCloudHistory() {
         cloudHistory = typeof data === 'string' ? JSON.parse(data) : data;
         if (typeof cloudHistory !== 'object' || cloudHistory === null || Array.isArray(cloudHistory)) cloudHistory = {};
         historyLoadedOk = true;
+        const initialCloudJson = JSON.stringify(cloudHistory);
 
         // Sincroniza e une dias bloqueados da cloud + local para nunca esquecer nenhum dia bloqueado
         let mergedBlocked = new Set(blockedDates);
@@ -2281,9 +2298,11 @@ async function fetchCloudHistory() {
         cloudHistory["_dismissedSysAlerts"] = dismissedSysAlerts;
         try { localStorage.setItem("al_dismissed_sysalerts", JSON.stringify(dismissedSysAlerts)); } catch(e) {}
 
-        // Regista o acesso do dispositivo atual e envia para a Cloud imediatamente
-        logDeviceAccess();
-        saveToCloudHistory(cloudHistory);
+        // Regista o acesso do dispositivo apenas quando há alterações reais (evita escritas KV repetidas)
+        const deviceChanged = logDeviceAccess();
+        if (deviceChanged || JSON.stringify(cloudHistory) !== initialCloudJson) {
+            saveToCloudHistory(cloudHistory);
+        }
     }
     catch (e) {
         console.warn("Aviso: Histórico não carregou da cloud. A usar armazenamento local.", e);
@@ -2516,6 +2535,7 @@ function syncPersistentStayHistory(liveReservations, prunableRooms = null) {
         cloudHistory["_stay_history"] = {};
     }
     const store = cloudHistory["_stay_history"];
+    const prevStayJson = JSON.stringify(store);
     const today = new Date();
     today.setHours(0, 0, 0, 0);
     const todayKey = formatDateKey(today);
@@ -2569,9 +2589,11 @@ function syncPersistentStayHistory(liveReservations, prunableRooms = null) {
         });
     }
 
-    try { localStorage.setItem("al_cloud_history_backup", JSON.stringify(cloudHistory)); } catch(e) {}
-    if (historyLoadedOk) {
-        saveToCloudHistory(cloudHistory);
+    if (JSON.stringify(store) !== prevStayJson) {
+        try { localStorage.setItem("al_cloud_history_backup", JSON.stringify(cloudHistory)); } catch(e) {}
+        if (historyLoadedOk) {
+            saveToCloudHistory(cloudHistory);
+        }
     }
 }
 
