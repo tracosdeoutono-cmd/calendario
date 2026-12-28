@@ -1,5 +1,5 @@
 {
-  "generated_at_lisbon": "2026-12-28 09:57",
+  "generated_at_lisbon": "2026-12-28 18:24",
   "lookback_start": "2026-01-02",
   "lookback_end": "2028-06-20",
   "email_window_days": 30,
@@ -13258,5 +13258,49 @@
       }
     }
   ],
-  "warnings": []
+  "warnings": [],
+  "discrepancies": [
+    {
+      "kind": "ratio_anomaly",
+      "severity": "error",
+      "rcode": "HM2H2B4JKB",
+      "property_name": "Vizinho 1",
+      "guest_name": "Paul B.",
+      "check_in": "2027-02-05",
+      "check_out": "2027-02-14",
+      "hk_net": "218.19",
+      "hk_comm": "72.77",
+      "expected_net_100": "396.71",
+      "ratio_pct": "25.0",
+      "message": "HM2H2B4JKB (Vizinho 1 · Paul B.): valores incoerentes na Hostkit (218.19 € + 72.77 € = 25.0% com. em vez de ~15,5% — esperado ~396.71 €)."
+    },
+    {
+      "kind": "email_hk_value_mismatch",
+      "severity": "error",
+      "rcode": "HM2H2B4JKB",
+      "property_name": "Vizinho 1",
+      "guest_name": "Paul B.",
+      "check_in": "2027-02-05",
+      "check_out": "2027-02-14",
+      "email_net": "178.52",
+      "email_comm": "72.77",
+      "hk_net": "218.19",
+      "hk_comm": "72.77",
+      "message": "HM2H2B4JKB (Vizinho 1 · Paul B.): email (178.52 € + 72.77 €) difere da Hostkit (218.19 € + 72.77 €) nas mesmas datas."
+    },
+    {
+      "kind": "invoice_value_mismatch",
+      "severity": "warn",
+      "rcode": "HMDDZMEESZ",
+      "property_name": "Achada 3",
+      "guest_name": "Giovanni B.",
+      "check_in": "2026-12-15",
+      "check_out": "2026-12-22",
+      "hk_net": "309.83",
+      "hk_comm": "56.83",
+      "invoiced_value": "155.00",
+      "gross_amount": "366.66",
+      "message": "HMDDZMEESZ (Achada 3 · Giovanni B.): valor faturado (155.00 €) difere do total atual (366.66 €)."
+    }
+  ]
 }
