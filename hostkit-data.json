@@ -1,5 +1,5 @@
 {
-  "generated_at_lisbon": "2026-12-28 03:07",
+  "generated_at_lisbon": "2026-12-28 09:57",
   "lookback_start": "2026-01-02",
   "lookback_end": "2028-06-20",
   "email_window_days": 30,
@@ -5514,7 +5514,7 @@
       "cleaning_fee": "0.00",
       "invoiced": true,
       "invoiced_value": "289.00",
-      "archived": false,
+      "archived": true,
       "month_splits": {
         "2026-09": {
           "nights": 3,
@@ -5656,7 +5656,7 @@
       "cleaning_fee": "0.00",
       "invoiced": true,
       "invoiced_value": "415.00",
-      "archived": false,
+      "archived": true,
       "month_splits": {
         "2026-09": {
           "nights": 5,
