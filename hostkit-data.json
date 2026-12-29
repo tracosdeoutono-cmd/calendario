@@ -1,5 +1,5 @@
 {
-  "generated_at_lisbon": "2026-12-29 17:49",
+  "generated_at_lisbon": "2026-12-29 20:00",
   "lookback_start": "2026-01-03",
   "lookback_end": "2028-06-21",
   "email_window_days": 30,
@@ -12,7 +12,7 @@
     "total_host_commission": "22003.99",
     "total_invoiced_value": "147857.13",
     "total_pending_invoice_gross": "25260.74",
-    "emails_detected": 58
+    "emails_detected": 59
   },
   "reservations": [
     {
@@ -12495,6 +12495,22 @@
     }
   ],
   "emails": [
+    {
+      "received_at_lisbon": "2026-12-29 19:38",
+      "event_type": "confirmed",
+      "rcode": "HMKHT4YNZ3",
+      "property_name": "Impasse 2",
+      "airbnb_name": "Skyline Apartment with King-Sized bed",
+      "guest_name": "Ruth E.",
+      "check_in": "2027-01-11",
+      "check_out": "2027-01-18",
+      "email_net_amount": "433.99",
+      "email_commission": "79.61",
+      "sync_status": "A aguardar (38m)",
+      "in_hostkit": false,
+      "invoiced": false,
+      "invoiced_value": null
+    },
     {
       "received_at_lisbon": "2026-12-29 16:22",
       "event_type": "confirmed",
