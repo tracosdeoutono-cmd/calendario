@@ -1,5 +1,5 @@
 {
-  "generated_at_lisbon": "2026-12-29 16:27",
+  "generated_at_lisbon": "2026-12-29 16:38",
   "lookback_start": "2026-01-03",
   "lookback_end": "2028-06-21",
   "email_window_days": 30,
@@ -12426,7 +12426,7 @@
       "check_out": "2027-01-06",
       "email_net_amount": "566.22",
       "email_commission": "103.86",
-      "sync_status": "A aguardar (55m)",
+      "sync_status": "A aguardar (43m)",
       "in_hostkit": false,
       "invoiced": false,
       "invoiced_value": null
@@ -12442,7 +12442,7 @@
       "check_out": "2027-01-03",
       "email_net_amount": "302.83",
       "email_commission": "55.55",
-      "sync_status": "A aguardar (53m)",
+      "sync_status": "A aguardar (42m)",
       "in_hostkit": false,
       "invoiced": false,
       "invoiced_value": null
@@ -12458,7 +12458,7 @@
       "check_out": "2027-02-13",
       "email_net_amount": "552.43",
       "email_commission": "101.33",
-      "sync_status": "A aguardar (7m)",
+      "sync_status": "Por sincronizar",
       "in_hostkit": false,
       "invoiced": false,
       "invoiced_value": null
@@ -14752,6 +14752,16 @@
   ],
   "warnings": [],
   "discrepancies": [
+    {
+      "kind": "email_sync_stuck",
+      "severity": "error",
+      "rcode": "HM49XXRNRY",
+      "property_name": "Impasse 2",
+      "guest_name": "Elias D.",
+      "check_in": "2027-02-05",
+      "check_out": "2027-02-13",
+      "message": "HM49XXRNRY (Impasse 2): email confirmed em 'Por sincronizar' desde 2026-12-29 15:34"
+    },
     {
       "kind": "invoice_value_mismatch",
       "severity": "warn",
