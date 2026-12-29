@@ -1,17 +1,17 @@
 {
-  "generated_at_lisbon": "2026-12-29 16:56",
+  "generated_at_lisbon": "2026-12-29 17:49",
   "lookback_start": "2026-01-03",
   "lookback_end": "2028-06-21",
   "email_window_days": 30,
   "min_email_age_minutes": 60,
   "summary": {
-    "total_reservations": 467,
+    "total_reservations": 469,
     "invoiced_count": 405,
-    "pending_invoice_count": 62,
-    "total_net_amount": "150239.49",
-    "total_host_commission": "21844.58",
+    "pending_invoice_count": 64,
+    "total_net_amount": "151108.54",
+    "total_host_commission": "22003.99",
     "total_invoiced_value": "147857.13",
-    "total_pending_invoice_gross": "24232.28",
+    "total_pending_invoice_gross": "25260.74",
     "emails_detected": 58
   },
   "reservations": [
@@ -992,6 +992,34 @@
       "invoice_splits": null
     },
     {
+      "apid": 15492,
+      "property_name": "Impasse 2",
+      "rcode": "HMCP3NCSFT",
+      "guest_name": "悦 肖.",
+      "check_in": "2026-12-31",
+      "check_out": "2027-01-03",
+      "nights": 3,
+      "provider": "airbnb",
+      "net_amount": "302.83",
+      "host_commission": "55.55",
+      "gross_amount": "358.38",
+      "cleaning_fee": "0.00",
+      "invoiced": false,
+      "invoiced_value": null,
+      "archived": false,
+      "month_splits": {
+        "2026-12": {
+          "nights": 1,
+          "net": "100.94"
+        },
+        "2027-01": {
+          "nights": 2,
+          "net": "201.89"
+        }
+      },
+      "invoice_splits": null
+    },
+    {
       "apid": 22237,
       "property_name": "Achada 6",
       "rcode": "HMYYN29AFY",
@@ -1071,6 +1099,34 @@
         "2027-01": {
           "nights": 1,
           "net": "97.46"
+        }
+      },
+      "invoice_splits": null
+    },
+    {
+      "apid": 15492,
+      "property_name": "Impasse 2",
+      "rcode": "HM5XPFMFSQ",
+      "guest_name": "Hugo G.",
+      "check_in": "2026-12-30",
+      "check_out": "2027-01-06",
+      "nights": 7,
+      "provider": "airbnb",
+      "net_amount": "566.22",
+      "host_commission": "103.86",
+      "gross_amount": "670.08",
+      "cleaning_fee": "0.00",
+      "invoiced": false,
+      "invoiced_value": null,
+      "archived": false,
+      "month_splits": {
+        "2026-12": {
+          "nights": 2,
+          "net": "161.78"
+        },
+        "2027-01": {
+          "nights": 5,
+          "net": "404.44"
         }
       },
       "invoice_splits": null
@@ -12450,8 +12506,8 @@
       "check_out": "2027-01-06",
       "email_net_amount": "566.22",
       "email_commission": "103.86",
-      "sync_status": "A aguardar (26m)",
-      "in_hostkit": false,
+      "sync_status": "Na Hostkit",
+      "in_hostkit": true,
       "invoiced": false,
       "invoiced_value": null
     },
@@ -12466,8 +12522,8 @@
       "check_out": "2027-01-03",
       "email_net_amount": "302.83",
       "email_commission": "55.55",
-      "sync_status": "A aguardar (24m)",
-      "in_hostkit": false,
+      "sync_status": "Na Hostkit",
+      "in_hostkit": true,
       "invoiced": false,
       "invoiced_value": null
     },
@@ -13441,17 +13497,17 @@
     },
     {
       "month": "2026-12",
-      "nights": 245,
-      "reservation_touches": 60,
-      "net_amount": "13756.93",
-      "avg_net_per_night": "56.15"
+      "nights": 248,
+      "reservation_touches": 62,
+      "net_amount": "14019.65",
+      "avg_net_per_night": "56.53"
     },
     {
       "month": "2027-01",
-      "nights": 219,
-      "reservation_touches": 36,
-      "net_amount": "12290.00",
-      "avg_net_per_night": "56.12"
+      "nights": 226,
+      "reservation_touches": 38,
+      "net_amount": "12896.33",
+      "avg_net_per_night": "57.06"
     },
     {
       "month": "2027-02",
@@ -13472,10 +13528,10 @@
     {
       "apid": 15492,
       "property_name": "Impasse 2",
-      "nights": 305,
-      "reservation_count": 55,
-      "net_amount": "20182.47",
-      "avg_net_per_night": "66.17"
+      "nights": 315,
+      "reservation_count": 57,
+      "net_amount": "21051.52",
+      "avg_net_per_night": "66.83"
     },
     {
       "apid": 15493,
@@ -13622,6 +13678,24 @@
       }
     },
     {
+      "rcode": "HMCP3NCSFT",
+      "property_name": "Impasse 2",
+      "check_in": "2026-12-31",
+      "check_out": "2027-01-03",
+      "total_nights": 3,
+      "net_amount": "302.83",
+      "parts": {
+        "2026-12": {
+          "nights": 1,
+          "net": "100.94"
+        },
+        "2027-01": {
+          "nights": 2,
+          "net": "201.89"
+        }
+      }
+    },
+    {
       "rcode": "HM5FEX4BBX",
       "property_name": "Vizinho 2",
       "check_in": "2026-12-31",
@@ -13672,6 +13746,24 @@
         "2027-01": {
           "nights": 1,
           "net": "97.46"
+        }
+      }
+    },
+    {
+      "rcode": "HM5XPFMFSQ",
+      "property_name": "Impasse 2",
+      "check_in": "2026-12-30",
+      "check_out": "2027-01-06",
+      "total_nights": 7,
+      "net_amount": "566.22",
+      "parts": {
+        "2026-12": {
+          "nights": 2,
+          "net": "161.78"
+        },
+        "2027-01": {
+          "nights": 5,
+          "net": "404.44"
         }
       }
     },
