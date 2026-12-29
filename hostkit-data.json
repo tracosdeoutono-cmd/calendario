@@ -1,5 +1,5 @@
 {
-  "generated_at_lisbon": "2026-12-29 16:18",
+  "generated_at_lisbon": "2026-12-29 16:27",
   "lookback_start": "2026-01-03",
   "lookback_end": "2028-06-21",
   "email_window_days": 30,
@@ -12,7 +12,7 @@
     "total_host_commission": "21743.25",
     "total_invoiced_value": "147857.13",
     "total_pending_invoice_gross": "23578.52",
-    "emails_detected": 56
+    "emails_detected": 58
   },
   "reservations": [
     {
@@ -12416,6 +12416,38 @@
   ],
   "emails": [
     {
+      "received_at_lisbon": "2026-12-29 16:22",
+      "event_type": "confirmed",
+      "rcode": "HM5XPFMFSQ",
+      "property_name": "Impasse 2",
+      "airbnb_name": "Skyline Apartment with King-Sized bed",
+      "guest_name": "Hugo G.",
+      "check_in": "2026-12-30",
+      "check_out": "2027-01-06",
+      "email_net_amount": "566.22",
+      "email_commission": "103.86",
+      "sync_status": "A aguardar (55m)",
+      "in_hostkit": false,
+      "invoiced": false,
+      "invoiced_value": null
+    },
+    {
+      "received_at_lisbon": "2026-12-29 16:20",
+      "event_type": "confirmed",
+      "rcode": "HMCP3NCSFT",
+      "property_name": "Impasse 2",
+      "airbnb_name": "Skyline Apartment with Free Parking",
+      "guest_name": "悦 肖.",
+      "check_in": "2026-12-31",
+      "check_out": "2027-01-03",
+      "email_net_amount": "302.83",
+      "email_commission": "55.55",
+      "sync_status": "A aguardar (53m)",
+      "in_hostkit": false,
+      "invoiced": false,
+      "invoiced_value": null
+    },
+    {
       "received_at_lisbon": "2026-12-29 15:34",
       "event_type": "confirmed",
       "rcode": "HM49XXRNRY",
@@ -12426,7 +12458,7 @@
       "check_out": "2027-02-13",
       "email_net_amount": "552.43",
       "email_commission": "101.33",
-      "sync_status": "A aguardar (16m)",
+      "sync_status": "A aguardar (7m)",
       "in_hostkit": false,
       "invoiced": false,
       "invoiced_value": null
