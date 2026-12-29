@@ -1,17 +1,17 @@
 {
-  "generated_at_lisbon": "2026-12-29 16:38",
+  "generated_at_lisbon": "2026-12-29 16:56",
   "lookback_start": "2026-01-03",
   "lookback_end": "2028-06-21",
   "email_window_days": 30,
   "min_email_age_minutes": 60,
   "summary": {
-    "total_reservations": 466,
+    "total_reservations": 467,
     "invoiced_count": 405,
-    "pending_invoice_count": 61,
-    "total_net_amount": "149687.06",
-    "total_host_commission": "21743.25",
+    "pending_invoice_count": 62,
+    "total_net_amount": "150239.49",
+    "total_host_commission": "21844.58",
     "total_invoiced_value": "147857.13",
-    "total_pending_invoice_gross": "23578.52",
+    "total_pending_invoice_gross": "24232.28",
     "emails_detected": 58
   },
   "reservations": [
@@ -231,6 +231,30 @@
         "2027-02": {
           "nights": 9,
           "net": "396.71"
+        }
+      },
+      "invoice_splits": null
+    },
+    {
+      "apid": 15492,
+      "property_name": "Impasse 2",
+      "rcode": "HM49XXRNRY",
+      "guest_name": "Elias D.",
+      "check_in": "2027-02-05",
+      "check_out": "2027-02-13",
+      "nights": 8,
+      "provider": "airbnb",
+      "net_amount": "552.43",
+      "host_commission": "101.33",
+      "gross_amount": "653.76",
+      "cleaning_fee": "0.00",
+      "invoiced": false,
+      "invoiced_value": null,
+      "archived": false,
+      "month_splits": {
+        "2027-02": {
+          "nights": 8,
+          "net": "552.43"
         }
       },
       "invoice_splits": null
@@ -12426,7 +12450,7 @@
       "check_out": "2027-01-06",
       "email_net_amount": "566.22",
       "email_commission": "103.86",
-      "sync_status": "A aguardar (43m)",
+      "sync_status": "A aguardar (26m)",
       "in_hostkit": false,
       "invoiced": false,
       "invoiced_value": null
@@ -12442,7 +12466,7 @@
       "check_out": "2027-01-03",
       "email_net_amount": "302.83",
       "email_commission": "55.55",
-      "sync_status": "A aguardar (42m)",
+      "sync_status": "A aguardar (24m)",
       "in_hostkit": false,
       "invoiced": false,
       "invoiced_value": null
@@ -12458,8 +12482,8 @@
       "check_out": "2027-02-13",
       "email_net_amount": "552.43",
       "email_commission": "101.33",
-      "sync_status": "Por sincronizar",
-      "in_hostkit": false,
+      "sync_status": "Na Hostkit",
+      "in_hostkit": true,
       "invoiced": false,
       "invoiced_value": null
     },
@@ -13431,10 +13455,10 @@
     },
     {
       "month": "2027-02",
-      "nights": 78,
-      "reservation_touches": 15,
-      "net_amount": "4372.87",
-      "avg_net_per_night": "56.06"
+      "nights": 86,
+      "reservation_touches": 16,
+      "net_amount": "4925.30",
+      "avg_net_per_night": "57.27"
     },
     {
       "month": "2027-03",
@@ -13448,10 +13472,10 @@
     {
       "apid": 15492,
       "property_name": "Impasse 2",
-      "nights": 297,
-      "reservation_count": 54,
-      "net_amount": "19630.04",
-      "avg_net_per_night": "66.09"
+      "nights": 305,
+      "reservation_count": 55,
+      "net_amount": "20182.47",
+      "avg_net_per_night": "66.17"
     },
     {
       "apid": 15493,
@@ -14752,16 +14776,6 @@
   ],
   "warnings": [],
   "discrepancies": [
-    {
-      "kind": "email_sync_stuck",
-      "severity": "error",
-      "rcode": "HM49XXRNRY",
-      "property_name": "Impasse 2",
-      "guest_name": "Elias D.",
-      "check_in": "2027-02-05",
-      "check_out": "2027-02-13",
-      "message": "HM49XXRNRY (Impasse 2): email confirmed em 'Por sincronizar' desde 2026-12-29 15:34"
-    },
     {
       "kind": "invoice_value_mismatch",
       "severity": "warn",
