@@ -1,5 +1,5 @@
 {
-  "generated_at_lisbon": "2026-12-29 20:00",
+  "generated_at_lisbon": "2026-12-29 20:31",
   "lookback_start": "2026-01-03",
   "lookback_end": "2028-06-21",
   "email_window_days": 30,
@@ -12506,7 +12506,7 @@
       "check_out": "2027-01-18",
       "email_net_amount": "433.99",
       "email_commission": "79.61",
-      "sync_status": "A aguardar (38m)",
+      "sync_status": "A aguardar (7m)",
       "in_hostkit": false,
       "invoiced": false,
       "invoiced_value": null
