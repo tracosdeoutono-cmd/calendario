@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T11:54:10.244697+00:00",
+  "updated_at": "2026-12-29T15:38:45.998239+00:00",
   "rooms": {
     "Achada 4": [
       {
@@ -451,6 +451,15 @@
     ],
     "Impasse Villa": [],
     "Impasse 1": [],
-    "Impasse 5": []
+    "Impasse 5": [
+      {
+        "room": "Impasse 5",
+        "checkIn": "2027-02-05",
+        "checkOut": "2027-02-13",
+        "code": "HM49XXRNRY",
+        "phone": "4",
+        "summary": "Reserved"
+      }
+    ]
   }
 }
