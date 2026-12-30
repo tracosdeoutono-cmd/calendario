@@ -1,5 +1,5 @@
 {
-  "generated_at_lisbon": "2026-12-30 15:05",
+  "generated_at_lisbon": "2026-12-30 21:00",
   "lookback_start": "2026-01-04",
   "lookback_end": "2028-06-22",
   "email_window_days": 30,
@@ -12,7 +12,7 @@
     "total_host_commission": "22244.43",
     "total_invoiced_value": "148608.73",
     "total_pending_invoice_gross": "26060.34",
-    "emails_detected": 61
+    "emails_detected": 62
   },
   "reservations": [
     {
@@ -12567,6 +12567,22 @@
     }
   ],
   "emails": [
+    {
+      "received_at_lisbon": "2026-12-30 20:57",
+      "event_type": "confirmed",
+      "rcode": "HMWCPNEZYY",
+      "property_name": "Impasse 2",
+      "airbnb_name": "Skyline Apartment with Free Parking",
+      "guest_name": "Diogo S.",
+      "check_in": "2027-02-08",
+      "check_out": "2027-02-12",
+      "email_net_amount": "286.45",
+      "email_commission": "52.55",
+      "sync_status": "A aguardar (57m)",
+      "in_hostkit": false,
+      "invoiced": false,
+      "invoiced_value": null
+    },
     {
       "received_at_lisbon": "2026-12-30 13:57",
       "event_type": "confirmed",
