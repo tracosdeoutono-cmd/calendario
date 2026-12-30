@@ -367,6 +367,16 @@ let cloudHistory = {};
 let blockedDates = [];
 let customCleanings = [];
 let suppressedCleanings = [];
+let dayNotes = [];
+
+function ajEscapeHtml(v) {
+    return String(v == null ? "" : v)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
 
 // Idioma do Ajudante (Espanhol Default)
 let workerLanguage = "es";
@@ -1054,6 +1064,7 @@ async function fetchCloudHistory() {
         if (Array.isArray(cloudHistory["_blockedDates"])) blockedDates = cloudHistory["_blockedDates"];
         if (Array.isArray(cloudHistory["_customCleanings"])) customCleanings = cloudHistory["_customCleanings"];
         if (Array.isArray(cloudHistory["_suppressedCleanings"])) suppressedCleanings = cloudHistory["_suppressedCleanings"];
+        if (Array.isArray(cloudHistory["_dayNotes"])) dayNotes = cloudHistory["_dayNotes"];
 
         if (cloudHistory["_payroll"] && typeof cloudHistory["_payroll"] === 'object') {
             try { localStorage.setItem("al_payroll_backup", JSON.stringify(cloudHistory["_payroll"])); } catch(e) {}
@@ -1076,6 +1087,7 @@ async function fetchCloudHistory() {
         console.warn("Aviso: Dados carregados em modo offline/cache.", e);
         try {
             cloudHistory = JSON.parse(localStorage.getItem("al_cloud_history_backup") || "{}");
+            if (Array.isArray(cloudHistory["_dayNotes"])) dayNotes = cloudHistory["_dayNotes"];
             if (!cloudHistory["_payroll"]) {
                 const localPayroll = JSON.parse(localStorage.getItem("al_payroll_backup") || 'null');
                 if (localPayroll) cloudHistory["_payroll"] = localPayroll;
@@ -1169,10 +1181,24 @@ function showWorkerView() {
         const cDate = parseDateKey(c.dateKey);
         if (cDate >= today) {
             const dk = c.dateKey;
-            if (!grouped[dk]) grouped[dk] = { date: cDate, rooms: [], reviews: [], customCleanings: [] };
+            if (!grouped[dk]) grouped[dk] = { date: cDate, rooms: [], reviews: [], customCleanings: [], notes: [] };
             if (!grouped[dk].customCleanings) grouped[dk].customCleanings = [];
             if (!grouped[dk].customCleanings.some(existing => existing.id === c.id)) {
                 grouped[dk].customCleanings.push(c);
+            }
+        }
+    });
+
+    // Notas diárias para a trabalhadora
+    dayNotes.forEach(n => {
+        if (!n || !n.dateKey || !n.text) return;
+        const nDate = parseDateKey(n.dateKey);
+        if (nDate >= today) {
+            const dk = n.dateKey;
+            if (!grouped[dk]) grouped[dk] = { date: nDate, rooms: [], reviews: [], customCleanings: [], notes: [] };
+            if (!grouped[dk].notes) grouped[dk].notes = [];
+            if (!grouped[dk].notes.some(existing => existing.id === n.id)) {
+                grouped[dk].notes.push(n);
             }
         }
     });
@@ -1224,16 +1250,26 @@ function showWorkerView() {
     // ══════════════════════════════════════════════════
     // 1. LIMPEZAS DE HOJE (Apenas o dia atual, sem cópia)
     // ══════════════════════════════════════════════════
-    const todayData = grouped[todayStr] || { date: today, rooms: [], reviews: [], customCleanings: [] };
+    const todayData = grouped[todayStr] || { date: today, rooms: [], reviews: [], customCleanings: [], notes: [] };
     const todayRooms = todayData.rooms || [];
     const todayReviews = todayData.reviews || [];
     const todayCustom = todayData.customCleanings || [];
+    const todayNotes = todayData.notes || [];
     const hasTodayWork = todayRooms.length > 0 || todayReviews.length > 0 || todayCustom.length > 0;
 
     const rawDay = today.toLocaleDateString(isEs ? "es-ES" : "pt-PT", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     const capitalizedDay = rawDay.charAt(0).toUpperCase() + rawDay.slice(1);
 
     let todayBodyHtml = "";
+    if (todayNotes.length > 0) {
+        todayNotes.forEach(n => {
+            todayBodyHtml += `
+                <div style="margin: 6px 0 10px 0; padding: 9px 12px; background: rgba(245,158,11,0.14); border-left: 4px solid #f59e0b; border-radius: 8px; font-size: 14px; color: #92400e;">
+                    📝 <b>${isEs ? 'Nota:' : 'Nota:'}</b> ${ajEscapeHtml(n.text)}
+                </div>
+            `;
+        });
+    }
 
     if (hasTodayWork) {
         // Tarefas de Lixo
@@ -1312,10 +1348,16 @@ function showWorkerView() {
                 </div>
             `;
         }
-    } else {
+    } else if (todayNotes.length === 0) {
         todayBodyHtml = `
             <div style="padding: 14px 0; font-size: 15px; color: #059669; font-weight: 600; display: flex; align-items: center; gap: 8px;">
                 <span>✨</span> <span>${isEs ? '¡No hay limpiezas programadas para hoy! Día libre.' : 'Sem limpezas programadas para hoje! Dia de folga.'}</span>
+            </div>
+        `;
+    } else {
+        todayBodyHtml += `
+            <div style="padding: 6px 0 4px 0; font-size: 14px; color: #059669; font-weight: 600; display: flex; align-items: center; gap: 8px;">
+                <span>✨</span> <span>${isEs ? 'Sin limpiezas programadas para hoy (ver nota arriba).' : 'Sem limpezas programadas para hoje (ver nota acima).'}</span>
             </div>
         `;
     }
@@ -1340,16 +1382,26 @@ function showWorkerView() {
     // ══════════════════════════════════════════════════
     const tomorrow = addDays(today, 1);
     const tomorrowStr = formatDateKey(tomorrow);
-    const tomorrowData = grouped[tomorrowStr] || { date: tomorrow, rooms: [], reviews: [], customCleanings: [] };
+    const tomorrowData = grouped[tomorrowStr] || { date: tomorrow, rooms: [], reviews: [], customCleanings: [], notes: [] };
     const tomorrowRooms = tomorrowData.rooms || [];
     const tomorrowReviews = tomorrowData.reviews || [];
     const tomorrowCustom = tomorrowData.customCleanings || [];
+    const tomorrowNotes = tomorrowData.notes || [];
     const hasTomorrowWork = tomorrowRooms.length > 0 || tomorrowReviews.length > 0 || tomorrowCustom.length > 0;
 
     const rawTomorrowDay = tomorrow.toLocaleDateString(isEs ? "es-ES" : "pt-PT", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     const capitalizedTomorrowDay = rawTomorrowDay.charAt(0).toUpperCase() + rawTomorrowDay.slice(1);
 
     let tomorrowBodyHtml = "";
+    if (tomorrowNotes.length > 0) {
+        tomorrowNotes.forEach(n => {
+            tomorrowBodyHtml += `
+                <div style="margin: 6px 0 10px 0; padding: 9px 12px; background: rgba(245,158,11,0.14); border-left: 4px solid #f59e0b; border-radius: 8px; font-size: 14px; color: #92400e;">
+                    📝 <b>${isEs ? 'Nota:' : 'Nota:'}</b> ${ajEscapeHtml(n.text)}
+                </div>
+            `;
+        });
+    }
 
     if (hasTomorrowWork) {
         // Tarefas de Lixo de amanhã
@@ -1428,10 +1480,16 @@ function showWorkerView() {
                 </div>
             `;
         }
-    } else {
+    } else if (tomorrowNotes.length === 0) {
         tomorrowBodyHtml = `
             <div style="padding: 14px 0; font-size: 15px; color: #059669; font-weight: 600; display: flex; align-items: center; gap: 8px;">
                 <span>✨</span> <span>${isEs ? '¡No hay limpiezas programadas para mañana!' : 'Sem limpezas programadas para amanhã!'}</span>
+            </div>
+        `;
+    } else {
+        tomorrowBodyHtml += `
+            <div style="padding: 6px 0 4px 0; font-size: 14px; color: #059669; font-weight: 600; display: flex; align-items: center; gap: 8px;">
+                <span>✨</span> <span>${isEs ? 'Sin limpiezas programadas para mañana (ver nota arriba).' : 'Sem limpezas programadas para amanhã (ver nota acima).'}</span>
             </div>
         `;
     }
@@ -1653,6 +1711,7 @@ function showWorkerView() {
     // 4. PRÓXIMOS 10 DIAS DE TRABALHO (Sem cópia)
     // ══════════════════════════════════════════════════
     const pills = [];
+    const upcomingNotes10 = [];
     for (let i = 0; i < 10; i++) {
         const d = addDays(today, i);
         const dk = formatDateKey(d);
@@ -1660,6 +1719,8 @@ function showWorkerView() {
         const rooms = (dayData && dayData.rooms) ? dayData.rooms : [];
         const revs = (dayData && dayData.reviews) ? dayData.reviews : [];
         const customList = (dayData && dayData.customCleanings) ? dayData.customCleanings : [];
+        const dayNoteList = (dayData && dayData.notes) ? dayData.notes : [];
+        dayNoteList.forEach(n => upcomingNotes10.push({ date: d, text: n.text }));
         const totalItems = rooms.length + revs.length + customList.length;
         const hasWork = totalItems > 0;
 
@@ -1698,10 +1759,11 @@ function showWorkerView() {
         }
 
         const todayLabel = isEs ? 'HOY' : 'HOJE';
+        const noteTagHtml = dayNoteList.length > 0 ? ' <span title="Nota">📝</span>' : '';
 
         pills.push(`
             <div style="flex: 1; min-width: 60px; max-width: 84px; text-align: center; padding: 10px 4px; border-radius: 12px; background: ${pillBg}; border: ${pillBorder}; font-size: 11px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; ${isToday ? 'box-shadow: 0 0 0 2px #facc15;' : ''}">
-                <div style="font-weight: 800; font-size: 10px; opacity: 0.85; text-transform: uppercase; color: ${pillColor};">${isToday ? todayLabel : weekdayShort}</div>
+                <div style="font-weight: 800; font-size: 10px; opacity: 0.85; text-transform: uppercase; color: ${pillColor};">${isToday ? todayLabel : weekdayShort}${noteTagHtml}</div>
                 <div style="font-size: 16px; font-weight: 900; color: ${pillColor};">${dayNum}</div>
                 <div style="font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 6px; background: ${badgeBg}; color: ${badgeColor}; white-space: nowrap; display: flex; align-items: center; gap: 2px;">
                     <span>${badgeEmoji}</span> <span>${badgeText}</span>
@@ -1709,6 +1771,15 @@ function showWorkerView() {
             </div>
         `);
     }
+
+    const upcomingNotes10Html = upcomingNotes10.length > 0 ? `
+        <div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.22); display: flex; flex-direction: column; gap: 6px;">
+            ${upcomingNotes10.map(item => {
+                const lbl = item.date.toLocaleDateString(isEs ? "es-ES" : "pt-PT", { weekday: "short", day: "numeric", month: "short" });
+                return `<div style="background: rgba(255,255,255,0.16); padding: 6px 10px; border-radius: 8px; font-size: 13px; color: #ffffff;">📝 <b>${ajEscapeHtml(lbl)}:</b> ${ajEscapeHtml(item.text)}</div>`;
+            }).join('')}
+        </div>
+    ` : '';
 
     html += `
         <!-- Secção 2: Próximos 10 dias de trabalho -->
@@ -1719,6 +1790,7 @@ function showWorkerView() {
             <div style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin;">
                 ${pills.join("")}
             </div>
+            ${upcomingNotes10Html}
         </div>
     `;
 

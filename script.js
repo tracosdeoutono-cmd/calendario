@@ -1166,6 +1166,11 @@
         body[data-theme="outono"] .hk-fp-sysalert-wrap { background: rgba(153, 27, 27, 0.28); border-color: rgba(248, 113, 113, 0.5); color: #fff8f0; }
         body[data-theme="outono"] .hk-fp-sysalert-item { background: rgba(24, 20, 17, 0.88); border-color: rgba(248, 113, 113, 0.28); color: #fff8f0; }
         body[data-theme="cyber"] .hk-fp-sysalert-wrap, body[data-theme="cyber"] .hk-fp-sysalert-item { background: #140000; border: 1px solid #ef4444; border-radius: 0; color: #fecaca; }
+        @keyframes hkBarPulse {
+            0%, 100% { box-shadow: 0 0 0 4px #f59e0b, 0 0 18px rgba(245, 158, 11, 0.85); transform: scaleY(1.08); }
+            50% { box-shadow: 0 0 0 7px #fbbf24, 0 0 26px rgba(245, 158, 11, 1); transform: scaleY(1.12); }
+        }
+        .hk-tl-bar-pulse { animation: hkBarPulse 0.75s ease-in-out 4; z-index: 25 !important; }
         body[data-theme="outono"] .hk-legend-badge { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
         body[data-theme="outono"] .hk-legend-dot { background: #38bdf8; }
         body[data-theme="cyber"] .hk-legend-badge { background: rgba(250, 204, 21, 0.16); color: #facc15; border: 1px solid #facc15; }
@@ -1451,8 +1456,15 @@ try {
     if (!Array.isArray(dismissedSysAlerts)) dismissedSysAlerts = [];
 } catch(e) { dismissedSysAlerts = []; }
 
+let dayNotes = [];
+try {
+    dayNotes = JSON.parse(localStorage.getItem("al_day_notes") || "[]");
+    if (!Array.isArray(dayNotes)) dayNotes = [];
+} catch(e) { dayNotes = []; }
+
 let showBlockedDatesPanel = false;
 let showCustomCleaningsPanel = false;
+let showDayNotesPanel = false;
 let showNext10DaysCalendar = false;
 
 let customCleaningsMode = "add"; // "add" ou "remove"
@@ -1469,13 +1481,50 @@ function isSuppressedCleaning(dateKey, room) {
 
 window.toggleBlockedDatesPanel = function() {
     showBlockedDatesPanel = !showBlockedDatesPanel;
-    if (showBlockedDatesPanel) showCustomCleaningsPanel = false;
+    if (showBlockedDatesPanel) { showCustomCleaningsPanel = false; showDayNotesPanel = false; }
     showCleaningPlan();
 };
 
 window.toggleCustomCleaningsPanel = function() {
     showCustomCleaningsPanel = !showCustomCleaningsPanel;
-    if (showCustomCleaningsPanel) showBlockedDatesPanel = false;
+    if (showCustomCleaningsPanel) { showBlockedDatesPanel = false; showDayNotesPanel = false; }
+    showCleaningPlan();
+};
+
+window.toggleDayNotesPanel = function() {
+    showDayNotesPanel = !showDayNotesPanel;
+    if (showDayNotesPanel) { showBlockedDatesPanel = false; showCustomCleaningsPanel = false; }
+    showCleaningPlan();
+};
+
+window.addDayNote = function() {
+    const dateInput = document.getElementById('al-day-note-date');
+    const textInput = document.getElementById('al-day-note-text');
+    if (!dateInput || !dateInput.value || !textInput) return;
+    const dk = dateInput.value;
+    const text = textInput.value.trim();
+    if (!text) return;
+
+    dayNotes.push({
+        id: "note_" + Date.now() + "_" + Math.random().toString(36).substr(2, 4),
+        dateKey: dk,
+        text,
+        createdAt: new Date().toISOString()
+    });
+    dayNotes.sort((a, b) => String(a.dateKey || "").localeCompare(String(b.dateKey || "")));
+    cloudHistory["_dayNotes"] = dayNotes;
+    try { localStorage.setItem("al_day_notes", JSON.stringify(dayNotes)); } catch(e) {}
+    if (historyLoadedOk) saveToCloudHistory(cloudHistory);
+
+    textInput.value = "";
+    showCleaningPlan();
+};
+
+window.removeDayNote = function(id) {
+    dayNotes = dayNotes.filter(n => n && n.id !== id);
+    cloudHistory["_dayNotes"] = dayNotes;
+    try { localStorage.setItem("al_day_notes", JSON.stringify(dayNotes)); } catch(e) {}
+    if (historyLoadedOk) saveToCloudHistory(cloudHistory);
     showCleaningPlan();
 };
 
@@ -2298,6 +2347,26 @@ async function fetchCloudHistory() {
         cloudHistory["_dismissedSysAlerts"] = dismissedSysAlerts;
         try { localStorage.setItem("al_dismissed_sysalerts", JSON.stringify(dismissedSysAlerts)); } catch(e) {}
 
+        // Sincroniza notas diárias da cloud + local
+        const mergedNotes = new Map();
+        dayNotes.forEach(n => {
+            if (n && n.dateKey && n.text) {
+                const id = n.id || `${n.dateKey}_${n.text.slice(0, 16)}`;
+                mergedNotes.set(id, { ...n, id });
+            }
+        });
+        if (Array.isArray(cloudHistory["_dayNotes"])) {
+            cloudHistory["_dayNotes"].forEach(n => {
+                if (n && n.dateKey && n.text) {
+                    const id = n.id || `${n.dateKey}_${n.text.slice(0, 16)}`;
+                    mergedNotes.set(id, { ...n, id });
+                }
+            });
+        }
+        dayNotes = Array.from(mergedNotes.values()).sort((a, b) => String(a.dateKey || "").localeCompare(String(b.dateKey || "")));
+        cloudHistory["_dayNotes"] = dayNotes;
+        try { localStorage.setItem("al_day_notes", JSON.stringify(dayNotes)); } catch(e) {}
+
         // Regista o acesso do dispositivo apenas quando há alterações reais (evita escritas KV repetidas)
         const deviceChanged = logDeviceAccess();
         if (deviceChanged || JSON.stringify(cloudHistory) !== initialCloudJson) {
@@ -2360,6 +2429,22 @@ async function fetchCloudHistory() {
                 });
                 dismissedSysAlerts = Array.from(mergedDismissedAlerts).slice(-150);
             }
+            if (Array.isArray(cloudHistory["_dayNotes"])) {
+                const mergedNotes = new Map();
+                dayNotes.forEach(n => {
+                    if (n && n.dateKey && n.text) {
+                        const id = n.id || `${n.dateKey}_${n.text.slice(0, 16)}`;
+                        mergedNotes.set(id, { ...n, id });
+                    }
+                });
+                cloudHistory["_dayNotes"].forEach(n => {
+                    if (n && n.dateKey && n.text) {
+                        const id = n.id || `${n.dateKey}_${n.text.slice(0, 16)}`;
+                        mergedNotes.set(id, { ...n, id });
+                    }
+                });
+                dayNotes = Array.from(mergedNotes.values()).sort((a, b) => String(a.dateKey || "").localeCompare(String(b.dateKey || "")));
+            }
         } catch(err) { cloudHistory = {}; }
         historyLoadedOk = false;
         logDeviceAccess();
@@ -2407,7 +2492,7 @@ async function loadCalendars() {
                     return { room: calendar.name, items: [], resolved: false, liveFresh: false };
                 }
                 const xCache = String(response.headers.get("X-Cache") || "").toUpperCase();
-                const liveFresh = !xCache || xCache === "HIT" || xCache === "REFRESH";
+                const liveFresh = !xCache || xCache === "HIT" || xCache === "MEM-HIT" || xCache === "REFRESH";
                 return {
                     room: calendar.name,
                     items: parseICS(text, calendar.name),
@@ -3147,6 +3232,66 @@ function buildCustomCleaningsPanelHTML() {
     `;
 }
 
+function buildDayNotesPanelHTML() {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const todayStr = formatDateKey(today);
+
+    const futureNotes = dayNotes.filter(n => n && n.dateKey && parseDateKey(n.dateKey) >= today);
+    const pastNotes = dayNotes.filter(n => n && n.dateKey && parseDateKey(n.dateKey) < today);
+
+    let notesChipsHtml = '';
+    if (futureNotes.length > 0) {
+        notesChipsHtml += `<div style="margin-bottom: 8px; font-size: 12px; font-weight: 700; opacity: 0.6; text-transform: uppercase; letter-spacing: 1px;">Próximas Notas</div>`;
+        notesChipsHtml += `<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">` + futureNotes.map(n => {
+            const d = parseDateKey(n.dateKey);
+            const label = d.toLocaleDateString("pt-PT", { weekday: "short", day: "numeric", month: "short" });
+            return `<div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(245,158,11,0.12); border: 1.5px solid rgba(245,158,11,0.4); border-radius: 20px; padding: 6px 14px; font-size: 13px; font-weight: 600; color: #b45309;">
+                <span>📝 <b>${label}</b> • ${hkEscapeHtml(n.text)}</span>
+                <button onclick="window.removeDayNote('${n.id}')" title="Apagar nota" style="background: none; border: none; cursor: pointer; font-size: 16px; line-height: 1; padding: 0; color: #b45309; font-weight: bold;">×</button>
+            </div>`;
+        }).join('') + `</div>`;
+    }
+    if (pastNotes.length > 0) {
+        notesChipsHtml += `<div style="margin-top: 8px; margin-bottom: 8px; font-size: 12px; font-weight: 700; opacity: 0.5; text-transform: uppercase; letter-spacing: 1px;">Passadas (Histórico)</div>`;
+        notesChipsHtml += `<div style="display: flex; flex-wrap: wrap; gap: 8px;">` + pastNotes.map(n => {
+            const d = parseDateKey(n.dateKey);
+            const label = d.toLocaleDateString("pt-PT", { weekday: "short", day: "numeric", month: "short" });
+            return `<div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(108,117,125,0.08); border: 1px solid rgba(108,117,125,0.25); border-radius: 20px; padding: 5px 12px; font-size: 13px; opacity: 0.75;">
+                <span>📝 ${label} • ${hkEscapeHtml(n.text)}</span>
+                <button onclick="window.removeDayNote('${n.id}')" title="Remover do histórico" style="background: none; border: none; cursor: pointer; font-size: 16px; line-height: 1; padding: 0; color: #6c757d; font-weight: bold;">×</button>
+            </div>`;
+        }).join('') + `</div>`;
+    }
+    if (dayNotes.length === 0) {
+        notesChipsHtml = `<div style="font-size: 13px; opacity: 0.6; font-style: italic;">Nenhuma nota registada.</div>`;
+    }
+
+    return `
+        <div style="border: 1px solid #ddd; border-radius: 16px; padding: 20px; margin-bottom: 22px; background-color: #f8f9fa; border-left: 5px solid #f59e0b; box-shadow: 0 4px 14px rgba(245,158,11,0.08);">
+            <div style="font-size: 14px; font-weight: 700; margin-bottom: 14px; color: #b45309;">
+                📝 Escrever nota para um dia específico (visível aqui e na vista da trabalhadora)
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 16px;">
+                <input type="date" id="al-day-note-date" value="${todayStr}"
+                    style="padding: 8px 12px; border: 1.5px solid #d1d5db; border-radius: 8px; font-size: 14px; cursor: pointer; background: white; font-weight: 600;"
+                    onkeydown="if(event.key==='Enter') window.addDayNote()">
+                <input type="text" id="al-day-note-text" placeholder="Escreve a nota (ex: Deixar toalhas extra na Achada 2)..."
+                    style="padding: 8px 12px; border: 1.5px solid #d1d5db; border-radius: 8px; font-size: 14px; flex: 1; min-width: 210px; background: white;"
+                    onkeydown="if(event.key==='Enter') window.addDayNote()">
+                <button onclick="window.addDayNote()"
+                    style="padding: 9px 18px; font-size: 14px; cursor: pointer; border-radius: 8px; border: none; background: linear-gradient(135deg, #f59e0b, #d97706); color: white; font-weight: 800; box-shadow: 0 3px 8px rgba(245,158,11,0.35);">
+                    ➕ Guardar Nota
+                </button>
+            </div>
+            <div style="border-top: 1px solid #e5e7eb; padding-top: 14px;">
+                <div style="font-size: 13px; font-weight: 800; color: #92400e; margin-bottom: 8px;">📝 Notas Guardadas:</div>
+                ${notesChipsHtml}
+            </div>
+        </div>
+    `;
+}
+
 function buildNext10DaysScheduleTextPT(grouped, today) {
     const lines = ["📅 Próximos dias de trabalho:", ""];
     const workDays = [];
@@ -3398,10 +3543,25 @@ function showCleaningPlan() {
         const isPast = cDate < today;
         if ((showHistoryMode && isPast) || (!showHistoryMode && !isPast)) {
             const dk = c.dateKey;
-            if (!grouped[dk]) grouped[dk] = { date: cDate, rooms: [], reviews: [], customCleanings: [] };
+            if (!grouped[dk]) grouped[dk] = { date: cDate, rooms: [], reviews: [], customCleanings: [], notes: [] };
             if (!grouped[dk].customCleanings) grouped[dk].customCleanings = [];
             if (!grouped[dk].customCleanings.some(existing => existing.id === c.id)) {
                 grouped[dk].customCleanings.push(c);
+            }
+        }
+    });
+
+    // Integração de Notas Diárias (visíveis para host e trabalhadora)
+    dayNotes.forEach(n => {
+        if (!n || !n.dateKey || !n.text) return;
+        const nDate = parseDateKey(n.dateKey);
+        const isPast = nDate < today;
+        if ((showHistoryMode && isPast) || (!showHistoryMode && !isPast)) {
+            const dk = n.dateKey;
+            if (!grouped[dk]) grouped[dk] = { date: nDate, rooms: [], reviews: [], customCleanings: [], notes: [] };
+            if (!grouped[dk].notes) grouped[dk].notes = [];
+            if (!grouped[dk].notes.some(existing => existing.id === n.id)) {
+                grouped[dk].notes.push(n);
             }
         }
     });
@@ -3442,7 +3602,17 @@ function showCleaningPlan() {
             ? 'border: 2px solid #8b5cf6; background-color: rgba(139,92,246,0.12); color: #7c3aed; box-shadow: 0 2px 6px rgba(139,92,246,0.15);'
             : 'border: 2px solid #8b5cf6; background-color: rgba(139,92,246,0.06); color: #7c3aed;';
 
-    html += `<div style="margin-bottom: 18px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; padding-right: 52px; box-sizing: border-box;">
+    const futureNotes = dayNotes.filter(n => n && n.dateKey && parseDateKey(n.dateKey) >= today);
+    const notesBtnLabel = showDayNotesPanel
+        ? '📝 Fechar Notas'
+        : `📝 Notas${futureNotes.length > 0 ? ` (${futureNotes.length} ativa${futureNotes.length > 1 ? 's' : ''})` : ''}`;
+    const notesBtnStyle = showDayNotesPanel
+        ? 'border: 2px solid #f59e0b; background: linear-gradient(135deg, #f59e0b, #d97706); color: white; box-shadow: 0 4px 12px rgba(245,158,11,0.35);'
+        : futureNotes.length > 0
+            ? 'border: 2px solid #f59e0b; background-color: rgba(245,158,11,0.12); color: #b45309; box-shadow: 0 2px 6px rgba(245,158,11,0.15);'
+            : 'border: 2px solid #f59e0b; background-color: rgba(245,158,11,0.06); color: #b45309;';
+
+    html += `<div style="margin-bottom: 10px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; padding-right: 52px; box-sizing: border-box;">
         <button onclick="window.toggleHistoryView()" style="padding: 10px 16px; font-size: 14px; cursor: pointer; border-radius: 6px; border: 1.5px solid #10b981; background: linear-gradient(135deg, #10b981, #059669); color: white; font-weight: bold; box-shadow: 0 3px 8px rgba(16,185,129,0.25);">
             ${showHistoryMode ? "📅 Ver Próximas Limpezas" : "📜 Ver Dias Anteriores"}
         </button>
@@ -3452,12 +3622,19 @@ function showCleaningPlan() {
         <button onclick="window.toggleCustomCleaningsPanel()" style="padding: 10px 16px; font-size: 14px; cursor: pointer; border-radius: 6px; font-weight: bold; transition: all 0.2s ease; ${customBtnStyle}">
             ${customBtnLabel}
         </button>
+    </div>
+    <div style="margin-bottom: 18px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+        <button onclick="window.toggleDayNotesPanel()" style="padding: 10px 16px; font-size: 14px; cursor: pointer; border-radius: 6px; font-weight: bold; transition: all 0.2s ease; ${notesBtnStyle}">
+            ${notesBtnLabel}
+        </button>
     </div>`;
 
     if (showBlockedDatesPanel) {
         html += buildBlockedDatesPanelHTML();
     } else if (showCustomCleaningsPanel) {
         html += buildCustomCleaningsPanelHTML();
+    } else if (showDayNotesPanel) {
+        html += buildDayNotesPanelHTML();
     } else if (futureBlocked.length > 0 && !showHistoryMode) {
         const labels = futureBlocked.map(dk => parseDateKey(dk).toLocaleDateString("pt-PT", { day: "numeric", month: "short" })).join(", ");
         html += `<div style="padding: 8px 14px; border-radius: 8px; background: rgba(220,53,69,0.08); border: 1px solid rgba(220,53,69,0.2); font-size: 13px; margin-bottom: 16px; color: #dc3545;">
@@ -3494,7 +3671,8 @@ function showCleaningPlan() {
         const hasRooms = day.rooms && day.rooms.length > 0;
         const hasReviews = day.reviews && day.reviews.length > 0;
         const hasCustom = day.customCleanings && day.customCleanings.length > 0;
-        if (!hasRooms && !hasReviews && !hasCustom) return;
+        const hasNotes = day.notes && day.notes.length > 0;
+        if (!hasRooms && !hasReviews && !hasCustom && !hasNotes) return;
 
         let title=day.date.toLocaleDateString("pt-PT",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
         if (day.rooms && day.rooms.some(r=>r.sunday)) title="🔴 "+title;
@@ -3603,6 +3781,17 @@ function showCleaningPlan() {
                     <span>${em} <b>${c.room}</b> <span style="background: rgba(139,92,246,0.12); color: #7c3aed; font-size: 11px; font-weight: bold; padding: 2px 7px; border-radius: 6px;">Específica</span>${bedHtml}${tH}${c.note ? ` <i style="color: #666; font-size: 13px;">(${c.note})</i>` : ''}</span>
                     <button onclick="window.removeCustomCleaning('${c.id}')" title="Remover limpeza específica" style="background: none; border: none; cursor: pointer; color: #dc3545; font-weight: bold; font-size: 14px; padding: 0 4px;">×</button>
                 </div><br>`;
+            });
+        }
+
+        if (hasNotes) {
+            day.notes.forEach(n => {
+                cPt.push(`📝 Nota: ${n.text}`);
+                cEs.push(`📝 Nota: ${n.text}`);
+                rh += `<div style="margin: 6px 0; padding: 6px 10px; border-radius: 8px; background: rgba(245,158,11,0.12); border-left: 4px solid #f59e0b; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; color: #92400e;">
+                    <span>📝 <b>Nota:</b> ${hkEscapeHtml(n.text)}</span>
+                    <button onclick="window.removeDayNote('${n.id}')" title="Apagar nota" style="background: none; border: none; cursor: pointer; color: #dc3545; font-weight: bold; font-size: 14px; padding: 0 4px; flex-shrink: 0;">×</button>
+                </div>`;
             });
         }
 
@@ -7102,6 +7291,70 @@ window.scrollTimelineToToday = function(isSmooth = false) {
     }
 };
 
+function hkGetDismissedAlertSelectors() {
+    const rcodes = new Set();
+    const roomDateKeys = new Set();
+    const list = Array.isArray(dismissedSysAlerts) ? dismissedSysAlerts : [];
+    list.forEach(item => {
+        const s = String(item || "");
+        let m = /^disc\|([^|]+)\|/.exec(s);
+        if (m && m[1]) {
+            rcodes.add(m[1].trim().toUpperCase());
+            return;
+        }
+        m = /^cal_(?:miss|diff)_C:([^|]+)\|/.exec(s);
+        if (m && m[1]) {
+            rcodes.add(m[1].trim().toUpperCase());
+            return;
+        }
+        m = /^cal_(?:miss|diff)_R:([^|]+)\|/.exec(s);
+        if (m && m[1]) {
+            roomDateKeys.add(m[1].trim());
+        }
+    });
+    return { rcodes, roomDateKeys };
+}
+
+function hkIsCalendarAlertDismissed(r, resHk, selectors) {
+    if (!selectors) return false;
+    const codeU = String((r && r.code) || (resHk && resHk.displayCode) || "").trim().toUpperCase();
+    if (codeU && selectors.rcodes.has(codeU)) return true;
+    if (r && r.room && r.checkIn && r.checkOut) {
+        const rk = `${r.room}_${formatDateKey(r.checkIn)}_${formatDateKey(r.checkOut)}`;
+        if (selectors.roomDateKeys.has(rk)) return true;
+    }
+    return false;
+}
+
+window.toggleCalendarAlertsPopover = function(event) {
+    if (event) event.stopPropagation();
+    const panel = document.getElementById('hk-cal-alerts-panel');
+    if (!panel) return;
+    const isHidden = panel.style.display === 'none' || !panel.style.display;
+    panel.style.display = isHidden ? 'block' : 'none';
+};
+
+window.focusTimelineBar = function(anchorId, leftPx) {
+    const panel = document.getElementById('hk-cal-alerts-panel');
+    if (panel) panel.style.display = 'none';
+    const container = document.getElementById('timeline-scroll-container');
+    if (container && typeof leftPx === 'number' && Number.isFinite(leftPx)) {
+        const offsetView = Math.max(80, Math.floor((container.clientWidth - 90) * 0.35));
+        const targetX = Math.max(0, leftPx - offsetView);
+        container.scrollTo({ left: targetX, behavior: 'smooth' });
+    }
+    const barEl = anchorId ? document.getElementById(anchorId) : null;
+    if (barEl) {
+        try { barEl.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' }); } catch (e) {}
+        barEl.classList.remove('hk-tl-bar-pulse');
+        void barEl.offsetWidth;
+        barEl.classList.add('hk-tl-bar-pulse');
+        setTimeout(() => {
+            if (barEl && barEl.classList) barEl.classList.remove('hk-tl-bar-pulse');
+        }, 3200);
+    }
+};
+
 function getHouseTheme(houseKey) {
     if (houseKey === "achada") {
         return {
@@ -7185,19 +7438,57 @@ function showTimelineCalendarView() {
     const allReservations = getAllReservationsWithHistory();
     const hkIndex = hkBuildTimelineIndex();
     const hkByRes = new WeakMap();
+    const resAnchorMap = new WeakMap();
+    const dismissedSelectors = hkGetDismissedAlertSelectors();
     const todayTs = today.getTime();
     const visibleRoomSet = new Set(displayRooms.map(rm => rm.name));
     let hkActiveTotal = 0;
     let hkActiveExact = 0;
     let hkActiveIssues = 0;
+    const hkCalendarIssueList = [];
+    let barSeq = 0;
 
     allReservations.forEach(r => {
-        const resHk = hkVerifyTimelineReservation(r, hkIndex);
+        barSeq++;
+        const anchorId = `hk-tl-bar-${barSeq}`;
+        resAnchorMap.set(r, anchorId);
+
+        let resHk = hkVerifyTimelineReservation(r, hkIndex);
+        const isDismissed = resHk.status !== "exact" && hkIsCalendarAlertDismissed(r, resHk, dismissedSelectors);
+        if (isDismissed) {
+            resHk = { ...resHk, dismissedOnFirstPage: true };
+        }
         hkByRes.set(r, resHk);
+
         if (hkIndex && visibleRoomSet.has(r.room) && r.checkOut.getTime() >= todayTs) {
             hkActiveTotal++;
-            if (resHk.status === "exact") hkActiveExact++;
-            else hkActiveIssues++;
+            if (resHk.status === "exact" || resHk.dismissedOnFirstPage) {
+                hkActiveExact++;
+            } else {
+                hkActiveIssues++;
+                const ciStr = formatDateKey(r.checkIn);
+                const coStr = formatDateKey(r.checkOut);
+                const startDiff = (r.checkIn.getTime() - rangeStart.getTime()) / (1000 * 60 * 60 * 24);
+                const leftPx = Math.max(0, Math.round((startDiff + 0.5) * CALENDAR_COL_WIDTH + 2));
+                const codeU = String(resHk.displayCode || r.code || "").trim().toUpperCase();
+                const selToken = codeU ? `C:${codeU}` : `R:${r.room}_${ciStr}_${coStr}`;
+                const keyPrefix = resHk.status === "missing" ? "cal_miss_" : "cal_diff_";
+                const calTitle = `${r.room} · ${resHk.displayName}${codeU ? ` (${codeU})` : ""}`;
+                const calDetail = resHk.hkDetail || `Diferença entre calendário (${ciStr} → ${coStr}) e Hostkit.`;
+                hkCalendarIssueList.push({
+                    anchorId,
+                    leftPx,
+                    room: r.room,
+                    guestName: resHk.displayName,
+                    code: codeU,
+                    checkIn: ciStr,
+                    checkOut: coStr,
+                    status: resHk.status,
+                    badgeText: resHk.barBadgeText || "Alerta HK",
+                    detail: calDetail,
+                    dismissKey: `${keyPrefix}${selToken}|${calTitle}|${calDetail}`,
+                });
+            }
         }
     });
 
@@ -7213,12 +7504,56 @@ function showTimelineCalendarView() {
         if (hkActiveIssues === 0) {
             hkPillBg = '#ecfdf5'; hkPillBorder = '#86efac'; hkPillColor = '#065f46';
             hkPillText = `✅ Hostkit: ${hkActiveExact}/${hkActiveTotal} ativas OK${hkShortTs ? ` (${hkShortTs})` : ''}`;
+            hkPillTitle = `Reservas ativas/futuras verificadas contra o snapshot Hostkit (${hkIndex.generatedAt || '-'}).`;
         } else {
             hkPillBg = '#fffbeb'; hkPillBorder = '#fcd34d'; hkPillColor = '#92400e';
-            hkPillText = `⚠️ Hostkit: ${hkActiveExact}/${hkActiveTotal} OK · ${hkActiveIssues} c/ alerta${hkShortTs ? ` (${hkShortTs})` : ''}`;
+            hkPillText = `⚠️ Hostkit: ${hkActiveExact}/${hkActiveTotal} OK · ${hkActiveIssues} c/ alerta ▾${hkShortTs ? ` (${hkShortTs})` : ''}`;
+            hkPillTitle = `Clica para ver os ${hkActiveIssues} alerta(s) e ir direto à reserva no calendário.`;
         }
-        hkPillTitle = `Reservas ativas/futuras verificadas contra o snapshot Hostkit (${hkIndex.generatedAt || '-'}).`;
     }
+
+    const calIssuesPanelHtml = hkCalendarIssueList.length > 0 ? `
+        <div id="hk-cal-alerts-panel" style="display: none; margin: 6px 0 12px 0; padding: 12px 14px; border-radius: 12px; border: 1.5px solid #fcd34d; background: #fffbeb; color: #78350f; box-shadow: 0 6px 18px rgba(217, 119, 6, 0.14);">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap;">
+                <strong style="font-size: 13px; color: #92400e;">⚠️ Alertas ativos no Calendário (${hkCalendarIssueList.length})</strong>
+                <button type="button" onclick="window.toggleCalendarAlertsPopover(event)"
+                    style="padding: 3px 9px; font-size: 11.5px; font-weight: 700; border-radius: 7px; border: 1px solid #d97706; background: #ffffff; color: #92400e; cursor: pointer;">
+                    ✕ Fechar
+                </button>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+                ${hkCalendarIssueList.map(it => {
+                    const encKey = encodeURIComponent(it.dismissKey).replace(/'/g, "%27");
+                    const isErr = it.status === "missing" || it.status === "cancelled_email";
+                    const tagBg = isErr ? "#b91c1c" : (it.status === "pending_sync" ? "#0369a1" : "#b45309");
+                    return `
+                        <div style="padding: 9px 11px; border-radius: 9px; background: #ffffff; border: 1px solid #fde68a; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+                            <div onclick="window.focusTimelineBar('${it.anchorId}', ${it.leftPx})" style="flex: 1; min-width: 210px; cursor: pointer;">
+                                <div style="font-size: 13px; font-weight: 800; color: #0f172a;">
+                                    <span style="display: inline-block; padding: 1px 7px; border-radius: 5px; background: ${tagBg}; color: #ffffff; font-size: 10.5px; font-weight: 800; margin-right: 6px;">${hkEscapeHtml(it.badgeText)}</span>
+                                    ${hkEscapeHtml(it.room)} · ${hkEscapeHtml(it.guestName)}${it.code ? ` (${hkEscapeHtml(it.code)})` : ''}
+                                </div>
+                                <div style="font-size: 12px; color: #475569; margin-top: 2px;">
+                                    📅 ${hkEscapeHtml(it.checkIn)} → ${hkEscapeHtml(it.checkOut)} · ${hkEscapeHtml(it.detail)}
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 6px; flex-shrink: 0;">
+                                <button type="button" onclick="window.focusTimelineBar('${it.anchorId}', ${it.leftPx})"
+                                    style="padding: 5px 10px; font-size: 12px; font-weight: 700; border-radius: 7px; border: 1px solid #0284c7; background: #e0f2fe; color: #0369a1; cursor: pointer;">
+                                    📍 Ir até à reserva
+                                </button>
+                                <button type="button" onclick="window.dismissFirstPageSysAlert('${encKey}')"
+                                    title="Ignorar este alerta aqui e na página inicial"
+                                    style="padding: 5px 8px; font-size: 11.5px; font-weight: 700; border-radius: 7px; border: 1px solid #cbd5e1; background: #ffffff; color: #475569; cursor: pointer;">
+                                    ✕ Ignorar
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('')}
+            </div>
+        </div>
+    ` : '';
 
     const CALENDAR_ROOM_COL_WIDTH = 86;
 
@@ -7243,10 +7578,17 @@ function showTimelineCalendarView() {
                     </button>
                 ` : ''}
                 <div style="margin-left: auto; display: inline-flex; align-items: center; gap: 6px;">
-                    <span title="${hkEscapeHtml(hkPillTitle)}"
-                        style="padding: 5px 10px; font-size: 11.5px; font-weight: 700; border-radius: 999px; border: 1px solid ${hkPillBorder}; background: ${hkPillBg}; color: ${hkPillColor}; line-height: 1.25;">
-                        ${hkEscapeHtml(hkPillText)}
-                    </span>
+                    ${hkCalendarIssueList.length > 0 ? `
+                        <button type="button" id="hk-cal-status-pill" onclick="window.toggleCalendarAlertsPopover(event)" title="${hkEscapeHtml(hkPillTitle)}"
+                            style="padding: 5px 10px; font-size: 11.5px; font-weight: 700; border-radius: 999px; border: 1.5px solid ${hkPillBorder}; background: ${hkPillBg}; color: ${hkPillColor}; line-height: 1.25; cursor: pointer; box-shadow: 0 2px 6px rgba(217, 119, 6, 0.16);">
+                            ${hkEscapeHtml(hkPillText)}
+                        </button>
+                    ` : `
+                        <span id="hk-cal-status-pill" title="${hkEscapeHtml(hkPillTitle)}"
+                            style="padding: 5px 10px; font-size: 11.5px; font-weight: 700; border-radius: 999px; border: 1px solid ${hkPillBorder}; background: ${hkPillBg}; color: ${hkPillColor}; line-height: 1.25;">
+                            ${hkEscapeHtml(hkPillText)}
+                        </span>
+                    `}
                     <button type="button" onclick="this.disabled=true; this.textContent='⏳'; window.refreshHostkitSnapshot()"
                         title="Atualizar dados do Hostkit"
                         style="padding: 5px 9px; font-size: 12px; font-weight: 700; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff; color: #334155; cursor: pointer; line-height: 1.2;">
@@ -7254,6 +7596,7 @@ function showTimelineCalendarView() {
                     </button>
                 </div>
             </div>
+            ${calIssuesPanelHtml}
 
             <!-- CONTAINER DA TIMELINE COM SCROLL HORIZONTAL (2 ANOS: 365d passados + 365d futuros) -->
             <div id="timeline-scroll-container" style="overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid #cbd5e1; border-radius: 12px; background: #ffffff; box-shadow: 0 4px 16px rgba(0,0,0,0.06); position: relative; max-width: 100%; contain: layout; transform: translateZ(0); will-change: transform;">
@@ -7357,6 +7700,7 @@ function showTimelineCalendarView() {
                                             const widthPx = Math.max(rightPx - leftPx, 18);
 
                                             const hk = hkByRes.get(r) || hkVerifyTimelineReservation(r, hkIndex);
+                                            const barId = resAnchorMap.get(r) || '';
 
                                             const encData = encodeURIComponent(JSON.stringify({
                                                 room: r.room,
@@ -7381,7 +7725,12 @@ function showTimelineCalendarView() {
 
                                             let barBorder = `1px solid ${houseStyle.border}`;
                                             let barShadow = houseStyle.shadow;
-                                            if (hk.status === 'missing' || hk.status === 'cancelled_email') {
+                                            let barIcon = hk.badgeIcon;
+                                            let barBadge = hk.barBadgeText;
+                                            if (hk.dismissedOnFirstPage) {
+                                                barIcon = '✅';
+                                                barBadge = '';
+                                            } else if (hk.status === 'missing' || hk.status === 'cancelled_email') {
                                                 barBorder = '2px solid #ef4444';
                                                 barShadow = '0 2px 8px rgba(239, 68, 68, 0.45)';
                                             } else if (hk.status === 'mismatch') {
@@ -7395,21 +7744,21 @@ function showTimelineCalendarView() {
                                             const barTitle = `${rm.name}: ${hk.displayName} | ${formatDateKey(r.checkIn)} até ${formatDateKey(r.checkOut)} (${nights} noites) | Hostkit: ${hk.hkDetail}`;
 
                                             return `
-                                                <div onclick="window.openTimelineResModal('${encData}')"
+                                                <div ${barId ? `id="${barId}"` : ''} onclick="window.openTimelineResModal('${encData}')"
                                                     title="${hkEscapeHtml(barTitle)}"
                                                     style="box-sizing: border-box; position: absolute; top: 8px; height: 38px; left: ${leftPx}px; width: ${widthPx}px; background: ${houseStyle.bg}; color: #ffffff; border-radius: ${roundLeft} ${roundRight} ${roundRight} ${roundLeft}; box-shadow: ${barShadow}; display: flex; align-items: center; padding: 0 8px; gap: 5px; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; overflow: hidden; z-index: 10; border: ${barBorder}; transition: transform 0.15s ease, box-shadow 0.15s ease;"
                                                     onmouseover="this.style.transform='scaleY(1.06)'; this.style.zIndex='15';"
                                                     onmouseout="this.style.transform='none'; this.style.zIndex='10';">
-                                                    <span style="font-size: 12px; color: #ffffff; flex-shrink: 0; line-height: 1;">${hk.badgeIcon}</span>
+                                                    <span style="font-size: 12px; color: #ffffff; flex-shrink: 0; line-height: 1;">${barIcon}</span>
                                                     <span style="min-width: 0; color: #ffffff; font-size: 11.5px; font-weight: 700; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
                                                         ${hkEscapeHtml(hk.displayName)}
                                                     </span>
                                                     <span style="color: #ffffff; opacity: 0.9; font-size: 10.5px; font-weight: 600; line-height: 1.2; white-space: nowrap; flex-shrink: ${widthPx >= 75 ? '0' : '1'};">
                                                         (${nights}n)
                                                     </span>
-                                                    ${hk.barBadgeText ? `
+                                                    ${barBadge ? `
                                                         <span style="color: #ffffff; opacity: 0.92; font-size: 10px; font-weight: 700; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-                                                            · ${hkEscapeHtml(hk.barBadgeText)}
+                                                            · ${hkEscapeHtml(barBadge)}
                                                         </span>
                                                     ` : ''}
                                                 </div>
@@ -7561,10 +7910,24 @@ function showWorkerView() {
         const cDate = parseDateKey(c.dateKey);
         if (cDate >= today) {
             const dk = c.dateKey;
-            if (!grouped[dk]) grouped[dk] = { date: cDate, rooms: [], reviews: [], customCleanings: [] };
+            if (!grouped[dk]) grouped[dk] = { date: cDate, rooms: [], reviews: [], customCleanings: [], notes: [] };
             if (!grouped[dk].customCleanings) grouped[dk].customCleanings = [];
             if (!grouped[dk].customCleanings.some(existing => existing.id === c.id)) {
                 grouped[dk].customCleanings.push(c);
+            }
+        }
+    });
+
+    // Notas diárias para a trabalhadora
+    dayNotes.forEach(n => {
+        if (!n || !n.dateKey || !n.text) return;
+        const nDate = parseDateKey(n.dateKey);
+        if (nDate >= today) {
+            const dk = n.dateKey;
+            if (!grouped[dk]) grouped[dk] = { date: nDate, rooms: [], reviews: [], customCleanings: [], notes: [] };
+            if (!grouped[dk].notes) grouped[dk].notes = [];
+            if (!grouped[dk].notes.some(existing => existing.id === n.id)) {
+                grouped[dk].notes.push(n);
             }
         }
     });
@@ -7617,16 +7980,26 @@ function showWorkerView() {
     // ══════════════════════════════════════════════════
     // 1. LIMPEZAS DE HOJE (Apenas o dia atual, sem botões de cópia)
     // ══════════════════════════════════════════════════
-    const todayData = grouped[todayStr] || { date: today, rooms: [], reviews: [], customCleanings: [] };
+    const todayData = grouped[todayStr] || { date: today, rooms: [], reviews: [], customCleanings: [], notes: [] };
     const todayRooms = todayData.rooms || [];
     const todayReviews = todayData.reviews || [];
     const todayCustom = todayData.customCleanings || [];
+    const todayNotes = todayData.notes || [];
     const hasTodayWork = todayRooms.length > 0 || todayReviews.length > 0 || todayCustom.length > 0;
 
     const rawDay = today.toLocaleDateString(isEs ? "es-ES" : "pt-PT", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     const capitalizedDay = rawDay.charAt(0).toUpperCase() + rawDay.slice(1);
 
     let todayBodyHtml = "";
+    if (todayNotes.length > 0) {
+        todayNotes.forEach(n => {
+            todayBodyHtml += `
+                <div style="margin: 6px 0 10px 0; padding: 9px 12px; background: rgba(245,158,11,0.14); border-left: 4px solid #f59e0b; border-radius: 8px; font-size: 14px; color: #92400e;">
+                    📝 <b>${isEs ? 'Nota:' : 'Nota:'}</b> ${hkEscapeHtml(n.text)}
+                </div>
+            `;
+        });
+    }
 
     if (hasTodayWork) {
         // Tarefas de Lixo
@@ -7693,10 +8066,16 @@ function showWorkerView() {
                 </div>
             `;
         }
-    } else {
+    } else if (todayNotes.length === 0) {
         todayBodyHtml = `
             <div style="padding: 14px 0; font-size: 15px; color: #059669; font-weight: 600; display: flex; align-items: center; gap: 8px;">
                 <span>✨</span> <span>${isEs ? '¡No hay limpiezas programadas para hoy! Día libre.' : 'Sem limpezas programadas para hoje! Dia de folga.'}</span>
+            </div>
+        `;
+    } else {
+        todayBodyHtml += `
+            <div style="padding: 6px 0 4px 0; font-size: 14px; color: #059669; font-weight: 600; display: flex; align-items: center; gap: 8px;">
+                <span>✨</span> <span>${isEs ? 'Sin limpiezas programadas para hoy (ver nota arriba).' : 'Sem limpezas programadas para hoje (ver nota acima).'}</span>
             </div>
         `;
     }
@@ -7721,16 +8100,26 @@ function showWorkerView() {
     // ══════════════════════════════════════════════════
     const tomorrow = addDays(today, 1);
     const tomorrowStr = formatDateKey(tomorrow);
-    const tomorrowData = grouped[tomorrowStr] || { date: tomorrow, rooms: [], reviews: [], customCleanings: [] };
+    const tomorrowData = grouped[tomorrowStr] || { date: tomorrow, rooms: [], reviews: [], customCleanings: [], notes: [] };
     const tomorrowRooms = tomorrowData.rooms || [];
     const tomorrowReviews = tomorrowData.reviews || [];
     const tomorrowCustom = tomorrowData.customCleanings || [];
+    const tomorrowNotes = tomorrowData.notes || [];
     const hasTomorrowWork = tomorrowRooms.length > 0 || tomorrowReviews.length > 0 || tomorrowCustom.length > 0;
 
     const rawTomorrowDay = tomorrow.toLocaleDateString(isEs ? "es-ES" : "pt-PT", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     const capitalizedTomorrowDay = rawTomorrowDay.charAt(0).toUpperCase() + rawTomorrowDay.slice(1);
 
     let tomorrowBodyHtml = "";
+    if (tomorrowNotes.length > 0) {
+        tomorrowNotes.forEach(n => {
+            tomorrowBodyHtml += `
+                <div style="margin: 6px 0 10px 0; padding: 9px 12px; background: rgba(245,158,11,0.14); border-left: 4px solid #f59e0b; border-radius: 8px; font-size: 14px; color: #92400e;">
+                    📝 <b>${isEs ? 'Nota:' : 'Nota:'}</b> ${hkEscapeHtml(n.text)}
+                </div>
+            `;
+        });
+    }
 
     if (hasTomorrowWork) {
         // Tarefas de Lixo de amanhã
@@ -7797,10 +8186,16 @@ function showWorkerView() {
                 </div>
             `;
         }
-    } else {
+    } else if (tomorrowNotes.length === 0) {
         tomorrowBodyHtml = `
             <div style="padding: 14px 0; font-size: 15px; color: #059669; font-weight: 600; display: flex; align-items: center; gap: 8px;">
                 <span>✨</span> <span>${isEs ? '¡No hay limpiezas programadas para mañana!' : 'Sem limpezas programadas para amanhã!'}</span>
+            </div>
+        `;
+    } else {
+        tomorrowBodyHtml += `
+            <div style="padding: 6px 0 4px 0; font-size: 14px; color: #059669; font-weight: 600; display: flex; align-items: center; gap: 8px;">
+                <span>✨</span> <span>${isEs ? 'Sin limpiezas programadas para mañana (ver nota arriba).' : 'Sem limpezas programadas para amanhã (ver nota acima).'}</span>
             </div>
         `;
     }
@@ -7987,6 +8382,7 @@ function showWorkerView() {
     // 4. PRÓXIMOS 10 DIAS DE TRABALHO (Sem botões de cópia)
     // ══════════════════════════════════════════════════
     const pills = [];
+    const upcomingNotes10 = [];
     for (let i = 0; i < 10; i++) {
         const d = addDays(today, i);
         const dk = formatDateKey(d);
@@ -7994,6 +8390,8 @@ function showWorkerView() {
         const rooms = (dayData && dayData.rooms) ? dayData.rooms : [];
         const revs = (dayData && dayData.reviews) ? dayData.reviews : [];
         const customList = (dayData && dayData.customCleanings) ? dayData.customCleanings : [];
+        const dayNoteList = (dayData && dayData.notes) ? dayData.notes : [];
+        dayNoteList.forEach(n => upcomingNotes10.push({ date: d, text: n.text }));
         const totalItems = rooms.length + revs.length + customList.length;
         const hasWork = totalItems > 0;
 
@@ -8032,10 +8430,11 @@ function showWorkerView() {
         }
 
         const todayLabel = isEs ? 'HOY' : 'HOJE';
+        const noteTagHtml = dayNoteList.length > 0 ? ' <span title="Nota">📝</span>' : '';
 
         pills.push(`
             <div style="flex: 1; min-width: 60px; max-width: 84px; text-align: center; padding: 10px 4px; border-radius: 12px; background: ${pillBg}; border: ${pillBorder}; font-size: 11px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; ${isToday ? 'box-shadow: 0 0 0 2px #facc15;' : ''}">
-                <div style="font-weight: 800; font-size: 10px; opacity: 0.85; text-transform: uppercase; color: ${pillColor};">${isToday ? todayLabel : weekdayShort}</div>
+                <div style="font-weight: 800; font-size: 10px; opacity: 0.85; text-transform: uppercase; color: ${pillColor};">${isToday ? todayLabel : weekdayShort}${noteTagHtml}</div>
                 <div style="font-size: 16px; font-weight: 900; color: ${pillColor};">${dayNum}</div>
                 <div style="font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 6px; background: ${badgeBg}; color: ${badgeColor}; white-space: nowrap; display: flex; align-items: center; gap: 2px;">
                     <span>${badgeEmoji}</span> <span>${badgeText}</span>
@@ -8043,6 +8442,15 @@ function showWorkerView() {
             </div>
         `);
     }
+
+    const upcomingNotes10Html = upcomingNotes10.length > 0 ? `
+        <div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.22); display: flex; flex-direction: column; gap: 6px;">
+            ${upcomingNotes10.map(item => {
+                const lbl = item.date.toLocaleDateString(isEs ? "es-ES" : "pt-PT", { weekday: "short", day: "numeric", month: "short" });
+                return `<div style="background: rgba(255,255,255,0.16); padding: 6px 10px; border-radius: 8px; font-size: 13px; color: #ffffff;">📝 <b>${hkEscapeHtml(lbl)}:</b> ${hkEscapeHtml(item.text)}</div>`;
+            }).join('')}
+        </div>
+    ` : '';
 
     html += `
         <!-- Secção 2: Próximos 10 dias de trabalho -->
@@ -8053,6 +8461,7 @@ function showWorkerView() {
             <div style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin;">
                 ${pills.join("")}
             </div>
+            ${upcomingNotes10Html}
         </div>
     `;
 
