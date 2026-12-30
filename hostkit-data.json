@@ -1,17 +1,17 @@
 {
-  "generated_at_lisbon": "2026-12-30 21:00",
+  "generated_at_lisbon": "2026-12-30 22:02",
   "lookback_start": "2026-01-04",
   "lookback_end": "2028-06-22",
   "email_window_days": 30,
   "min_email_age_minutes": 60,
   "summary": {
-    "total_reservations": 472,
+    "total_reservations": 473,
     "invoiced_count": 407,
-    "pending_invoice_count": 65,
-    "total_net_amount": "152419.30",
-    "total_host_commission": "22244.43",
+    "pending_invoice_count": 66,
+    "total_net_amount": "152705.75",
+    "total_host_commission": "22296.98",
     "total_invoiced_value": "148608.73",
-    "total_pending_invoice_gross": "26060.34",
+    "total_pending_invoice_gross": "26399.34",
     "emails_detected": 62
   },
   "reservations": [
@@ -159,6 +159,30 @@
         "2027-02": {
           "nights": 5,
           "net": "294.06"
+        }
+      },
+      "invoice_splits": null
+    },
+    {
+      "apid": 15492,
+      "property_name": "Impasse 2",
+      "rcode": "HMWCPNEZYY",
+      "guest_name": "Diogo S.",
+      "check_in": "2027-02-08",
+      "check_out": "2027-02-12",
+      "nights": 4,
+      "provider": "airbnb",
+      "net_amount": "286.45",
+      "host_commission": "52.55",
+      "gross_amount": "339.00",
+      "cleaning_fee": "0.00",
+      "invoiced": false,
+      "invoiced_value": null,
+      "archived": false,
+      "month_splits": {
+        "2027-02": {
+          "nights": 4,
+          "net": "286.45"
         }
       },
       "invoice_splits": null
@@ -12578,8 +12602,8 @@
       "check_out": "2027-02-12",
       "email_net_amount": "286.45",
       "email_commission": "52.55",
-      "sync_status": "A aguardar (57m)",
-      "in_hostkit": false,
+      "sync_status": "Na Hostkit",
+      "in_hostkit": true,
       "invoiced": false,
       "invoiced_value": null
     },
@@ -13647,10 +13671,10 @@
     },
     {
       "month": "2027-02",
-      "nights": 86,
-      "reservation_touches": 16,
-      "net_amount": "4925.30",
-      "avg_net_per_night": "57.27"
+      "nights": 90,
+      "reservation_touches": 17,
+      "net_amount": "5211.75",
+      "avg_net_per_night": "57.91"
     },
     {
       "month": "2027-03",
@@ -13664,10 +13688,10 @@
     {
       "apid": 15492,
       "property_name": "Impasse 2",
-      "nights": 336,
-      "reservation_count": 60,
-      "net_amount": "22362.28",
-      "avg_net_per_night": "66.55"
+      "nights": 340,
+      "reservation_count": 61,
+      "net_amount": "22648.73",
+      "avg_net_per_night": "66.61"
     },
     {
       "apid": 15493,
