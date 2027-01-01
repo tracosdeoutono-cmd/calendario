@@ -1,17 +1,17 @@
 {
-  "generated_at_lisbon": "2027-01-01 11:50",
+  "generated_at_lisbon": "2027-01-01 12:44",
   "lookback_start": "2026-01-06",
   "lookback_end": "2028-06-24",
   "email_window_days": 30,
   "min_email_age_minutes": 60,
   "summary": {
-    "total_reservations": 475,
+    "total_reservations": 476,
     "invoiced_count": 411,
-    "pending_invoice_count": 64,
-    "total_net_amount": "153166.27",
-    "total_host_commission": "22381.46",
+    "pending_invoice_count": 65,
+    "total_net_amount": "153510.93",
+    "total_host_commission": "22444.68",
     "total_invoiced_value": "151013.97",
-    "total_pending_invoice_gross": "24539.10",
+    "total_pending_invoice_gross": "24946.98",
     "emails_detected": 66
   },
   "reservations": [
@@ -1079,6 +1079,30 @@
         "2027-01": {
           "nights": 8,
           "net": "494.83"
+        }
+      },
+      "invoice_splits": null
+    },
+    {
+      "apid": 22234,
+      "property_name": "Achada 3",
+      "rcode": "HMKBATC344",
+      "guest_name": "Josefine J.",
+      "check_in": "2027-01-04",
+      "check_out": "2027-01-11",
+      "nights": 7,
+      "provider": "airbnb",
+      "net_amount": "344.66",
+      "host_commission": "63.22",
+      "gross_amount": "407.88",
+      "cleaning_fee": "0.00",
+      "invoiced": false,
+      "invoiced_value": null,
+      "archived": false,
+      "month_splits": {
+        "2027-01": {
+          "nights": 7,
+          "net": "344.66"
         }
       },
       "invoice_splits": null
@@ -12650,7 +12674,7 @@
       "check_out": "2027-01-12",
       "email_net_amount": "139.42",
       "email_commission": "25.58",
-      "sync_status": "A aguardar (57m)",
+      "sync_status": "A aguardar (3m)",
       "in_hostkit": false,
       "invoiced": false,
       "invoiced_value": null
@@ -12666,8 +12690,8 @@
       "check_out": "2027-01-11",
       "email_net_amount": "344.66",
       "email_commission": "63.22",
-      "sync_status": "A aguardar (46m)",
-      "in_hostkit": false,
+      "sync_status": "Na Hostkit",
+      "in_hostkit": true,
       "invoiced": false,
       "invoiced_value": null
     },
@@ -13776,10 +13800,10 @@
     },
     {
       "month": "2027-01",
-      "nights": 247,
-      "reservation_touches": 41,
-      "net_amount": "14207.09",
-      "avg_net_per_night": "57.52"
+      "nights": 254,
+      "reservation_touches": 42,
+      "net_amount": "14551.75",
+      "avg_net_per_night": "57.29"
     },
     {
       "month": "2027-02",
@@ -13880,10 +13904,10 @@
     {
       "apid": 22234,
       "property_name": "Achada 3",
-      "nights": 129,
-      "reservation_count": 29,
-      "net_amount": "9149.16",
-      "avg_net_per_night": "70.92"
+      "nights": 136,
+      "reservation_count": 30,
+      "net_amount": "9493.82",
+      "avg_net_per_night": "69.81"
     },
     {
       "apid": 22235,
