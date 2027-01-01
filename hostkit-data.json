@@ -1,5 +1,5 @@
 {
-  "generated_at_lisbon": "2027-01-01 11:40",
+  "generated_at_lisbon": "2027-01-01 11:50",
   "lookback_start": "2026-01-06",
   "lookback_end": "2028-06-24",
   "email_window_days": 30,
@@ -12,7 +12,7 @@
     "total_host_commission": "22381.46",
     "total_invoiced_value": "151013.97",
     "total_pending_invoice_gross": "24539.10",
-    "emails_detected": 65
+    "emails_detected": 66
   },
   "reservations": [
     {
@@ -12640,6 +12640,22 @@
   ],
   "emails": [
     {
+      "received_at_lisbon": "2027-01-01 11:47",
+      "event_type": "confirmed",
+      "rcode": "HMZEEZ83S9",
+      "property_name": "Impasse 3",
+      "airbnb_name": "Skyline Two Single Beds, Rooftop and Gym",
+      "guest_name": "Olivia P.",
+      "check_in": "2027-01-09",
+      "check_out": "2027-01-12",
+      "email_net_amount": "139.42",
+      "email_commission": "25.58",
+      "sync_status": "A aguardar (57m)",
+      "in_hostkit": false,
+      "invoiced": false,
+      "invoiced_value": null
+    },
+    {
       "received_at_lisbon": "2027-01-01 11:36",
       "event_type": "confirmed",
       "rcode": "HMKBATC344",
@@ -12650,7 +12666,7 @@
       "check_out": "2027-01-11",
       "email_net_amount": "344.66",
       "email_commission": "63.22",
-      "sync_status": "A aguardar (55m)",
+      "sync_status": "A aguardar (46m)",
       "in_hostkit": false,
       "invoiced": false,
       "invoiced_value": null
