@@ -1,17 +1,17 @@
 {
-  "generated_at_lisbon": "2027-01-01 13:46",
+  "generated_at_lisbon": "2027-01-01 14:49",
   "lookback_start": "2026-01-06",
   "lookback_end": "2028-06-24",
   "email_window_days": 30,
   "min_email_age_minutes": 60,
   "summary": {
-    "total_reservations": 477,
+    "total_reservations": 478,
     "invoiced_count": 411,
-    "pending_invoice_count": 66,
-    "total_net_amount": "153650.35",
-    "total_host_commission": "22470.26",
+    "pending_invoice_count": 67,
+    "total_net_amount": "153769.49",
+    "total_host_commission": "22492.12",
     "total_invoiced_value": "151013.97",
-    "total_pending_invoice_gross": "25111.98",
+    "total_pending_invoice_gross": "25252.98",
     "emails_detected": 67
   },
   "reservations": [
@@ -979,6 +979,30 @@
         "2027-01": {
           "nights": 3,
           "net": "139.42"
+        }
+      },
+      "invoice_splits": null
+    },
+    {
+      "apid": 22232,
+      "property_name": "Achada 5",
+      "rcode": "HMKE25TPD3",
+      "guest_name": "Zerouali Y.",
+      "check_in": "2027-01-09",
+      "check_out": "2027-01-11",
+      "nights": 2,
+      "provider": "airbnb",
+      "net_amount": "119.14",
+      "host_commission": "21.86",
+      "gross_amount": "141.00",
+      "cleaning_fee": "0.00",
+      "invoiced": false,
+      "invoiced_value": null,
+      "archived": false,
+      "month_splits": {
+        "2027-01": {
+          "nights": 2,
+          "net": "119.14"
         }
       },
       "invoice_splits": null
@@ -12698,8 +12722,8 @@
       "check_out": "2027-01-11",
       "email_net_amount": "119.14",
       "email_commission": "21.86",
-      "sync_status": "A aguardar (8m)",
-      "in_hostkit": false,
+      "sync_status": "Na Hostkit",
+      "in_hostkit": true,
       "invoiced": false,
       "invoiced_value": null
     },
@@ -13840,10 +13864,10 @@
     },
     {
       "month": "2027-01",
-      "nights": 257,
-      "reservation_touches": 43,
-      "net_amount": "14691.17",
-      "avg_net_per_night": "57.16"
+      "nights": 259,
+      "reservation_touches": 44,
+      "net_amount": "14810.31",
+      "avg_net_per_night": "57.18"
     },
     {
       "month": "2027-02",
@@ -13910,20 +13934,20 @@
       "avg_net_per_night": "62.24"
     },
     {
+      "apid": 22232,
+      "property_name": "Achada 5",
+      "nights": 160,
+      "reservation_count": 35,
+      "net_amount": "11060.56",
+      "avg_net_per_night": "69.13"
+    },
+    {
       "apid": 20736,
       "property_name": "Vizinho 2",
       "nights": 214,
       "reservation_count": 40,
       "net_amount": "11048.68",
       "avg_net_per_night": "51.63"
-    },
-    {
-      "apid": 22232,
-      "property_name": "Achada 5",
-      "nights": 158,
-      "reservation_count": 34,
-      "net_amount": "10941.42",
-      "avg_net_per_night": "69.25"
     },
     {
       "apid": 15439,
