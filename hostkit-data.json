@@ -1,5 +1,5 @@
 {
-  "generated_at_lisbon": "2027-01-01 14:49",
+  "generated_at_lisbon": "2027-01-01 20:49",
   "lookback_start": "2026-01-06",
   "lookback_end": "2028-06-24",
   "email_window_days": 30,
@@ -12,7 +12,7 @@
     "total_host_commission": "22492.12",
     "total_invoiced_value": "151013.97",
     "total_pending_invoice_gross": "25252.98",
-    "emails_detected": 67
+    "emails_detected": 68
   },
   "reservations": [
     {
@@ -1213,8 +1213,8 @@
       "rcode": "HMCP3NCSFT",
       "guest_name": "悦 肖.",
       "check_in": "2026-12-31",
-      "check_out": "2027-01-03",
-      "nights": 3,
+      "check_out": "2027-01-02",
+      "nights": 2,
       "provider": "airbnb",
       "net_amount": "302.83",
       "host_commission": "55.55",
@@ -1226,11 +1226,11 @@
       "month_splits": {
         "2026-12": {
           "nights": 1,
-          "net": "100.94"
+          "net": "151.42"
         },
         "2027-01": {
-          "nights": 2,
-          "net": "201.89"
+          "nights": 1,
+          "net": "151.41"
         }
       },
       "invoice_splits": null
@@ -12712,6 +12712,22 @@
   ],
   "emails": [
     {
+      "received_at_lisbon": "2027-01-01 20:44",
+      "event_type": "altered",
+      "rcode": "HMCP3NCSFT",
+      "property_name": "Impasse 2",
+      "airbnb_name": "Skyline Apartment with Free Parking",
+      "guest_name": "悦",
+      "check_in": "-",
+      "check_out": "-",
+      "email_net_amount": "0.00",
+      "email_commission": "0.00",
+      "sync_status": "Alteração s/ valores no email",
+      "in_hostkit": true,
+      "invoiced": false,
+      "invoiced_value": null
+    },
+    {
       "received_at_lisbon": "2027-01-01 12:54",
       "event_type": "confirmed",
       "rcode": "HMKE25TPD3",
@@ -13859,15 +13875,15 @@
       "month": "2026-12",
       "nights": 248,
       "reservation_touches": 62,
-      "net_amount": "14019.65",
-      "avg_net_per_night": "56.53"
+      "net_amount": "14070.13",
+      "avg_net_per_night": "56.73"
     },
     {
       "month": "2027-01",
-      "nights": 259,
+      "nights": 258,
       "reservation_touches": 44,
-      "net_amount": "14810.31",
-      "avg_net_per_night": "57.18"
+      "net_amount": "14759.83",
+      "avg_net_per_night": "57.21"
     },
     {
       "month": "2027-02",
@@ -13888,10 +13904,10 @@
     {
       "apid": 15492,
       "property_name": "Impasse 2",
-      "nights": 344,
+      "nights": 343,
       "reservation_count": 62,
       "net_amount": "22943.63",
-      "avg_net_per_night": "66.70"
+      "avg_net_per_night": "66.89"
     },
     {
       "apid": 15493,
@@ -14041,17 +14057,17 @@
       "rcode": "HMCP3NCSFT",
       "property_name": "Impasse 2",
       "check_in": "2026-12-31",
-      "check_out": "2027-01-03",
-      "total_nights": 3,
+      "check_out": "2027-01-02",
+      "total_nights": 2,
       "net_amount": "302.83",
       "parts": {
         "2026-12": {
           "nights": 1,
-          "net": "100.94"
+          "net": "151.42"
         },
         "2027-01": {
-          "nights": 2,
-          "net": "201.89"
+          "nights": 1,
+          "net": "151.41"
         }
       }
     },
@@ -15226,7 +15242,9 @@
       }
     }
   ],
-  "warnings": [],
+  "warnings": [
+    "Alteração na reserva HMCP3NCSFT (Impasse 2): o email do Airbnb não traz as novas datas nem o novo valor."
+  ],
   "discrepancies": [
     {
       "kind": "invoice_value_mismatch",
