@@ -1,18 +1,18 @@
 {
-  "generated_at_lisbon": "2027-01-01 12:44",
+  "generated_at_lisbon": "2027-01-01 12:59",
   "lookback_start": "2026-01-06",
   "lookback_end": "2028-06-24",
   "email_window_days": 30,
   "min_email_age_minutes": 60,
   "summary": {
-    "total_reservations": 476,
+    "total_reservations": 477,
     "invoiced_count": 411,
-    "pending_invoice_count": 65,
-    "total_net_amount": "153510.93",
-    "total_host_commission": "22444.68",
+    "pending_invoice_count": 66,
+    "total_net_amount": "153650.35",
+    "total_host_commission": "22470.26",
     "total_invoiced_value": "151013.97",
-    "total_pending_invoice_gross": "24946.98",
-    "emails_detected": 66
+    "total_pending_invoice_gross": "25111.98",
+    "emails_detected": 67
   },
   "reservations": [
     {
@@ -955,6 +955,30 @@
         "2027-01": {
           "nights": 14,
           "net": "600.15"
+        }
+      },
+      "invoice_splits": null
+    },
+    {
+      "apid": 15491,
+      "property_name": "Impasse 3",
+      "rcode": "HMZEEZ83S9",
+      "guest_name": "Olivia P.",
+      "check_in": "2027-01-09",
+      "check_out": "2027-01-12",
+      "nights": 3,
+      "provider": "airbnb",
+      "net_amount": "139.42",
+      "host_commission": "25.58",
+      "gross_amount": "165.00",
+      "cleaning_fee": "0.00",
+      "invoiced": false,
+      "invoiced_value": null,
+      "archived": false,
+      "month_splits": {
+        "2027-01": {
+          "nights": 3,
+          "net": "139.42"
         }
       },
       "invoice_splits": null
@@ -12664,6 +12688,22 @@
   ],
   "emails": [
     {
+      "received_at_lisbon": "2027-01-01 12:54",
+      "event_type": "confirmed",
+      "rcode": "HMKE25TPD3",
+      "property_name": "Achada 5",
+      "airbnb_name": "Blue Horizon Double Bed with Free Parking",
+      "guest_name": "Zerouali Y.",
+      "check_in": "2027-01-09",
+      "check_out": "2027-01-11",
+      "email_net_amount": "119.14",
+      "email_commission": "21.86",
+      "sync_status": "A aguardar (56m)",
+      "in_hostkit": false,
+      "invoiced": false,
+      "invoiced_value": null
+    },
+    {
       "received_at_lisbon": "2027-01-01 11:47",
       "event_type": "confirmed",
       "rcode": "HMZEEZ83S9",
@@ -12674,8 +12714,8 @@
       "check_out": "2027-01-12",
       "email_net_amount": "139.42",
       "email_commission": "25.58",
-      "sync_status": "A aguardar (3m)",
-      "in_hostkit": false,
+      "sync_status": "Na Hostkit",
+      "in_hostkit": true,
       "invoiced": false,
       "invoiced_value": null
     },
@@ -13800,10 +13840,10 @@
     },
     {
       "month": "2027-01",
-      "nights": 254,
-      "reservation_touches": 42,
-      "net_amount": "14551.75",
-      "avg_net_per_night": "57.29"
+      "nights": 257,
+      "reservation_touches": 43,
+      "net_amount": "14691.17",
+      "avg_net_per_night": "57.16"
     },
     {
       "month": "2027-02",
@@ -13840,10 +13880,10 @@
     {
       "apid": 15491,
       "property_name": "Impasse 3",
-      "nights": 242,
-      "reservation_count": 51,
-      "net_amount": "15469.12",
-      "avg_net_per_night": "63.92"
+      "nights": 245,
+      "reservation_count": 52,
+      "net_amount": "15608.54",
+      "avg_net_per_night": "63.71"
     },
     {
       "apid": 22237,
