@@ -1,17 +1,17 @@
 {
-  "generated_at_lisbon": "2027-01-01 09:40",
+  "generated_at_lisbon": "2027-01-01 10:41",
   "lookback_start": "2026-01-06",
   "lookback_end": "2028-06-24",
   "email_window_days": 30,
   "min_email_age_minutes": 60,
   "summary": {
-    "total_reservations": 474,
+    "total_reservations": 475,
     "invoiced_count": 411,
-    "pending_invoice_count": 63,
-    "total_net_amount": "153000.65",
-    "total_host_commission": "22351.08",
+    "pending_invoice_count": 64,
+    "total_net_amount": "153166.27",
+    "total_host_commission": "22381.46",
     "total_invoiced_value": "151013.97",
-    "total_pending_invoice_gross": "24343.10",
+    "total_pending_invoice_gross": "24539.10",
     "emails_detected": 64
   },
   "reservations": [
@@ -375,6 +375,30 @@
         "2027-02": {
           "nights": 4,
           "net": "162.24"
+        }
+      },
+      "invoice_splits": null
+    },
+    {
+      "apid": 22232,
+      "property_name": "Achada 5",
+      "rcode": "HM95HXFM8T",
+      "guest_name": "Jannik T.",
+      "check_in": "2027-02-01",
+      "check_out": "2027-02-04",
+      "nights": 3,
+      "provider": "airbnb",
+      "net_amount": "165.62",
+      "host_commission": "30.38",
+      "gross_amount": "196.00",
+      "cleaning_fee": "0.00",
+      "invoiced": false,
+      "invoiced_value": null,
+      "archived": false,
+      "month_splits": {
+        "2027-02": {
+          "nights": 3,
+          "net": "165.62"
         }
       },
       "invoice_splits": null
@@ -12626,8 +12650,8 @@
       "check_out": "2027-02-04",
       "email_net_amount": "165.62",
       "email_commission": "30.38",
-      "sync_status": "A aguardar (57m)",
-      "in_hostkit": false,
+      "sync_status": "Na Hostkit",
+      "in_hostkit": true,
       "invoiced": false,
       "invoiced_value": null
     },
@@ -13727,10 +13751,10 @@
     },
     {
       "month": "2027-02",
-      "nights": 94,
-      "reservation_touches": 18,
-      "net_amount": "5506.65",
-      "avg_net_per_night": "58.58"
+      "nights": 97,
+      "reservation_touches": 19,
+      "net_amount": "5672.27",
+      "avg_net_per_night": "58.48"
     },
     {
       "month": "2027-03",
@@ -13800,10 +13824,10 @@
     {
       "apid": 22232,
       "property_name": "Achada 5",
-      "nights": 155,
-      "reservation_count": 33,
-      "net_amount": "10775.80",
-      "avg_net_per_night": "69.52"
+      "nights": 158,
+      "reservation_count": 34,
+      "net_amount": "10941.42",
+      "avg_net_per_night": "69.25"
     },
     {
       "apid": 15439,
