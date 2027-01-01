@@ -1,5 +1,5 @@
 {
-  "generated_at_lisbon": "2027-01-01 06:43",
+  "generated_at_lisbon": "2027-01-01 09:40",
   "lookback_start": "2026-01-06",
   "lookback_end": "2028-06-24",
   "email_window_days": 30,
@@ -12,7 +12,7 @@
     "total_host_commission": "22351.08",
     "total_invoiced_value": "151013.97",
     "total_pending_invoice_gross": "24343.10",
-    "emails_detected": 63
+    "emails_detected": 64
   },
   "reservations": [
     {
@@ -12615,6 +12615,22 @@
     }
   ],
   "emails": [
+    {
+      "received_at_lisbon": "2027-01-01 09:37",
+      "event_type": "confirmed",
+      "rcode": "HM95HXFM8T",
+      "property_name": "Achada 5",
+      "airbnb_name": "Blue Horizon Double Bed with Free Parking",
+      "guest_name": "Jannik T.",
+      "check_in": "2027-02-01",
+      "check_out": "2027-02-04",
+      "email_net_amount": "165.62",
+      "email_commission": "30.38",
+      "sync_status": "A aguardar (57m)",
+      "in_hostkit": false,
+      "invoiced": false,
+      "invoiced_value": null
+    },
     {
       "received_at_lisbon": "2026-12-31 20:30",
       "event_type": "confirmed",
